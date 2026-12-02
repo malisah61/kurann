@@ -4,7 +4,6 @@
  */
 'use strict';
 
-const API = 'https://api.acikkuran.com';
 const TEFSIR_CDN = 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir';
 
 const TASAVVUFI = [
@@ -47,69 +46,25 @@ async function json(url) {
   if (!r.ok) throw new Error(r.status + ' ' + url);
   return r.json();
 }
-async function api(yol) { return (await json(API + yol)).data; }
-async function havuz(isler, n, fn) {
-  const out = new Array(isler.length); let i = 0;
-  await Promise.all(Array.from({ length: n }, async () => { while (i < isler.length) { const k = i++; out[k] = await fn(isler[k], k); } }));
-  return out;
-}
 
-/* ---------- veri katmanı: önce yerel data/, yoksa canlı API ---------- */
+/* ---------- veri katmanı: data/ klasörü (GitHub Actions ile indirilir) + tefsir CDN ---------- */
 const onbellek = new Map();
 const hafiza = (k, fn) => { if (!onbellek.has(k)) onbellek.set(k, fn().catch((e) => { onbellek.delete(k); throw e; })); return onbellek.get(k); };
+const BESMELE = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
 
 const veri = {
-  sureler: () => hafiza('sureler', async () => {
-    try { return await json('data/sureler.json'); } catch {}
-    const d = await api('/surahs');
-    return d.map((s) => ({ id: s.id, ad: s.name, arapca: s.name_original, anlam: s.name_translation_tr, ayet: s.verse_count, sayfa: s.page_number, ses: s.audio?.mp3 || null }));
-  }),
-  yazarlar: () => hafiza('yazarlar', async () => {
-    try { return await json('data/yazarlar.json'); } catch {}
-    const d = await api('/authors');
-    return d.filter((y) => (y.language || '').toLowerCase().startsWith('tr')).map((y) => ({ id: y.id, ad: y.name, aciklama: y.description || '' }));
-  }),
+  sureler: () => hafiza('sureler', () => json('data/sureler.json')),
+  yazarlar: () => hafiza('yazarlar', () => json('data/yazarlar.json')),
   async varsayilanMeal() {
     const y = await veri.yazarlar();
     if (ayar.meal && y.some((x) => x.id === ayar.meal)) return ayar.meal;
     return (y.find((x) => /elmal/i.test(x.ad)) || y[0] || {}).id;
   },
-  sure: (n) => hafiza('sure' + n, async () => {
-    try { return await json(`data/sure/${n}.json`); } catch {}
-    const mealId = await veri.varsayilanMeal();
-    const t = await api(`/surah/${n}?author=${mealId}`);
-    const parcalar = await havuz(t.verses, 6, (a) => api(`/surah/${n}/verse/${a.verse_number}/verseparts`).catch(() => []));
-    return {
-      id: n, canli: true,
-      besmele: t.zero ? { ar: t.zero.verse, okunus: t.zero.transcription } : null,
-      ayetler: t.verses.map((a, k) => ({
-        n: a.verse_number, ar: a.verse, okunus: a.transcription, sayfa: a.page, cuz: a.juz_number,
-        kelimeler: (parcalar[k] || []).sort((x, y) => x.sort_number - y.sort_number).map((p) => ({
-          a: p.arabic, o: p.transcription_tr, t: p.translation_tr, e: p.translation_en,
-          r: p.root ? p.root.id : null, rl: p.root?.latin || null, ra: p.root?.arabic || null,
-        })),
-      })),
-    };
-  }),
-  mealler: (n) => hafiza('meal' + n, async () => {
-    try { return await json(`data/meal/${n}.json`); } catch {}
-    return {};
-  }),
-  async meal(n, yazarId) {
-    const m = await veri.mealler(n);
-    if (m[yazarId]) return m[yazarId];
-    const d = await api(`/surah/${n}?author=${yazarId}`);
-    m[yazarId] = d.verses.map((v) => ({ t: v.translation?.text || '', d: (v.translation?.footnotes || []).map((f) => f.text).filter(Boolean) }));
-    return m[yazarId];
-  },
-  kokler: () => hafiza('kokler', async () => { try { return await json('data/kokler.json'); } catch { return {}; } }),
-  async kok(id, latin) {
-    const t = await veri.kokler();
-    if (t[id]) return t[id];
-    const d = await api(`/root/${id}`).catch(() => (latin ? api(`/root/latin/${encodeURIComponent(latin)}`) : null));
-    if (!d) return null;
-    return (t[id] = { latin: d.latin, ar: d.arabic, okunus: d.transcription, anlam: d.mean || '', anlam_en: d.mean_en || '', turevler: (d.diffs || []).map((x) => ({ k: x.diff, n: x.count })), yer: null });
-  },
+  sure: (n) => hafiza('sure' + n, () => json(`data/sure/${n}.json`)),
+  mealler: (n) => hafiza('meal' + n, () => json(`data/meal/${n}.json`).catch(() => ({}))),
+  async meal(n, yazarId) { return (await veri.mealler(n))[yazarId] || []; },
+  kokler: () => hafiza('kokler', () => json('data/kokler.json').catch(() => ({}))),
+  async kok(anahtar) { return (await veri.kokler())[anahtar] || null; },
   tefsir: (slug, s, a) => hafiza(`t:${slug}:${s}:${a}`, async () => {
     const d = await json(`${TEFSIR_CDN}/${slug}/${s}/${a}.json`);
     return d.text || '';
@@ -171,7 +126,7 @@ async function listeGoster() {
     ${yerImleri.length ? `<div class="bolum-baslik">Yer imleri</div><div class="yerler">${yerImleri.map((y) => `<button class="hap" data-git="${y}">${h(sureAdi(sureler, y))}</button>`).join('')}</div>` : ''}
     <div class="bolum-baslik">Sureler</div>
     <div class="sure-liste" id="sureListe"></div>
-    <p class="dipbilgi">Kelime mealleri, kökler ve Türkçe mealler: <a href="https://acikkuran.com" target="_blank" rel="noopener">Açık Kuran</a> (CC BY-NC-SA 4.0).<br>
+    <p class="dipbilgi">Arapça metin, Elmalılı ve Diyanet mealleri: <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a>. Türkçe kelime mealleri, kökler ve diğer mealler: <a href="https://acikkuran.com" target="_blank" rel="noopener">Açık Kuran</a> (CC BY-NC-SA 4.0).<br>
     Tasavvufî ve klasik tefsirler: altafsir.com / quran.com metinleri (<a href="https://github.com/spa5k/tafsir_api" target="_blank" rel="noopener">tafsir_api</a>). Her yorumun eseri ve müellifi yanında yazılır.</p>`;
   const liste = $('#sureListe');
   const ciz = (f) => {
@@ -196,7 +151,7 @@ async function listeGoster() {
 const sureAdi = (sureler, ref) => { const [s, a] = ref.split(':'); const x = sureler.find((y) => y.id === +s); return `${x ? x.ad : s} ${a}`; };
 
 function hataGoster(e) {
-  $('#ana').innerHTML = `<div class="hata"><b>Veri yüklenemedi.</b><br>İnternet bağlantınızı kontrol edin. Uygulama ilk kurulumda verileri GitHub Actions ile indirir; bu işlem bitmediyse birkaç dakika sonra tekrar deneyin.<br><small>${h(e.message || e)}</small></div>`;
+  $('#ana').innerHTML = `<div class="hata"><b>Veri yüklenemedi.</b><br>İnternet bağlantınızı kontrol edin. Kur'an verisi GitHub Actions ile hazırlanır; bu işlem henüz bitmediyse birkaç dakika sonra tekrar deneyin.<br><small>${h(e.message || e)}</small></div>`;
 }
 
 /* ---------- okuma ---------- */
@@ -220,7 +175,7 @@ async function sureGoster(n, hedefAyet) {
     const m = meal[k] || {};
     const ref = `${n}:${a.n}`;
     const kel = a.kelimeler && a.kelimeler.length
-      ? a.kelimeler.map((w, i) => `<span class="k" data-i="${i}" role="button" tabindex="0"><span class="ka">${h(w.a)}</span><span class="kt">${h(w.t || '')}</span><span class="ko">${h(w.o || '')}</span></span>`).join('')
+      ? a.kelimeler.map((w, i) => `<span class="k" data-i="${i}" role="button" tabindex="0"><span class="ka">${h(w.a)}</span><span class="kt">${h(w.t || w.e || '')}</span><span class="ko">${h(w.o || '')}</span></span>`).join('')
       : `<span class="k"><span class="ka">${h(a.ar)}</span></span>`;
     return `<article class="ayet" id="a${a.n}" data-k="${k}">
       <div class="ayet-kelimeler">${kel}<span class="ayet-no">${a.n}</span></div>
@@ -248,9 +203,8 @@ async function sureGoster(n, hedefAyet) {
         ${s.ses ? '<button class="hap" id="tSes">▶ Dinle</button>' : ''}
       </div>
       <div id="sesYeri"></div>
-      ${sv.canli ? '<p class="kaynak">Bu sure canlı olarak Açık Kuran\'dan yüklendi (çevrimdışı veri henüz hazır değil).</p>' : ''}
     </div>
-    ${sv.besmele && n !== 1 && n !== 9 ? `<div class="besmele">${h(sv.besmele.ar)}</div>` : ''}
+    ${n !== 1 && n !== 9 ? `<div class="besmele">${BESMELE}</div>` : ''}
     ${sv.ayetler.map(ayetHtml).join('')}
     <div class="sure-gecis">
       ${n > 1 ? `<button class="hap" id="onceki">‹ ${h((sureler[n - 2] || {}).ad || 'Önceki')}</button>` : '<span></span>'}
@@ -324,20 +278,20 @@ async function kelimeAc(ayet, i) {
     <div class="kelime-ust">
       <div class="ar">${h(w.a)}</div>
       <div class="ok">${h(w.o || '')}</div>
-      <div class="anlam">${h(w.t || '—')}</div>
+      <div class="anlam">${h(w.t || w.e || '—')}</div>
       ${w.e ? `<div class="en">EN: ${h(w.e)}</div>` : ''}
     </div>
     <div class="kutu"><h3>Ayet içindeki yeri</h3>
       <div style="font-family:var(--govde);line-height:1.6">${gecerli.sv.ayetler.length ? h(gecerli.s.ad) : ''} ${n}:${ayet.n} — ${i + 1}. kelime</div>
       <div style="direction:rtl;font-family:var(--ar-font);font-size:22px;line-height:2;margin-top:6px">${ayet.kelimeler.map((k, j) => j === i ? `<mark>${h(k.a)}</mark>` : h(k.a)).join(' ')}</div>
     </div>
-    <div id="kokAlani">${w.r ? '<div class="yukleniyor">Kök bilgisi yükleniyor…</div>' : '<div class="kutu"><h3>Kök</h3><div class="kaynak">Bu kelime için kök kaydı yok (harf-i cer, zamir, edat ya da özel isim olabilir).</div></div>'}</div>
-    <p class="kaynak"><span class="etiket">Kaynak</span> Kelime meali, okunuş ve kök: Açık Kuran (acikkuran.com), CC BY-NC-SA 4.0.</p>`);
+    <div id="kokAlani">${w.r ? '<div class="yukleniyor">Kök bilgisi yükleniyor…</div>' : `<div class="kutu"><h3>Kök</h3><div class="kaynak">${w.t ? 'Bu kelime için kök kaydı yok (harf-i cer, zamir, edat ya da özel isim olabilir).' : 'Türkçe kelime meali ve kök bilgisi henüz yüklenmedi; şimdilik İngilizce kelime meali gösteriliyor.'}</div></div>`}</div>
+    <p class="kaynak"><span class="etiket">Kaynak</span> Türkçe kelime meali ve kök: Açık Kuran (acikkuran.com, CC BY-NC-SA 4.0). İngilizce kelime meali ve okunuş: quran.com.</p>`);
   if (!w.r) return;
   let kok;
-  try { kok = await veri.kok(w.r, w.rl); } catch { kok = null; }
+  try { kok = await veri.kok(w.r); } catch { kok = null; }
   const alan = $('#kokAlani'); if (!alan) return;
-  if (!kok) { alan.innerHTML = '<div class="hata">Kök bilgisi alınamadı.</div>'; return; }
+  if (!kok) { alan.innerHTML = `<div class="kutu"><h3>Kök <span class="kok-ar">${h(w.ra || '')}</span></h3><div class="kaynak">Bu kökün mana kaydı henüz yüklenmedi.</div></div>`; return; }
   const manalar = manalaraBol(kok.anlam);
   const yerler = kok.yer || [];
   alan.innerHTML = `
@@ -387,18 +341,14 @@ async function mealSekmesi(ayet) {
   const k = gecerli.sv.ayetler.indexOf(ayet);
   try {
     const yazarlar = await veri.yazarlar();
-    let tumu = await veri.mealler(n);
-    if (!Object.keys(tumu).length) {
-      const t = await api(`/surah/${n}/verse/${ayet.n}/translations`);
-      tumu = {}; for (const x of t) { const ar = []; ar[k] = { t: x.text, d: (x.footnotes || []).map((f) => f.text) }; tumu[x.author.id] = ar; }
-    }
+    const tumu = await veri.mealler(n);
     const sira = [...yazarlar].sort((a, b) => (b.id === gecerli.mealId) - (a.id === gecerli.mealId));
     if (!$('#sekmeIcerik') || $('#sekmeIcerik') !== yer) return;
     yer.innerHTML = `<p class="kaynak">Aynı ayetin farklı meallerini karşılaştırmak, kelimelerin taşıdığı farklı mana katmanlarını görmeyi sağlar.</p>` +
       sira.filter((y) => tumu[y.id] && tumu[y.id][k]).map((y) => {
         const m = tumu[y.id][k];
         return `<div class="meal-kalem"><b>${h(y.ad)}</b><p>${h(m.t)}</p>${(m.d || []).map((d) => `<div class="dipnot">※ ${h(d)}</div>`).join('')}</div>`;
-      }).join('') + `<p class="kaynak"><span class="etiket">Kaynak</span> Mealler: Açık Kuran (acikkuran.com).</p>`;
+      }).join('') + `<p class="kaynak"><span class="etiket">Kaynak</span> Mealler: quran.com ve Açık Kuran (acikkuran.com).</p>`;
   } catch (e) {
     yer.innerHTML = `<div class="hata">Mealler alınamadı. ${h(e.message)}</div>`;
   }
@@ -516,11 +466,12 @@ async function ayarAc() {
     <div class="ayar-satir"><span>Çevrimdışı kullanım</span><button class="hap" id="aIndir">Tümünü indir</button></div>
     <div class="kaynak" id="aDurum"></div>
     <div class="kutu"><h3>Kaynaklar</h3><div class="kaynak" style="margin:0">
-      • Arapça metin, kelime kelime meal, kökler ve kök manaları, Türkçe mealler: <b>Açık Kuran</b> — CC BY-NC-SA 4.0.<br>
+      • Arapça metin (Medine Mushafı, Osmânî hat), İngilizce kelime meali, Elmalılı ve Diyanet mealleri: <b>quran.com</b>.<br>
+      • Türkçe kelime meali, kökler ve kök manaları, diğer Türkçe mealler: <b>Açık Kuran</b> — CC BY-NC-SA 4.0.<br>
       • Tasavvufî tefsirler: Kuşeyrî, Tüsterî, Kâşânî, Meybüdî (İngilizce tercümeler, altafsir.com — Royal Aal al-Bayt Institute), Âlûsî (Arapça).<br>
       • Tefsirler: el-Muhtasar, İbn Kesîr, Sa'dî (Türkçe).<br>
       • Uygulamada yapay zekâ ile üretilmiş dinî yorum yoktur; makine çevirisi yalnızca istenirse ve etiketli gösterilir.</div></div>`);
-  $('#aMeal').onchange = (e) => { ayar.meal = +e.target.value; ayarKaydet(); onbellek.delete('sure' + (gecerli?.s.id)); bildir('Meal değişti'); if (gecerli) sureGoster(gecerli.s.id, sonGorunen()); };
+  $('#aMeal').onchange = (e) => { ayar.meal = e.target.value; ayarKaydet(); onbellek.delete('sure' + (gecerli?.s.id)); bildir('Meal değişti'); if (gecerli) sureGoster(gecerli.s.id, sonGorunen()); };
   $('#aBoyut').oninput = (e) => { ayar.boyut = +e.target.value; ayarKaydet(); };
   $('#aTema').onchange = (e) => { ayar.tema = e.target.value; ayarKaydet(); };
   $('#aIndir').onclick = async () => {

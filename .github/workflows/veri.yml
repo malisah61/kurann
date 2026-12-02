@@ -1,7 +1,9 @@
 name: Veri indir
-# Açık Kuran API'den tüm Kur'an verisini indirip data/ klasörüne işler.
+# quran.com ve (anahtar varsa) Açık Kuran API'den Kur'an verisini indirip data/ klasörüne işler.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'   # Açık Kuran'ın günlük istek sınırı yüzünden kalan veriyi her gece tamamlar
   push:
     branches: [main]
     paths: ['scripts/veri-indir.mjs', '.github/workflows/veri.yml']
@@ -16,7 +18,7 @@ concurrency:
 jobs:
   indir:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,6 +30,8 @@ jobs:
           set -o pipefail
           node scripts/veri-indir.mjs 2>&1 | tee data/indirme-log.txt
         continue-on-error: true
+        env:
+          ACIKKURAN_KEY: ${{ secrets.ACIKKURAN_KEY }}
       - name: Değişiklikleri kaydet
         if: always()
         run: |

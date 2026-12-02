@@ -1,140 +1,223 @@
-// Kur'an verisini Açık Kuran API'den (CC BY-NC-SA 4.0) indirip data/ klasörüne yazar.
-// GitHub Actions'ta çalışır: node scripts/veri-indir.mjs
-// Önceden indirilmiş dosyaları atlar; yarıda kalırsa tekrar çalıştırmak kaldığı yerden devam eder.
+// Kur'an verisini indirip data/ klasörüne yazar. GitHub Actions'ta çalışır: node scripts/veri-indir.mjs
+//
+// 1. aşama (anahtarsız): quran.com API v4 — Arapça metin, İngilizce kelime meali, okunuş,
+//    Elmalılı Hamdi Yazır ve Diyanet mealleri.
+// 2. aşama (ACIKKURAN_KEY varsa): Açık Kuran API v1 — Türkçe kelime meali, kökler ve kök manaları,
+//    diğer Türkçe mealler. Günlük 10.000 / dakikada 60 istek sınırı olduğu için yavaş ilerler;
+//    yarıda kalırsa sonraki çalıştırmada kaldığı yerden devam eder.
 import { mkdir, writeFile, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 
-const API = 'https://api.acikkuran.com';
 const KOK = path.resolve('data');
-const ESZAMANLI = Number(process.env.ESZAMANLI || 6);
+const QC = 'https://api.quran.com/api/v4';
+const AK = 'https://api.acikkuran.com/v1';
+const AK_ANAHTAR = process.env.ACIKKURAN_KEY || '';
+const BASLANGIC = Date.now();
+const SURE_SINIRI_DK = Number(process.env.SURE_SINIRI_DK || 320); // iş zaman aşımından önce durup kaydetmek için
 
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 const varMi = async (f) => { try { await access(f); return true; } catch { return false; } };
+const oku = async (f, v) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return v; } };
+const yaz = async (f, v) => { await mkdir(path.dirname(f), { recursive: true }); await writeFile(f, JSON.stringify(v)); };
+const etiketsiz = (s) => String(s || '').replace(/<sup[^>]*>.*?<\/sup>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const sureDoldu = () => (Date.now() - BASLANGIC) / 60000 > SURE_SINIRI_DK;
 
-const BASLIK = {
-  'User-Agent': 'kurann-veri-indirici (github.com/malisah61/kurann)',
-  Accept: 'application/json',
-};
-let ilkHata = true;
-async function getir(yol, deneme = 0) {
+class GunlukSinir extends Error {}
+
+async function getir(url, { headers = {}, aralik = 0 } = {}, deneme = 0) {
+  if (aralik) await bekle(aralik);
+  let r;
   try {
-    const r = await fetch(API + yol, { headers: BASLIK });
-    if (!r.ok && ilkHata) {
-      ilkHata = false;
-      const govde = (await r.clone().text()).slice(0, 600);
-      console.error(`TANI: ${yol} -> HTTP ${r.status}\nBaşlıklar: ${JSON.stringify(Object.fromEntries(r.headers))}\nGövde: ${govde}`);
-    }
-    if (r.status === 429 || r.status >= 500) throw new Error('HTTP ' + r.status);
-    if (!r.ok) { console.warn('Atlandı', yol, r.status); return null; }
-    return (await r.json()).data;
+    r = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'kurann-veri-indirici (github.com/malisah61/kurann)', ...headers } });
   } catch (e) {
-    if (deneme === 0) console.error('AĞ/HTTP HATASI', yol, e.message, e.cause?.code || '');
-    if (deneme >= 6) { console.error('BAŞARISIZ', yol, e.message); return null; }
-    await bekle(1000 * 2 ** deneme);
-    return getir(yol, deneme + 1);
+    if (deneme >= 5) { console.error('AĞ HATASI', url, e.message); return null; }
+    await bekle(2000 * 2 ** deneme); return getir(url, { headers, aralik }, deneme + 1);
   }
+  if (r.status === 429) {
+    const sonra = Number(r.headers.get('retry-after') || 60);
+    if (sonra > 900) throw new GunlukSinir(`Günlük sınır doldu (${sonra} sn sonra açılacak)`);
+    console.warn(`429 — ${sonra} sn bekleniyor`);
+    await bekle(sonra * 1000 + 500); return getir(url, { headers, aralik }, deneme);
+  }
+  if (r.status >= 500) {
+    if (deneme >= 5) { console.error('SUNUCU HATASI', r.status, url); return null; }
+    await bekle(2000 * 2 ** deneme); return getir(url, { headers, aralik }, deneme + 1);
+  }
+  if (!r.ok) { console.warn('HTTP', r.status, url, (await r.text()).slice(0, 200)); return null; }
+  return r.json();
 }
 
-async function havuz(isler, n, fn) {
-  const sonuc = new Array(isler.length);
-  let i = 0;
-  await Promise.all(Array.from({ length: n }, async () => {
-    while (i < isler.length) { const k = i++; sonuc[k] = await fn(isler[k], k); }
-  }));
-  return sonuc;
-}
+/* ---------------- 1. aşama: quran.com ---------------- */
+const MEAL_QC = [{ id: 'qc52', qc: 52, ad: 'Elmalılı Hamdi Yazır' }, { id: 'qc77', qc: 77, ad: 'Diyanet İşleri' }];
 
-const yaz = async (dosya, veri) => {
-  await mkdir(path.dirname(dosya), { recursive: true });
-  await writeFile(dosya, JSON.stringify(veri));
-};
-
-async function main() {
-  console.log('Sure listesi...');
-  const sureler = await getir('/surahs');
-  if (!sureler) throw new Error('Sure listesi alınamadı');
-  await yaz(path.join(KOK, 'sureler.json'), sureler.map((s) => ({
-    id: s.id, ad: s.name, arapca: s.name_original, anlam: s.name_translation_tr,
-    ayet: s.verse_count, sayfa: s.page_number, ses: s.audio?.mp3 || null,
-  })));
-
-  console.log('Yazarlar...');
-  const yazarlar = (await getir('/authors')) || [];
-  const tr = yazarlar.filter((y) => (y.language || '').toLowerCase().startsWith('tr'));
-  await yaz(path.join(KOK, 'yazarlar.json'), tr.map((y) => ({ id: y.id, ad: y.name, aciklama: y.description || '' })));
-  const elmalili = tr.find((y) => /elmal/i.test(y.name)) || tr[0];
-  console.log('Türkçe meal sayısı:', tr.length, '— varsayılan:', elmalili?.name);
-
-  const kokYerleri = new Map(); // kökId -> Set("s:a")
-  const kokBilgi = new Map();   // kökId -> {latin, arabic}
+async function asama1() {
+  const sureListeF = path.join(KOK, 'sureler.json');
+  if (!(await varMi(sureListeF))) {
+    const tr = await getir(`${QC}/chapters?language=tr`);
+    if (!tr) throw new Error('quran.com sure listesi alınamadı');
+    await yaz(sureListeF, tr.chapters.map((c) => ({
+      id: c.id, ad: c.name_simple, arapca: c.name_arabic, anlam: c.translated_name?.name || '',
+      ayet: c.verses_count, sayfa: c.pages?.[0] || null, inis: c.revelation_place,
+      ses: `https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/${c.id}.mp3`,
+    })));
+    console.log('Sure listesi yazıldı');
+  }
+  const sureler = await oku(sureListeF, []);
+  const yazarF = path.join(KOK, 'yazarlar.json');
+  const yazarlar = await oku(yazarF, []);
+  for (const m of MEAL_QC) if (!yazarlar.some((y) => y.id === m.id)) yazarlar.push({ id: m.id, ad: m.ad, kaynak: 'quran.com' });
+  await yaz(yazarF, yazarlar);
 
   for (const s of sureler) {
-    const sureDosya = path.join(KOK, 'sure', s.id + '.json');
-    let sureVeri;
-    if (await varMi(sureDosya)) {
-      sureVeri = JSON.parse(await readFile(sureDosya, 'utf8'));
-    } else {
-      const temel = await getir(`/surah/${s.id}?author=${elmalili?.id ?? ''}`);
-      if (!temel) continue;
-      const ayetler = temel.verses || [];
-      const parcalar = await havuz(ayetler, ESZAMANLI, (a) => getir(`/surah/${s.id}/verse/${a.verse_number}/verseparts`));
-      sureVeri = {
-        id: s.id,
-        besmele: temel.zero ? { ar: temel.zero.verse, okunus: temel.zero.transcription } : null,
-        ayetler: ayetler.map((a, k) => ({
-          n: a.verse_number, ar: a.verse, okunus: a.transcription, sayfa: a.page, cuz: a.juz_number,
-          kelimeler: (parcalar[k] || []).sort((x, y) => x.sort_number - y.sort_number).map((p) => ({
-            a: p.arabic, o: p.transcription_tr, t: p.translation_tr, e: p.translation_en,
-            r: p.root ? p.root.id : null, rl: p.root?.latin || null, ra: p.root?.arabic || null,
-          })),
-        })),
-      };
-      if (parcalar.some((p) => p === null)) {
-        console.warn(`Sure ${s.id}: bazı ayetlerin kelimeleri alınamadı, dosya yazılmadı (sonraki çalıştırmada tekrar denenecek)`);
-      } else {
-        await yaz(sureDosya, sureVeri);
-        console.log(`Sure ${s.id} (${s.name}) kelimeler tamam`);
-      }
+    const f = path.join(KOK, 'sure', s.id + '.json');
+    const mf = path.join(KOK, 'meal', s.id + '.json');
+    const mevcutMeal = await oku(mf, {});
+    if ((await varMi(f)) && MEAL_QC.every((m) => mevcutMeal[m.id])) continue;
+    const ayetler = [];
+    for (let sayfa = 1; ; sayfa++) {
+      const d = await getir(`${QC}/verses/by_chapter/${s.id}?language=en&words=true&word_fields=text_uthmani&fields=text_uthmani&translations=${MEAL_QC.map((m) => m.qc).join(',')}&per_page=50&page=${sayfa}`, { aralik: 150 });
+      if (!d) throw new Error('quran.com ayetleri alınamadı: sure ' + s.id);
+      ayetler.push(...d.verses);
+      if (!d.pagination?.next_page) break;
     }
-    for (const a of sureVeri.ayetler) for (const w of a.kelimeler) if (w.r) {
-      if (!kokYerleri.has(w.r)) kokYerleri.set(w.r, new Set());
-      kokYerleri.get(w.r).add(`${s.id}:${a.n}`);
-      kokBilgi.set(w.r, { latin: w.rl, arabic: w.ra });
-    }
-
-    const mealDosya = path.join(KOK, 'meal', s.id + '.json');
-    if (!(await varMi(mealDosya))) {
-      const mealler = {};
-      await havuz(tr, ESZAMANLI, async (y) => {
-        const d = await getir(`/surah/${s.id}?author=${y.id}`);
-        if (d?.verses) mealler[y.id] = d.verses.map((v) => ({
-          t: v.translation?.text || '',
-          d: (v.translation?.footnotes || []).map((f) => f.text).filter(Boolean),
-        }));
-      });
-      await yaz(mealDosya, mealler);
-      console.log(`Sure ${s.id} mealler tamam (${Object.keys(mealler).length})`);
-    }
-  }
-
-  console.log('Kökler...', kokYerleri.size);
-  const kokDosya = path.join(KOK, 'kokler.json');
-  const eski = (await varMi(kokDosya)) ? JSON.parse(await readFile(kokDosya, 'utf8')) : {};
-  const ids = [...kokYerleri.keys()];
-  await havuz(ids, ESZAMANLI, async (id) => {
-    if (eski[id]?.anlam !== undefined) { eski[id].yer = [...kokYerleri.get(id)]; return; }
-    const d = await getir(`/root/${id}`);
-    const b = kokBilgi.get(id);
-    eski[id] = {
-      latin: d?.latin || b.latin, ar: d?.arabic || b.arabic, okunus: d?.transcription || '',
-      anlam: d?.mean || '', anlam_en: d?.mean_en || '',
-      turevler: (d?.diffs || []).map((x) => ({ k: x.diff, n: x.count })),
-      yer: [...kokYerleri.get(id)],
+    const sureVeri = {
+      id: s.id,
+      ayetler: ayetler.map((v) => {
+        const kel = (v.words || []).filter((w) => w.char_type_name === 'word');
+        return {
+          n: v.verse_number, ar: v.text_uthmani, sayfa: v.page_number, cuz: v.juz_number,
+          okunus: kel.map((w) => w.transliteration?.text || '').join(' '),
+          kelimeler: kel.map((w) => ({ a: w.text_uthmani, o: w.transliteration?.text || '', t: '', e: w.translation?.text || '', r: null })),
+        };
+      }),
     };
-  });
-  await yaz(kokDosya, eski);
-  await yaz(path.join(KOK, 'surum.json'), { tarih: new Date().toISOString(), kaynak: 'api.acikkuran.com (CC BY-NC-SA 4.0)' });
-  console.log('Bitti.');
+    const eski = await oku(f, null);
+    if (eski?.ayetler?.length === sureVeri.ayetler.length) {
+      // Açık Kuran ile zenginleştirilmiş ayetleri koru
+      sureVeri.ayetler = sureVeri.ayetler.map((a, i) => (eski.ayetler[i].ak ? eski.ayetler[i] : a));
+    }
+    await yaz(f, sureVeri);
+    for (const m of MEAL_QC) {
+      mevcutMeal[m.id] = ayetler.map((v) => ({ t: etiketsiz((v.translations || []).find((t) => t.resource_id === m.qc)?.text), d: [] }));
+    }
+    await yaz(mf, mevcutMeal);
+    console.log(`[quran.com] Sure ${s.id} ${s.ad}: ${ayetler.length} ayet`);
+  }
 }
 
+/* ---------------- 2. aşama: Açık Kuran (anahtarlı) ---------------- */
+const akGetir = async (yol) => {
+  const d = await getir(AK + yol, { headers: { Authorization: `Bearer ${AK_ANAHTAR}` }, aralik: 1100 });
+  return d ? d.data : null;
+};
+const ilk = (o, ...anahtarlar) => { for (const k of anahtarlar) if (o && o[k] != null && o[k] !== '') return o[k]; return null; };
+
+async function asama2() {
+  if (!AK_ANAHTAR) { console.log('ACIKKURAN_KEY yok — Türkçe kelime meali ve kökler atlandı.'); return; }
+  const durumF = path.join(KOK, 'ak-durum.json');
+  const durum = await oku(durumF, { kelimeler: false, kokler: false, mealler: {} });
+  const sureler = await oku(path.join(KOK, 'sureler.json'), []);
+
+  // a) Türkçe kelime meali + kök
+  if (!durum.kelimeler) {
+    let ornekYazildi = false;
+    for (const s of sureler) {
+      const f = path.join(KOK, 'sure', s.id + '.json');
+      const sv = await oku(f, null); if (!sv) continue;
+      let degisti = false;
+      for (const a of sv.ayetler) {
+        if (a.ak) continue;
+        if (sureDoldu()) { if (degisti) await yaz(f, sv); throw new GunlukSinir('Süre doldu'); }
+        let d;
+        try { d = await akGetir(`/surahs/${s.id}/verses/${a.n}/words`); }
+        catch (e) { if (degisti) await yaz(f, sv); throw e; }
+        if (!ornekYazildi) { console.log('Açık Kuran kelime örneği:', JSON.stringify(d).slice(0, 700)); ornekYazildi = true; }
+        if (!Array.isArray(d)) { console.warn('Kelime verisi yok', s.id, a.n); continue; }
+        const parca = [...d].sort((x, y) => (ilk(x, 'sort_number', 'order', 'position') || 0) - (ilk(y, 'sort_number', 'order', 'position') || 0)).map((p) => ({
+          a: ilk(p, 'arabic', 'text') || '',
+          o: ilk(p, 'transcription_tr', 'transcription') || '',
+          t: ilk(p, 'translation_tr', 'turkish', 'translation') || '',
+          e: ilk(p, 'translation_en', 'english') || '',
+          r: p.root ? ilk(p.root, 'latin', 'id') : null,
+          ra: p.root ? ilk(p.root, 'arabic') : null,
+        }));
+        if (parca.length === a.kelimeler.length) {
+          a.kelimeler = a.kelimeler.map((w, i) => ({ ...w, o: parca[i].o || w.o, t: parca[i].t, e: w.e || parca[i].e, r: parca[i].r, ra: parca[i].ra }));
+        } else if (parca.length) {
+          a.kelimeler = parca;
+        }
+        a.ak = true; degisti = true;
+      }
+      if (degisti) { await yaz(f, sv); console.log(`[Açık Kuran] Sure ${s.id} kelimeleri tamam`); }
+    }
+    durum.kelimeler = true; await yaz(durumF, durum);
+  }
+
+  // b) Kökler (latin anahtarıyla)
+  const kokF = path.join(KOK, 'kokler.json');
+  const kokler = await oku(kokF, {});
+  const yerler = new Map();
+  for (const s of sureler) {
+    const sv = await oku(path.join(KOK, 'sure', s.id + '.json'), null); if (!sv) continue;
+    for (const a of sv.ayetler) for (const w of a.kelimeler) if (w.r) {
+      if (!yerler.has(w.r)) yerler.set(w.r, { set: new Set(), ar: w.ra });
+      yerler.get(w.r).set.add(`${s.id}:${a.n}`);
+    }
+  }
+  try {
+    let ornek = false;
+    for (const [latin, y] of yerler) {
+      if (!kokler[latin] || kokler[latin].anlam === undefined) {
+        if (sureDoldu()) throw new GunlukSinir('Süre doldu');
+        const d = await akGetir(`/roots/${encodeURIComponent(latin)}`);
+        if (!ornek) { console.log('Açık Kuran kök örneği:', JSON.stringify(d).slice(0, 700)); ornek = true; }
+        kokler[latin] = {
+          latin, ar: ilk(d, 'arabic') || y.ar || '', okunus: ilk(d, 'transcription') || '',
+          anlam: ilk(d, 'mean', 'meaning', 'mean_tr') || '', anlam_en: ilk(d, 'mean_en', 'meaning_en') || '',
+          turevler: (ilk(d, 'diffs', 'derivatives') || []).map((x) => ({ k: ilk(x, 'diff', 'arabic', 'text'), n: ilk(x, 'count') || 0 })),
+        };
+      }
+      kokler[latin].yer = [...y.set];
+    }
+    durum.kokler = true;
+  } finally {
+    await yaz(kokF, kokler); await yaz(durumF, durum);
+  }
+
+  // c) Diğer Türkçe mealler
+  const yazarF = path.join(KOK, 'yazarlar.json');
+  const yazarlar = await oku(yazarF, []);
+  const ak = (await akGetir('/authors')) || [];
+  const tr = ak.filter((y) => String(y.language || '').toLowerCase().startsWith('tr'));
+  for (const y of tr) {
+    const id = 'ak' + y.id;
+    if (!yazarlar.some((x) => x.id === id)) yazarlar.push({ id, ad: y.name, aciklama: y.description || '', kaynak: 'Açık Kuran' });
+  }
+  await yaz(yazarF, yazarlar);
+  for (const y of tr) {
+    const id = 'ak' + y.id;
+    if (durum.mealler[id]) continue;
+    for (const s of sureler) {
+      const mf = path.join(KOK, 'meal', s.id + '.json');
+      const m = await oku(mf, {});
+      if (m[id]) continue;
+      if (sureDoldu()) { await yaz(durumF, durum); throw new GunlukSinir('Süre doldu'); }
+      const d = await akGetir(`/surahs/${s.id}?author=${y.id}`);
+      const ayetler = d?.verses || [];
+      if (!ayetler.length) continue;
+      m[id] = ayetler.map((v) => ({ t: v.translation?.text || '', d: (v.translation?.footnotes || []).map((f) => f.text).filter(Boolean) }));
+      await yaz(mf, m);
+    }
+    durum.mealler[id] = true; await yaz(durumF, durum);
+    console.log(`[Açık Kuran] Meal tamam: ${y.name}`);
+  }
+}
+
+async function main() {
+  await asama1();
+  try { await asama2(); }
+  catch (e) { if (e instanceof GunlukSinir) console.log('Durdu:', e.message, '— sonraki çalıştırmada devam edecek.'); else throw e; }
+  await yaz(path.join(KOK, 'surum.json'), { tarih: new Date().toISOString(), acikkuran: !!AK_ANAHTAR });
+  console.log('Bitti.');
+}
 main().catch((e) => { console.error(e); process.exit(1); });
