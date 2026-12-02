@@ -1,6 +1,6 @@
 // Çevrimdışı önbellek: uygulama kabuğu ve data/ önce önbellekten; tefsirler ve yazı tipleri okundukça saklanır.
-const SURUM = 'kurann-v3';
-const KABUK = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'fonts/UthmanicHafs1Ver18.woff2'];
+const SURUM = 'kurann-v4';
+const KABUK = ['./', 'index.html', 'style.css?v=4', 'app.js?v=4', 'manifest.webmanifest', 'icon.svg', 'fonts/UthmanicHafs1Ver18.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SURUM).then((c) => c.addAll(KABUK)).then(() => self.skipWaiting()));
@@ -25,7 +25,7 @@ self.addEventListener('fetch', (e) => {
     }));
   } else if (ayniKaynak) {
     // kabuk: ağ öncelikli, olmazsa önbellek
-    e.respondWith(fetch(e.request).then((r) => {
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((r) => {
       if (r.ok) caches.open(SURUM).then((c) => c.put(e.request, r.clone()));
       return r;
     }).catch(() => caches.match(e.request).then((r) => r || caches.match('index.html'))));
