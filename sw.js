@@ -1,5 +1,5 @@
 // Çevrimdışı önbellek: uygulama kabuğu ve data/ önce önbellekten; tefsirler ve yazı tipleri okundukça saklanır.
-const SURUM = 'kurann-v1';
+const SURUM = 'kurann-v2';
 const KABUK = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (e) => {
@@ -16,13 +16,12 @@ self.addEventListener('fetch', (e) => {
   const veri = ayniKaynak && u.pathname.includes('/data/');
   const dis = /cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/.test(u.host);
   if (veri || dis) {
-    // önce önbellek, yoksa ağdan alıp sakla
+    // önbellekten hemen ver, arka planda tazele (veri her gece güncellenebilir)
     e.respondWith(caches.open('kurann-veri').then(async (c) => {
       const var_ = await c.match(e.request);
-      if (var_) return var_;
-      const r = await fetch(e.request);
-      if (r.ok) c.put(e.request, r.clone());
-      return r;
+      const ag = fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r; });
+      if (var_) { ag.catch(() => {}); return var_; }
+      return ag;
     }));
   } else if (ayniKaynak) {
     // kabuk: ağ öncelikli, olmazsa önbellek

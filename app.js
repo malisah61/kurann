@@ -57,10 +57,16 @@ const veri = {
   sureler: () => hafiza('sureler', async () => (await json('data/sureler.json')).map((s) => (s.inis
     ? { ...s, ad: s.anlam || s.ad, latin: s.ad, anlam: s.inis === 'makkah' ? 'Mekkî' : 'Medenî' }
     : s))),
-  yazarlar: () => hafiza('yazarlar', () => json('data/yazarlar.json')),
+  // Açık Kuran'da aynı meal varsa quran.com kopyasını gizle
+  yazarlar: () => hafiza('yazarlar', async () => {
+    const y = await json('data/yazarlar.json');
+    return y.filter((x) => !(String(x.id).startsWith('qc') && y.some((z) => String(z.id).startsWith('ak') && z.ad === x.ad)));
+  }),
   async varsayilanMeal() {
     const y = await veri.yazarlar();
     if (ayar.meal && y.some((x) => x.id === ayar.meal)) return ayar.meal;
+    const bekleyen = y.find((x) => x.ad === 'Elmalılı Hamdi Yazır');
+    if (bekleyen) return bekleyen.id;
     return (y.find((x) => /elmal/i.test(x.ad)) || y[0] || {}).id;
   },
   sure: (n) => hafiza('sure' + n, () => json(`data/sure/${n}.json`)),
@@ -295,12 +301,16 @@ async function kelimeAc(ayet, i) {
   try { kok = await veri.kok(w.r); } catch { kok = null; }
   const alan = $('#kokAlani'); if (!alan) return;
   if (!kok) { alan.innerHTML = `<div class="kutu"><h3>Kök <span class="kok-ar">${h(w.ra || '')}</span></h3><div class="kaynak">Bu kökün mana kaydı henüz yüklenmedi.</div></div>`; return; }
-  const manalar = manalaraBol(kok.anlam);
+  const [anlamHam, turkceTurev] = String(kok.anlam || '').split(/<strong>\s*Türkçe.{0,3}ye girmiş türevler\s*:?\s*<\/strong>/i);
+  const duz = (x) => paragraflar(x || '').join(' ');
+  const manalar = manalaraBol(duz(anlamHam));
+  const turkceTurevler = duz(turkceTurev);
   const yerler = kok.yer || [];
   alan.innerHTML = `
     <div class="kutu">
       <h3>Kök <span class="kok-ar">${h(kok.ar || w.ra || '')}</span> <span style="font-weight:400;color:var(--soluk)">${h(kok.okunus || kok.latin || '')}</span></h3>
       ${manalar.length ? `<div style="font-size:13px;color:var(--soluk)">Kökün lügat manaları:</div><ol class="manalar">${manalar.map((m) => `<li>${h(m)}</li>`).join('')}</ol>` : '<div class="kaynak">Bu kök için mana kaydı yok.</div>'}
+      ${turkceTurevler ? `<div style="margin-top:8px;font-size:14px"><b style="color:var(--ana2)">Türkçeye geçmiş kelimeler:</b> ${h(turkceTurevler)}</div>` : ''}
       ${kok.anlam_en ? `<details style="margin-top:8px"><summary class="kaynak" style="cursor:pointer">İngilizce karşılıklar</summary><div style="font-size:14px;margin-top:4px">${h(kok.anlam_en)}</div></details>` : ''}
     </div>
     ${kok.turevler && kok.turevler.length ? `<div class="kutu"><h3>Bu kökten Kur'an'daki kelimeler (${kok.turevler.reduce((t, x) => t + (x.n || 0), 0)} kez)</h3>
