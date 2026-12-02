@@ -1,6 +1,6 @@
 // Çevrimdışı önbellek: uygulama kabuğu ve data/ önce önbellekten; tefsirler ve yazı tipleri okundukça saklanır.
-const SURUM = 'kurann-v4';
-const KABUK = ['./', 'index.html', 'style.css?v=4', 'app.js?v=4', 'manifest.webmanifest', 'icon.svg', 'fonts/UthmanicHafs1Ver18.woff2'];
+const SURUM = 'kurann-v5';
+const KABUK = ['./', 'index.html', 'style.css?v=5', 'app.js?v=5', 'manifest.webmanifest', 'icon.svg', 'fonts/UthmanicHafs1Ver18.woff2', 'fonts/AmiriQuran.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SURUM).then((c) => c.addAll(KABUK)).then(() => self.skipWaiting()));
