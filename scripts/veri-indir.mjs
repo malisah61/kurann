@@ -11,13 +11,24 @@ const ESZAMANLI = Number(process.env.ESZAMANLI || 6);
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 const varMi = async (f) => { try { await access(f); return true; } catch { return false; } };
 
+const BASLIK = {
+  'User-Agent': 'kurann-veri-indirici (github.com/malisah61/kurann)',
+  Accept: 'application/json',
+};
+let ilkHata = true;
 async function getir(yol, deneme = 0) {
   try {
-    const r = await fetch(API + yol, { headers: { 'User-Agent': 'kurann-veri-indirici (github.com/malisah61/kurann)' } });
+    const r = await fetch(API + yol, { headers: BASLIK });
+    if (!r.ok && ilkHata) {
+      ilkHata = false;
+      const govde = (await r.clone().text()).slice(0, 600);
+      console.error(`TANI: ${yol} -> HTTP ${r.status}\nBaşlıklar: ${JSON.stringify(Object.fromEntries(r.headers))}\nGövde: ${govde}`);
+    }
     if (r.status === 429 || r.status >= 500) throw new Error('HTTP ' + r.status);
     if (!r.ok) { console.warn('Atlandı', yol, r.status); return null; }
     return (await r.json()).data;
   } catch (e) {
+    if (deneme === 0) console.error('AĞ/HTTP HATASI', yol, e.message, e.cause?.code || '');
     if (deneme >= 6) { console.error('BAŞARISIZ', yol, e.message); return null; }
     await bekle(1000 * 2 ** deneme);
     return getir(yol, deneme + 1);
