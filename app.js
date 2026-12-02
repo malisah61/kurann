@@ -53,7 +53,10 @@ const hafiza = (k, fn) => { if (!onbellek.has(k)) onbellek.set(k, fn().catch((e)
 const BESMELE = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
 
 const veri = {
-  sureler: () => hafiza('sureler', () => json('data/sureler.json')),
+  // quran.com listesinde Türkçe sure adı translated_name (anlam) alanında gelir
+  sureler: () => hafiza('sureler', async () => (await json('data/sureler.json')).map((s) => (s.inis
+    ? { ...s, ad: s.anlam || s.ad, latin: s.ad, anlam: s.inis === 'makkah' ? 'Mekkî' : 'Medenî' }
+    : s))),
   yazarlar: () => hafiza('yazarlar', () => json('data/yazarlar.json')),
   async varsayilanMeal() {
     const y = await veri.yazarlar();
@@ -131,7 +134,7 @@ async function listeGoster() {
   const liste = $('#sureListe');
   const ciz = (f) => {
     const q = trKucuk(f).trim();
-    const uygun = sureler.filter((s) => !q || String(s.id) === q || trKucuk(s.ad).includes(q) || trKucuk(s.anlam).includes(q) || (s.arapca || '').includes(f.trim()));
+    const uygun = sureler.filter((s) => !q || String(s.id) === q || trKucuk(s.ad).includes(q) || trKucuk(s.anlam).includes(q) || trKucuk(s.latin).includes(q) || (s.arapca || '').includes(f.trim()));
     liste.innerHTML = uygun.map((s) => `
       <button class="sure-satir" data-git="${s.id}:1">
         <div class="sure-no"><span>${s.id}</span></div>
