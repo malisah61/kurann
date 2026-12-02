@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a34">
+<title>Kur'an — Kelime, Mana, İşaret</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="ust">
+  <button class="ikon" id="btnGeri" aria-label="Sure listesi">☰</button>
+  <div class="baslik" id="baslik">Kur'an-ı Kerîm</div>
+  <button class="ikon" id="btnAra" aria-label="Ara">⌕</button>
+  <button class="ikon" id="btnAyar" aria-label="Ayarlar">⚙</button>
+</header>
+
+<main id="ana"></main>
+
+<div class="perde" id="perde" hidden></div>
+<section class="panel" id="panel" hidden aria-modal="true" role="dialog">
+  <div class="panel-tutamak"></div>
+  <button class="panel-kapat" id="panelKapat" aria-label="Kapat">✕</button>
+  <div class="panel-icerik" id="panelIcerik"></div>
+</section>
+
+<div class="bildirim" id="bildirim" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
