@@ -1,5 +1,6 @@
 name: Veri indir
 # quran.com ve (anahtar varsa) Açık Kuran API'den Kur'an verisini indirip data/ klasörüne işler.
+# Açık Kuran anahtarı eklendi (ACIKKURAN_KEY).
 on:
   workflow_dispatch:
   schedule:
