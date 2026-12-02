@@ -213,8 +213,37 @@ async function asama2() {
   }
 }
 
+/* ---------------- İmlâî (Türkiye mushafı) yazım ---------------- */
+async function imla() {
+  const sureler = await oku(path.join(KOK, 'sureler.json'), []);
+  for (const s of sureler) {
+    const f = path.join(KOK, 'sure', s.id + '.json');
+    const sv = await oku(f, null);
+    if (!sv || sv.imla) continue;
+    const ayetler = [];
+    for (let sayfa = 1; ; sayfa++) {
+      const d = await getir(`${QC}/verses/by_chapter/${s.id}?words=true&word_fields=text_imlaei&fields=text_imlaei&per_page=50&page=${sayfa}`, { aralik: 150 });
+      if (!d) throw new Error('quran.com imlâî metin alınamadı: sure ' + s.id);
+      ayetler.push(...d.verses);
+      if (!d.pagination?.next_page) break;
+    }
+    let uyumsuz = 0;
+    sv.ayetler.forEach((a, i) => {
+      const v = ayetler[i]; if (!v) return;
+      a.ai = v.text_imlaei;
+      const kel = (v.words || []).filter((w) => w.char_type_name === 'word');
+      if (kel.length === a.kelimeler.length) a.kelimeler.forEach((w, j) => { w.ai = kel[j].text_imlaei; });
+      else uyumsuz++;
+    });
+    sv.imla = true;
+    await yaz(f, sv);
+    console.log(`[imlâî] Sure ${s.id}${uyumsuz ? ` (${uyumsuz} ayette kelime sayısı farklı)` : ''}`);
+  }
+}
+
 async function main() {
   await asama1();
+  await imla();
   try { await asama2(); }
   catch (e) { if (e instanceof GunlukSinir) console.log('Durdu:', e.message, '— sonraki çalıştırmada devam edecek.'); else throw e; }
   await yaz(path.join(KOK, 'surum.json'), { tarih: new Date().toISOString(), acikkuran: !!AK_ANAHTAR });
