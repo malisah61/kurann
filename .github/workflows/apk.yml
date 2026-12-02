@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths-ignore: ['data/**', 'README.md']
   workflow_run:
-    workflows: ["Veri indir"]
+    workflows: ["Veri indir", "Yazı tipi"]
     types: [completed]
   workflow_dispatch:
 
@@ -38,6 +38,7 @@ jobs:
           cordova create uygulama com.malisah61.kurann "Kuran Kelime" --no-telemetry
           rm -rf uygulama/www/*
           cp index.html style.css app.js sw.js manifest.webmanifest icon.svg icon-512.png uygulama/www/
+          if [ -d fonts ]; then cp -r fonts uygulama/www/; fi
           if [ -d data ]; then cp -r data uygulama/www/; fi
           mkdir -p uygulama/res && cp icon-512.png uygulama/res/icon.png
           cd uygulama

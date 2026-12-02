@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["Veri indir"]
+    workflows: ["Veri indir", "Yazı tipi"]
     types: [completed]
   workflow_dispatch:
 

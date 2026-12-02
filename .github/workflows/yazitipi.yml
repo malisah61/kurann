@@ -1,0 +1,33 @@
+name: Yazı tipi
+# Arapça metin quran.com'un Osmânî (Uthmani) metnidir; harekelerin doğru oturması için
+# bu metne göre hazırlanmış KFGQPC Uthmanic Script HAFS yazı tipi (Kral Fahd Mushaf Matbaası) repoya eklenir.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/yazitipi.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yazı tipini indir
+        run: |
+          mkdir -p fonts
+          B=https://raw.githubusercontent.com/quran/quran.com-frontend-next/production/public/fonts/quran/hafs/uthmanic_hafs
+          curl -fsSL -o fonts/UthmanicHafs1Ver18.woff2 $B/UthmanicHafs1Ver18.woff2
+          curl -fsSL -o fonts/UthmanicHafs1Ver18.ttf $B/UthmanicHafs1Ver18.ttf
+          ls -la fonts
+      - name: Kaydet
+        run: |
+          git config user.name "kurann-bot"
+          git config user.email "kurann-bot@users.noreply.github.com"
+          git add fonts
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "KFGQPC Uthmanic HAFS yazı tipi eklendi"
+          git pull --rebase origin main
+          git push origin HEAD:main
