@@ -1,136 +1,116 @@
-Açık Kuran kelime örneği: [{"id":30751,"sort_number":1,"transcription_tr":"bismi","transcription_en":"bis'mi","arabic":"بِسْمِ","translation_tr":"adıyla","translation_en":"In (the) name","details":[[{"tr":"isim","en":"noun"}],[],[],[],[{"tr":"eril","en":"masculine"}],[],[{"tr":"mecrur isim","en":"genitive case"}],[]],"audio_url":null,"root":{"id":1,"latin":"smw","arabic":"سمو","mean":"yüce/yüksek olmak, yükseltilmiş, çatı, tavan; isim, sıfat, nitelik; semavat - yükseklikler/gökler/yağmur, yağmur bulutları. ism - Bir şeyin/nesnenin ayırt edici işareti <br><br><strong>Türkçe’ye girmiş türevler : </strong>sema, semavat, alaimsema, isim, bismillah (besmele), esami, esma, tesmiye (müsemma)","mean_en":"To be noble/high, el
-[Açık Kuran] Sure 1 kelimeleri tamam
-[Açık Kuran] Sure 2 kelimeleri tamam
-[Açık Kuran] Sure 3 kelimeleri tamam
-[Açık Kuran] Sure 4 kelimeleri tamam
-[Açık Kuran] Sure 5 kelimeleri tamam
-[Açık Kuran] Sure 6 kelimeleri tamam
-[Açık Kuran] Sure 7 kelimeleri tamam
-[Açık Kuran] Sure 8 kelimeleri tamam
-[Açık Kuran] Sure 9 kelimeleri tamam
-[Açık Kuran] Sure 10 kelimeleri tamam
-[Açık Kuran] Sure 11 kelimeleri tamam
-[Açık Kuran] Sure 12 kelimeleri tamam
-[Açık Kuran] Sure 13 kelimeleri tamam
-[Açık Kuran] Sure 14 kelimeleri tamam
-[Açık Kuran] Sure 15 kelimeleri tamam
-[Açık Kuran] Sure 16 kelimeleri tamam
-[Açık Kuran] Sure 17 kelimeleri tamam
-[Açık Kuran] Sure 18 kelimeleri tamam
-[Açık Kuran] Sure 19 kelimeleri tamam
-[Açık Kuran] Sure 20 kelimeleri tamam
-[Açık Kuran] Sure 21 kelimeleri tamam
-[Açık Kuran] Sure 22 kelimeleri tamam
-[Açık Kuran] Sure 23 kelimeleri tamam
-[Açık Kuran] Sure 24 kelimeleri tamam
-[Açık Kuran] Sure 25 kelimeleri tamam
-[Açık Kuran] Sure 26 kelimeleri tamam
-[Açık Kuran] Sure 27 kelimeleri tamam
-[Açık Kuran] Sure 28 kelimeleri tamam
-[Açık Kuran] Sure 29 kelimeleri tamam
-[Açık Kuran] Sure 30 kelimeleri tamam
-[Açık Kuran] Sure 31 kelimeleri tamam
-[Açık Kuran] Sure 32 kelimeleri tamam
-[Açık Kuran] Sure 33 kelimeleri tamam
-[Açık Kuran] Sure 34 kelimeleri tamam
-[Açık Kuran] Sure 35 kelimeleri tamam
-[Açık Kuran] Sure 36 kelimeleri tamam
-[Açık Kuran] Sure 37 kelimeleri tamam
-[Açık Kuran] Sure 38 kelimeleri tamam
-[Açık Kuran] Sure 39 kelimeleri tamam
-[Açık Kuran] Sure 40 kelimeleri tamam
-[Açık Kuran] Sure 41 kelimeleri tamam
-[Açık Kuran] Sure 42 kelimeleri tamam
-[Açık Kuran] Sure 43 kelimeleri tamam
-[Açık Kuran] Sure 44 kelimeleri tamam
-[Açık Kuran] Sure 45 kelimeleri tamam
-[Açık Kuran] Sure 46 kelimeleri tamam
-[Açık Kuran] Sure 47 kelimeleri tamam
-[Açık Kuran] Sure 48 kelimeleri tamam
-[Açık Kuran] Sure 49 kelimeleri tamam
-[Açık Kuran] Sure 50 kelimeleri tamam
-[Açık Kuran] Sure 51 kelimeleri tamam
-[Açık Kuran] Sure 52 kelimeleri tamam
-[Açık Kuran] Sure 53 kelimeleri tamam
-[Açık Kuran] Sure 54 kelimeleri tamam
-[Açık Kuran] Sure 55 kelimeleri tamam
-[Açık Kuran] Sure 56 kelimeleri tamam
-[Açık Kuran] Sure 57 kelimeleri tamam
-[Açık Kuran] Sure 58 kelimeleri tamam
-[Açık Kuran] Sure 59 kelimeleri tamam
-[Açık Kuran] Sure 60 kelimeleri tamam
-[Açık Kuran] Sure 61 kelimeleri tamam
-[Açık Kuran] Sure 62 kelimeleri tamam
-[Açık Kuran] Sure 63 kelimeleri tamam
-[Açık Kuran] Sure 64 kelimeleri tamam
-[Açık Kuran] Sure 65 kelimeleri tamam
-[Açık Kuran] Sure 66 kelimeleri tamam
-[Açık Kuran] Sure 67 kelimeleri tamam
-[Açık Kuran] Sure 68 kelimeleri tamam
-[Açık Kuran] Sure 69 kelimeleri tamam
-[Açık Kuran] Sure 70 kelimeleri tamam
-[Açık Kuran] Sure 71 kelimeleri tamam
-[Açık Kuran] Sure 72 kelimeleri tamam
-[Açık Kuran] Sure 73 kelimeleri tamam
-[Açık Kuran] Sure 74 kelimeleri tamam
-[Açık Kuran] Sure 75 kelimeleri tamam
-[Açık Kuran] Sure 76 kelimeleri tamam
-[Açık Kuran] Sure 77 kelimeleri tamam
-[Açık Kuran] Sure 78 kelimeleri tamam
-[Açık Kuran] Sure 79 kelimeleri tamam
-[Açık Kuran] Sure 80 kelimeleri tamam
-[Açık Kuran] Sure 81 kelimeleri tamam
-[Açık Kuran] Sure 82 kelimeleri tamam
-[Açık Kuran] Sure 83 kelimeleri tamam
-[Açık Kuran] Sure 84 kelimeleri tamam
-[Açık Kuran] Sure 85 kelimeleri tamam
-[Açık Kuran] Sure 86 kelimeleri tamam
-[Açık Kuran] Sure 87 kelimeleri tamam
-[Açık Kuran] Sure 88 kelimeleri tamam
-[Açık Kuran] Sure 89 kelimeleri tamam
-[Açık Kuran] Sure 90 kelimeleri tamam
-[Açık Kuran] Sure 91 kelimeleri tamam
-[Açık Kuran] Sure 92 kelimeleri tamam
-[Açık Kuran] Sure 93 kelimeleri tamam
-[Açık Kuran] Sure 94 kelimeleri tamam
-[Açık Kuran] Sure 95 kelimeleri tamam
-[Açık Kuran] Sure 96 kelimeleri tamam
-[Açık Kuran] Sure 97 kelimeleri tamam
-[Açık Kuran] Sure 98 kelimeleri tamam
-[Açık Kuran] Sure 99 kelimeleri tamam
-[Açık Kuran] Sure 100 kelimeleri tamam
-[Açık Kuran] Sure 101 kelimeleri tamam
-[Açık Kuran] Sure 102 kelimeleri tamam
-[Açık Kuran] Sure 103 kelimeleri tamam
-[Açık Kuran] Sure 104 kelimeleri tamam
-[Açık Kuran] Sure 105 kelimeleri tamam
-[Açık Kuran] Sure 106 kelimeleri tamam
-[Açık Kuran] Sure 107 kelimeleri tamam
-[Açık Kuran] Sure 108 kelimeleri tamam
-[Açık Kuran] Sure 109 kelimeleri tamam
-[Açık Kuran] Sure 110 kelimeleri tamam
-[Açık Kuran] Sure 111 kelimeleri tamam
-[Açık Kuran] Sure 112 kelimeleri tamam
-[Açık Kuran] Sure 113 kelimeleri tamam
-[Açık Kuran] Sure 114 kelimeleri tamam
-Açık Kuran kök örneği: {"id":1,"latin":"smw","arabic":"سمو","transcription":"Sin-Mim-Vav","transcription_en":"Sin-Mim-Vav","mean":"yüce/yüksek olmak, yükseltilmiş, çatı, tavan; isim, sıfat, nitelik; semavat - yükseklikler/gökler/yağmur, yağmur bulutları. ism - Bir şeyin/nesnenin ayırt edici işareti <br><br><strong>Türkçe’ye girmiş türevler : </strong>sema, semavat, alaimsema, isim, bismillah (besmele), esami, esma, tesmiye (müsemma)","mean_en":"To be noble/high, elevated, roof, ceiling; name, adjective, quality; semavat - heights/skies/rain, rain clouds. ism - A distinguishing mark of a thing/object.","diffs":[{"id":8,"diff":"سَمَاء","count":310,"translation":"göğe","transcription":"semain","translation_en":"heave
-[Açık Kuran] Meal tamam: Ahmed Hulusi
-[Açık Kuran] Meal tamam: Ali Bulaç
-[Açık Kuran] Meal tamam: Bayraktar Bayraklı
-[Açık Kuran] Meal tamam: Diyanet İşleri
-[Açık Kuran] Meal tamam: Edip Yüksel (Eski Baskı)
-[Açık Kuran] Meal tamam: Elmalılı Hamdi Yazır
-[Açık Kuran] Meal tamam: Elmalılı (sadeleştirilmiş)
-[Açık Kuran] Meal tamam: Gültekin Onan
-[Açık Kuran] Meal tamam: Hasan Basri Çantay
-[Açık Kuran] Meal tamam: İbni Kesir
-[Açık Kuran] Meal tamam: Muhammed Esed
-[Açık Kuran] Meal tamam: Şaban Piriş
-[Açık Kuran] Meal tamam: Süleyman Ateş
-[Açık Kuran] Meal tamam: Yaşar Nuri Öztürk
-[Açık Kuran] Meal tamam: Mustafa İslamoğlu
-[Açık Kuran] Meal tamam: Erhan Aktaş (Eski Baskı)
-[Açık Kuran] Meal tamam: Ali Rıza Safa
-[Açık Kuran] Meal tamam: Mehmet Okuyan
-Durdu: Günlük sınır doldu (55565 sn sonra açılacak) — sonraki çalıştırmada devam edecek.
+[imlâî] Sure 1
+[imlâî] Sure 2
+[imlâî] Sure 3
+[imlâî] Sure 4
+[imlâî] Sure 5
+[imlâî] Sure 6
+[imlâî] Sure 7
+[imlâî] Sure 8
+[imlâî] Sure 9
+[imlâî] Sure 10
+[imlâî] Sure 11
+[imlâî] Sure 12
+[imlâî] Sure 13
+[imlâî] Sure 14
+[imlâî] Sure 15
+[imlâî] Sure 16
+[imlâî] Sure 17
+[imlâî] Sure 18
+[imlâî] Sure 19
+[imlâî] Sure 20
+[imlâî] Sure 21
+[imlâî] Sure 22
+[imlâî] Sure 23
+[imlâî] Sure 24
+[imlâî] Sure 25
+[imlâî] Sure 26
+[imlâî] Sure 27
+[imlâî] Sure 28
+[imlâî] Sure 29
+[imlâî] Sure 30
+[imlâî] Sure 31
+[imlâî] Sure 32
+[imlâî] Sure 33
+[imlâî] Sure 34
+[imlâî] Sure 35
+[imlâî] Sure 36
+[imlâî] Sure 37
+[imlâî] Sure 38
+[imlâî] Sure 39
+[imlâî] Sure 40
+[imlâî] Sure 41
+[imlâî] Sure 42
+[imlâî] Sure 43
+[imlâî] Sure 44
+[imlâî] Sure 45
+[imlâî] Sure 46
+[imlâî] Sure 47
+[imlâî] Sure 48
+[imlâî] Sure 49
+[imlâî] Sure 50
+[imlâî] Sure 51
+[imlâî] Sure 52
+[imlâî] Sure 53
+[imlâî] Sure 54
+[imlâî] Sure 55
+[imlâî] Sure 56
+[imlâî] Sure 57
+[imlâî] Sure 58
+[imlâî] Sure 59
+[imlâî] Sure 60
+[imlâî] Sure 61
+[imlâî] Sure 62
+[imlâî] Sure 63
+[imlâî] Sure 64
+[imlâî] Sure 65
+[imlâî] Sure 66
+[imlâî] Sure 67
+[imlâî] Sure 68
+[imlâî] Sure 69
+[imlâî] Sure 70
+[imlâî] Sure 71
+[imlâî] Sure 72
+[imlâî] Sure 73
+[imlâî] Sure 74
+[imlâî] Sure 75
+[imlâî] Sure 76
+[imlâî] Sure 77
+[imlâî] Sure 78
+[imlâî] Sure 79
+[imlâî] Sure 80
+[imlâî] Sure 81
+[imlâî] Sure 82
+[imlâî] Sure 83
+[imlâî] Sure 84
+[imlâî] Sure 85
+[imlâî] Sure 86
+[imlâî] Sure 87
+[imlâî] Sure 88
+[imlâî] Sure 89
+[imlâî] Sure 90
+[imlâî] Sure 91
+[imlâî] Sure 92
+[imlâî] Sure 93
+[imlâî] Sure 94
+[imlâî] Sure 95
+[imlâî] Sure 96
+[imlâî] Sure 97
+[imlâî] Sure 98
+[imlâî] Sure 99
+[imlâî] Sure 100
+[imlâî] Sure 101
+[imlâî] Sure 102
+[imlâî] Sure 103
+[imlâî] Sure 104
+[imlâî] Sure 105
+[imlâî] Sure 106
+[imlâî] Sure 107
+[imlâî] Sure 108
+[imlâî] Sure 109
+[imlâî] Sure 110
+[imlâî] Sure 111
+[imlâî] Sure 112
+[imlâî] Sure 113
+[imlâî] Sure 114
+Durdu: Günlük sınır doldu (46542 sn sonra açılacak) — sonraki çalıştırmada devam edecek.
 Bitti.
