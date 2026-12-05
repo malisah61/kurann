@@ -1,11 +1,1 @@
-[Açık Kuran] Meal tamam: Erhan Aktaş (10. Baskı)
-[Açık Kuran] Meal tamam: Süleymaniye Vakfı (Eski Baskı)
-HTTP 404 https://api.acikkuran.com/v1/surahs/64?author=52 {"error":{"code":"author_not_found","message":"No translation by this author. See /v1/authors for valid ids."}}
-HTTP 404 https://api.acikkuran.com/v1/surahs/66?author=52 {"error":{"code":"author_not_found","message":"No translation by this author. See /v1/authors for valid ids."}}
-[Açık Kuran] Meal tamam: Süleymaniye Vakfı
-[Açık Kuran] Meal tamam: Edip Yüksel
-[Açık Kuran] Meal tamam: Erhan Aktaş (15. Baskı)
-[Açık Kuran] Meal tamam: Erhan Aktaş
-[Açık Kuran] Meal tamam: Şinasi Güneş
-[Açık Kuran] Meal tamam: Nursel Durabay
 Bitti.
