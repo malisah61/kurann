@@ -1,0 +1,57 @@
+{
+ "tusteri": {
+  "ayet": 865,
+  "sure": 109,
+  "mb": 0.6
+ },
+ "sulemi": {
+  "ayet": 1992,
+  "sure": 105,
+  "mb": 2.3
+ },
+ "kuseyri": {
+  "ayet": 3657,
+  "sure": 113,
+  "mb": 5.3
+ },
+ "bakli": {
+  "ayet": 1659,
+  "sure": 110,
+  "mb": 4.6
+ },
+ "kasani": {
+  "ayet": 849,
+  "sure": 113,
+  "mb": 4.5
+ },
+ "bursevi": {
+  "ayet": 5794,
+  "sure": 113,
+  "mb": 23.9
+ },
+ "ibnacibe": {
+  "ayet": 1808,
+  "sure": 113,
+  "mb": 20.7
+ },
+ "maturidi": {
+  "ayet": 1102,
+  "sure": 113,
+  "mb": 33.0
+ },
+ "geylani": {
+  "ayet": 1121,
+  "sure": 113,
+  "mb": 10.8
+ },
+ "necmiyye": {
+  "ayet": 1040,
+  "sure": 112,
+  "mb": 10.3
+ },
+ "nisaburi": {
+  "ayet": 257,
+  "sure": 64,
+  "mb": 10.6
+ }
+}
