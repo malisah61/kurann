@@ -1,0 +1,671 @@
+{
+ "aciklama": "Ayette Allah'a nispetle geçen isim ve sıfatların kısa sözlük anlamları. Ayetteki isimler otomatik tespit edilir (ismin hemen öncesinde 'Allah', 'Rab', 'O' gibi bir ifade ya da başka bir isim bulunduğunda).",
+ "isimler": [
+  {
+   "ad": "er-Rahmân",
+   "ar": "الرَّحْمٰنُ",
+   "anlam": "Rahmeti bütün varlıkları kuşatan, dünyada her canlıya merhamet eden",
+   "f": [
+    "رحمن"
+   ],
+   "her": true
+  },
+  {
+   "ad": "er-Rahîm",
+   "ar": "الرَّحِيمُ",
+   "anlam": "Merhameti sürekli olan, müminlere âhirette özel rahmetiyle muamele eden",
+   "f": [
+    "رحيم"
+   ]
+  },
+  {
+   "ad": "el-Melik",
+   "ar": "الْمَلِكُ",
+   "anlam": "Mülkün gerçek sahibi, mutlak hükümdar",
+   "f": [
+    "ملك"
+   ],
+   "siki": true,
+   "hareke": "مَلِك"
+  },
+  {
+   "ad": "el-Mâlik",
+   "ar": "مَالِكُ",
+   "anlam": "Sahip olan, hükmü elinde bulunduran",
+   "f": [
+    "مالك"
+   ]
+  },
+  {
+   "ad": "el-Kuddûs",
+   "ar": "الْقُدُّوسُ",
+   "anlam": "Her türlü eksiklikten, kusurdan arınmış, tertemiz",
+   "f": [
+    "قدوس"
+   ],
+   "her": true
+  },
+  {
+   "ad": "es-Selâm",
+   "ar": "السَّلَامُ",
+   "anlam": "Her türlü kusurdan salim olan, esenlik veren",
+   "f": [
+    "سلام"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "el-Mü'min",
+   "ar": "الْمُؤْمِنُ",
+   "anlam": "Güven veren, emniyete kavuşturan, vaadine sadık",
+   "f": [
+    "مؤمن"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "el-Müheymin",
+   "ar": "الْمُهَيْمِنُ",
+   "anlam": "Her şeyi gözetip koruyan",
+   "f": [
+    "مهيمن"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "el-Azîz",
+   "ar": "الْعَزِيزُ",
+   "anlam": "İzzet sahibi, mağlup edilemeyen, mutlak galip",
+   "f": [
+    "عزيز"
+   ]
+  },
+  {
+   "ad": "el-Cebbâr",
+   "ar": "الْجَبَّارُ",
+   "anlam": "Dilediğini yaptırmaya gücü yeten; kırığı onaran, eksiği tamamlayan",
+   "f": [
+    "جبار"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "el-Mütekebbir",
+   "ar": "الْمُتَكَبِّرُ",
+   "anlam": "Büyüklükte eşi benzeri olmayan",
+   "f": [
+    "متكبر"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "el-Hâlık",
+   "ar": "الْخَالِقُ",
+   "anlam": "Yaratan, yoktan var eden",
+   "f": [
+    "خالق"
+   ]
+  },
+  {
+   "ad": "el-Hallâk",
+   "ar": "الْخَلَّاقُ",
+   "anlam": "Durmadan yaratan, yaratması sınırsız olan",
+   "f": [
+    "خلاق"
+   ]
+  },
+  {
+   "ad": "el-Bâri'",
+   "ar": "الْبَارِئُ",
+   "anlam": "Kusursuz ve birbirine uyumlu biçimde yaratan",
+   "f": [
+    "بارئ"
+   ]
+  },
+  {
+   "ad": "el-Musavvir",
+   "ar": "الْمُصَوِّرُ",
+   "anlam": "Her varlığa şekil ve suret veren",
+   "f": [
+    "مصور"
+   ]
+  },
+  {
+   "ad": "el-Fâtır",
+   "ar": "فَاطِرُ",
+   "anlam": "Örneksiz olarak yaratan, yokluğu yararak var eden",
+   "f": [
+    "فاطر"
+   ]
+  },
+  {
+   "ad": "el-Bedî'",
+   "ar": "الْبَدِيعُ",
+   "anlam": "Benzersiz ve örneksiz yaratan",
+   "f": [
+    "بديع"
+   ]
+  },
+  {
+   "ad": "el-Gaffâr",
+   "ar": "الْغَفَّارُ",
+   "anlam": "Günahları tekrar tekrar bağışlayan",
+   "f": [
+    "غفار"
+   ]
+  },
+  {
+   "ad": "el-Gafûr",
+   "ar": "الْغَفُورُ",
+   "anlam": "Bağışlaması çok olan, kusurları örten",
+   "f": [
+    "غفور"
+   ]
+  },
+  {
+   "ad": "el-Kahhâr",
+   "ar": "الْقَهَّارُ",
+   "anlam": "Her şeye galip gelen, her şey kudretine boyun eğen",
+   "f": [
+    "قهار"
+   ]
+  },
+  {
+   "ad": "el-Kâhir",
+   "ar": "الْقَاهِرُ",
+   "anlam": "Kullarının üstünde mutlak hâkimiyet sahibi",
+   "f": [
+    "قاهر"
+   ]
+  },
+  {
+   "ad": "el-Vehhâb",
+   "ar": "الْوَهَّابُ",
+   "anlam": "Karşılık beklemeden bol bol bağışlayan",
+   "f": [
+    "وهاب"
+   ]
+  },
+  {
+   "ad": "er-Rezzâk",
+   "ar": "الرَّزَّاقُ",
+   "anlam": "Bütün canlıların rızkını veren",
+   "f": [
+    "رزاق"
+   ]
+  },
+  {
+   "ad": "el-Fettâh",
+   "ar": "الْفَتَّاحُ",
+   "anlam": "Hayır ve rahmet kapılarını açan; kullar arasında hükmeden",
+   "f": [
+    "فتاح"
+   ]
+  },
+  {
+   "ad": "el-Alîm",
+   "ar": "الْعَلِيمُ",
+   "anlam": "Her şeyi bütün incelikleriyle bilen",
+   "f": [
+    "عليم"
+   ]
+  },
+  {
+   "ad": "es-Semî'",
+   "ar": "السَّمِيعُ",
+   "anlam": "Her şeyi işiten",
+   "f": [
+    "سميع"
+   ]
+  },
+  {
+   "ad": "el-Basîr",
+   "ar": "الْبَصِيرُ",
+   "anlam": "Her şeyi gören",
+   "f": [
+    "بصير"
+   ]
+  },
+  {
+   "ad": "el-Hakîm",
+   "ar": "الْحَكِيمُ",
+   "anlam": "Her işi hikmetle, yerli yerince yapan",
+   "f": [
+    "حكيم"
+   ]
+  },
+  {
+   "ad": "el-Latîf",
+   "ar": "اللَّطِيفُ",
+   "anlam": "Lütfu ve ikramı bol; en ince şeyleri bilen",
+   "f": [
+    "لطيف"
+   ]
+  },
+  {
+   "ad": "el-Habîr",
+   "ar": "الْخَبِيرُ",
+   "anlam": "Her şeyin iç yüzünden haberdar olan",
+   "f": [
+    "خبير"
+   ]
+  },
+  {
+   "ad": "el-Halîm",
+   "ar": "الْحَلِيمُ",
+   "anlam": "Cezalandırmakta acele etmeyen, yumuşak davranan",
+   "f": [
+    "حليم"
+   ]
+  },
+  {
+   "ad": "el-Azîm",
+   "ar": "الْعَظِيمُ",
+   "anlam": "Pek büyük, azamet sahibi",
+   "f": [
+    "عظيم"
+   ]
+  },
+  {
+   "ad": "eş-Şekûr",
+   "ar": "الشَّكُورُ",
+   "anlam": "Az amele çok mükâfat veren",
+   "f": [
+    "شكور"
+   ]
+  },
+  {
+   "ad": "eş-Şâkir",
+   "ar": "الشَّاكِرُ",
+   "anlam": "İyiliğin karşılığını fazlasıyla veren",
+   "f": [
+    "شاكر"
+   ]
+  },
+  {
+   "ad": "el-Aliyy",
+   "ar": "الْعَلِيُّ",
+   "anlam": "Pek yüce",
+   "f": [
+    "علي"
+   ]
+  },
+  {
+   "ad": "el-A'lâ",
+   "ar": "الْأَعْلٰى",
+   "anlam": "En yüce",
+   "f": [
+    "اعلى"
+   ]
+  },
+  {
+   "ad": "el-Kebîr",
+   "ar": "الْكَبِيرُ",
+   "anlam": "Pek büyük",
+   "f": [
+    "كبير"
+   ]
+  },
+  {
+   "ad": "el-Müteâl",
+   "ar": "الْمُتَعَالِ",
+   "anlam": "Her şeyin üstünde olan, yüceler yücesi",
+   "f": [
+    "متعال"
+   ]
+  },
+  {
+   "ad": "el-Hafîz",
+   "ar": "الْحَفِيظُ",
+   "anlam": "Her şeyi koruyup gözeten",
+   "f": [
+    "حفيظ"
+   ]
+  },
+  {
+   "ad": "el-Mukît",
+   "ar": "الْمُقِيتُ",
+   "anlam": "Her canlının azığını veren, gücü her şeye yeten",
+   "f": [
+    "مقيت"
+   ]
+  },
+  {
+   "ad": "el-Hasîb",
+   "ar": "الْحَسِيبُ",
+   "anlam": "Kullarını hesaba çeken; kuluna yeten",
+   "f": [
+    "حسيب"
+   ]
+  },
+  {
+   "ad": "el-Kerîm",
+   "ar": "الْكَرِيمُ",
+   "anlam": "Cömert, ikramı bol olan",
+   "f": [
+    "كريم"
+   ]
+  },
+  {
+   "ad": "el-Ekrem",
+   "ar": "الْأَكْرَمُ",
+   "anlam": "Cömertlerin en cömerdi",
+   "f": [
+    "اكرم"
+   ]
+  },
+  {
+   "ad": "er-Rakîb",
+   "ar": "الرَّقِيبُ",
+   "anlam": "Her şeyi gözetleyen",
+   "f": [
+    "رقيب"
+   ]
+  },
+  {
+   "ad": "el-Mücîb",
+   "ar": "الْمُجِيبُ",
+   "anlam": "Dualara karşılık veren",
+   "f": [
+    "مجيب"
+   ]
+  },
+  {
+   "ad": "el-Karîb",
+   "ar": "الْقَرِيبُ",
+   "anlam": "Kuluna yakın olan",
+   "f": [
+    "قريب"
+   ]
+  },
+  {
+   "ad": "el-Vâsi'",
+   "ar": "الْوَاسِعُ",
+   "anlam": "İlmi, rahmeti ve kudreti her şeyi kuşatan",
+   "f": [
+    "واسع"
+   ]
+  },
+  {
+   "ad": "el-Vedûd",
+   "ar": "الْوَدُودُ",
+   "anlam": "Kullarını seven ve sevilmeye en layık olan",
+   "f": [
+    "ودود"
+   ]
+  },
+  {
+   "ad": "el-Mecîd",
+   "ar": "الْمَجِيدُ",
+   "anlam": "Şanı yüce, şerefi büyük",
+   "f": [
+    "مجيد"
+   ]
+  },
+  {
+   "ad": "eş-Şehîd",
+   "ar": "الشَّهِيدُ",
+   "anlam": "Her şeye şahit olan",
+   "f": [
+    "شهيد"
+   ]
+  },
+  {
+   "ad": "el-Hakk",
+   "ar": "الْحَقُّ",
+   "anlam": "Varlığı gerçek ve değişmez olan, hakkın ta kendisi",
+   "f": [
+    "حق"
+   ],
+   "siki": true,
+   "cokSiki": true
+  },
+  {
+   "ad": "el-Mübîn",
+   "ar": "الْمُبِينُ",
+   "anlam": "Hakikati apaçık gösteren",
+   "f": [
+    "مبين"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "el-Vekîl",
+   "ar": "الْوَكِيلُ",
+   "anlam": "Kendisine dayanılan, kulunun işlerini yoluna koyan",
+   "f": [
+    "وكيل"
+   ]
+  },
+  {
+   "ad": "el-Kaviyy",
+   "ar": "الْقَوِيُّ",
+   "anlam": "Pek güçlü",
+   "f": [
+    "قوي"
+   ]
+  },
+  {
+   "ad": "el-Metîn",
+   "ar": "الْمَتِينُ",
+   "anlam": "Pek sağlam, kuvveti hiç eksilmeyen",
+   "f": [
+    "متين"
+   ]
+  },
+  {
+   "ad": "el-Veliyy",
+   "ar": "الْوَلِيُّ",
+   "anlam": "İnananların dostu ve yardımcısı",
+   "f": [
+    "ولي"
+   ]
+  },
+  {
+   "ad": "en-Nasîr",
+   "ar": "النَّصِيرُ",
+   "anlam": "Yardım eden",
+   "f": [
+    "نصير"
+   ]
+  },
+  {
+   "ad": "el-Hamîd",
+   "ar": "الْحَمِيدُ",
+   "anlam": "Övülmeye layık olan",
+   "f": [
+    "حميد"
+   ]
+  },
+  {
+   "ad": "el-Hayy",
+   "ar": "الْحَيُّ",
+   "anlam": "Diri; hayatı ezelî ve ebedî olan",
+   "f": [
+    "حي"
+   ]
+  },
+  {
+   "ad": "el-Kayyûm",
+   "ar": "الْقَيُّومُ",
+   "anlam": "Kendi zatıyla kaim; her şeyi ayakta tutan",
+   "f": [
+    "قيوم"
+   ],
+   "her": true
+  },
+  {
+   "ad": "el-Vâhid",
+   "ar": "الْوَاحِدُ",
+   "anlam": "Tek, eşi ve ortağı olmayan",
+   "f": [
+    "واحد"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "el-Ehad",
+   "ar": "الْأَحَدُ",
+   "anlam": "Zatında bir, hiçbir şekilde bölünmeyen",
+   "f": [
+    "احد"
+   ],
+   "siki": true,
+   "ozel": "ehad"
+  },
+  {
+   "ad": "es-Samed",
+   "ar": "الصَّمَدُ",
+   "anlam": "Her şeyin kendisine muhtaç olduğu, hiçbir şeye muhtaç olmayan",
+   "f": [
+    "صمد"
+   ],
+   "her": true
+  },
+  {
+   "ad": "el-Kādir",
+   "ar": "الْقَادِرُ",
+   "anlam": "Her şeye gücü yeten",
+   "f": [
+    "قادر"
+   ]
+  },
+  {
+   "ad": "el-Kadîr",
+   "ar": "الْقَدِيرُ",
+   "anlam": "Kudreti sınırsız olan",
+   "f": [
+    "قدير"
+   ]
+  },
+  {
+   "ad": "el-Muktedir",
+   "ar": "الْمُقْتَدِرُ",
+   "anlam": "Kudretiyle her şeye hâkim olan",
+   "f": [
+    "مقتدر"
+   ]
+  },
+  {
+   "ad": "el-Evvel",
+   "ar": "الْأَوَّلُ",
+   "anlam": "Varlığının başlangıcı olmayan",
+   "f": [
+    "اول"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "el-Âhir",
+   "ar": "الْآخِرُ",
+   "anlam": "Varlığının sonu olmayan",
+   "f": [
+    "اخر"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "ez-Zâhir",
+   "ar": "الظَّاهِرُ",
+   "anlam": "Varlığı eserleriyle apaçık olan",
+   "f": [
+    "ظاهر"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "el-Bâtın",
+   "ar": "الْبَاطِنُ",
+   "anlam": "Zatının künhü idrak edilemeyen; her şeyin içyüzünü bilen",
+   "f": [
+    "باطن"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "el-Berr",
+   "ar": "الْبَرُّ",
+   "anlam": "İyiliği ve ihsanı bol olan",
+   "f": [
+    "بر"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "et-Tevvâb",
+   "ar": "التَّوَّابُ",
+   "anlam": "Tövbeleri çokça kabul eden",
+   "f": [
+    "تواب"
+   ]
+  },
+  {
+   "ad": "el-Afüvv",
+   "ar": "الْعَفُوُّ",
+   "anlam": "Günahları affedip silen",
+   "f": [
+    "عفو"
+   ]
+  },
+  {
+   "ad": "er-Raûf",
+   "ar": "الرَّءُوفُ",
+   "anlam": "Çok şefkatli",
+   "f": [
+    "رءوف",
+    "رؤوف"
+   ]
+  },
+  {
+   "ad": "el-Ganiyy",
+   "ar": "الْغَنِيُّ",
+   "anlam": "Hiçbir şeye muhtaç olmayan",
+   "f": [
+    "غني"
+   ]
+  },
+  {
+   "ad": "en-Nûr",
+   "ar": "النُّورُ",
+   "anlam": "Gökleri ve yeri aydınlatan, nurların kaynağı",
+   "f": [
+    "نور"
+   ],
+   "siki": true
+  },
+  {
+   "ad": "el-Hâdî",
+   "ar": "الْهَادِي",
+   "anlam": "Hidayet veren, doğru yolu gösteren",
+   "f": [
+    "هادي",
+    "هاد"
+   ]
+  },
+  {
+   "ad": "el-Muhît",
+   "ar": "الْمُحِيطُ",
+   "anlam": "İlmi ve kudretiyle her şeyi kuşatan",
+   "f": [
+    "محيط"
+   ]
+  },
+  {
+   "ad": "el-Câmi'",
+   "ar": "الْجَامِعُ",
+   "anlam": "İnsanları toplayan; zıtları bir araya getiren",
+   "f": [
+    "جامع"
+   ]
+  },
+  {
+   "ad": "Zü'l-Celâli ve'l-İkrâm",
+   "ar": "ذُو الْجَلَالِ وَالْاِكْرَامِ",
+   "anlam": "Celal (azamet) ve ikram sahibi",
+   "f": [
+    "جلال"
+   ],
+   "ozel": "zulcelal"
+  }
+ ]
+}

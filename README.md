@@ -6,13 +6,20 @@ Kelimeye dokunduğunuzda o kelimenin anlamını, kökünü, kökün birden çok 
 - **114 sure**, Arapça metin, kelime altı Türkçe meal, kelime ve ayet okunuşu
 - **Kelime paneli:** Türkçe/İngilizce karşılık, kök (Arapça + okunuş), kökün lügat manaları (madde madde), bu kökten türeyen kelimeler ve sayıları, kökün geçtiği tüm ayetler (dokununca o ayete gider)
 - **Mealler:** Elmalılı, Diyanet ve Açık Kuran'daki diğer Türkçe mealler yan yana, dipnotlarıyla
-- **Tasavvufî yorumlar (kaynaklı):** Kuşeyrî *Letâifü'l-İşârât*, Tüsterî, Kâşânî *Te'vîlât*, Meybüdî *Keşfü'l-Esrâr* (İngilizce tercüme) ve Âlûsî *Rûhu'l-Meânî* (Arapça). İstenirse etiketli makine çevirisiyle Türkçeye çevrilir.
+- **Tasavvufî yorumlar (kaynaklı), dört katmanda:**
+  - *İlk sûfîler:* Tüsterî, Sülemî (*Hakâiku't-Tefsîr*)
+  - *İşaret ehlinin büyük tefsirleri:* Kuşeyrî (*Letâifü'l-İşârât*), Rûzbihân-ı Baklî (*Arâisü'l-Beyân*), Meybüdî (*Keşfü'l-Esrâr*)
+  - *Te'vîl ekolleri:* *et-Te'vîlâtü'n-Necmiyye*, Kâşânî (*Te'vîlât*), *Tefsîrü'l-Cîlânî* (nispeti tartışmalı)
+  - *Osmanlı ve son dönem:* İsmâil Hakkı Bursevî (*Rûhu'l-Beyân*), İbn Acîbe (*el-Bahrü'l-Medîd*), Âlûsî, Nîsâbûrî (te'vîl bölümleri)
+  - Arapça asıl metinler; işaret bölümleri vurgulanır, istenirse etiketli makine çevirisiyle Türkçeye çevrilir.
+- **Tefekkür:** her ayet için tefekkür soruları (kök manalarından ve ayetteki İlâhî isimlerden üretilen), kelimelerin derinliği, ehl-i işaretten bir bölüm, *Tedebbür ve Amel*, kişisel **tefekkür defteri**; ana sayfada **günün ayeti**
 - **Tefsir:** el-Muhtasar, İbn Kesîr, Sa'dî (Türkçe)
 - Mealde arama, `2:255` ile ayete gitme, yer imleri, kaldığın yerden devam, sure dinleme, açık/sepya/koyu tema, yazı boyutu, çevrimdışı kullanım
 
 Uygulamada yapay zekâ ile üretilmiş dinî yorum **yoktur**; her yorumun eseri ve müellifi gösterilir.
 
 ## Nasıl çalışır
+- `scripts/isari-indir.py` — **İşârî tefsirler** iş akışı.
 - `scripts/veri-indir.mjs` — **Veri indir** iş akışı bunu GitHub Actions'ta çalıştırır ve veriyi `data/` klasörüne kaydeder:
   1. **quran.com** (anahtarsız): Arapça metin, İngilizce kelime meali, okunuş, Elmalılı ve Diyanet mealleri.
   2. **Açık Kuran** (`ACIKKURAN_KEY` sırrı gerekir): Türkçe kelime meali, kökler, kök manaları, diğer Türkçe mealler. Günlük istek sınırı olduğu için her gece kaldığı yerden devam eder (tamamı 1–2 gece sürer).
@@ -27,5 +34,6 @@ Uygulamada yapay zekâ ile üretilmiş dinî yorum **yoktur**; her yorumun eseri
 - Arapça metin, İngilizce kelime meali, Elmalılı ve Diyanet mealleri: [quran.com](https://quran.com)
 - Türkçe kelime mealleri, kökler, diğer Türkçe mealler: [Açık Kuran](https://acikkuran.com) — CC BY-NC-SA 4.0 (ticari olmayan kullanım, kaynak göstererek)
 - Tefsirler: [spa5k/tafsir_api](https://github.com/spa5k/tafsir_api) (altafsir.com — Royal Aal al-Bayt Institute ve quran.com metinleri)
+- Klasik işârî tefsirlerin Arapça asılları: [MohamedRashad/Quran-Tafseer](https://huggingface.co/datasets/MohamedRashad/Quran-Tafseer) (Apache-2.0; altafsir.com kaynaklı) — `scripts/isari-indir.py` ayet ayet eşler. Fâtiha ve Bakara 1 bu veri setinde yoktur. Bu dosyalar APK'ya konmaz, uygulama internetten okur.
 
 Bu uygulama ücretsizdir ve ticari amaç taşımaz.

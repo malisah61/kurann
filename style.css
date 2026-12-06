@@ -175,3 +175,40 @@ html[data-tema="koyu"] .m-metin,html[data-tema="koyu"] .m-besmele{color:#ece4cc}
 html[data-tema="koyu"] .m-metin .lafz{color:#ff7b7b}
 body.yazi-diyanet .m-metin{line-height:2.1;font-size:calc(var(--ar-boyut) * 1.05)}
 body.yazi-diyanet .k .ka{line-height:2.2}
+
+/* tasavvufî katmanlar */
+.mana-katman summary{cursor:pointer;list-style:none}
+.mana-katman summary::-webkit-details-marker{display:none}
+.mana-katman summary small{color:var(--soluk);font-weight:400}
+.mana-katman p{font-family:var(--govde);font-size:15px;line-height:1.6;margin:8px 0 0}
+.katman-grup{margin:16px 0 4px}
+.kg-baslik{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--altin);font-weight:700}
+.kg-aciklama{font-size:13px;color:var(--soluk);margin:2px 0 6px;line-height:1.45}
+.eser-alt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rozet{display:inline-block;font-size:11px;padding:1px 7px;border-radius:6px;background:var(--vurgu);color:var(--ana2);font-weight:600}
+.rozet.var{background:#dcebd9;color:#245a2b}
+.rozet.yok{opacity:.65}
+html[data-tema="koyu"] .rozet.var{background:#20402a;color:#bfe6c4}
+.varyantlar{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.tefsir-metin p.isaret-p{border-right:3px solid var(--altin);padding-right:10px;background:linear-gradient(270deg,var(--vurgu),transparent 70%)}
+.tefsir-metin:not([dir="rtl"]) p.isaret-p{border-right:0;border-left:3px solid var(--altin);padding-left:10px;padding-right:0;background:linear-gradient(90deg,var(--vurgu),transparent 70%)}
+.isaret-ornek{border-bottom:3px solid var(--altin)}
+/* tefekkür */
+.tefekkur-meal{font-family:var(--govde);font-size:17px;line-height:1.6;padding:10px 14px;border-left:3px solid var(--altin);background:var(--zemin);border-radius:0 10px 10px 0;margin:8px 0}
+.soru{font-family:var(--govde);font-size:15.5px;line-height:1.6;padding:8px 0;border-bottom:1px dashed var(--cizgi)}
+.soru:last-child{border-bottom:0}
+.kucuk-hap{padding:3px 9px;font-size:12.5px}
+.ar-ic{font-family:var(--ar-font);font-size:1.25em}
+.esma{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--cizgi);font-family:var(--govde);font-size:15px;line-height:1.45}
+.esma:last-of-type{border-bottom:0}
+.esma-ar{font-family:var(--ar-font);font-size:24px;color:var(--altin);min-width:90px;text-align:center;direction:rtl}
+.defter-alan{width:100%;min-height:110px;border:1px solid var(--cizgi);border-radius:10px;padding:10px;font-family:var(--govde);font-size:15.5px;line-height:1.5;background:var(--kart);color:var(--yazi);resize:vertical}
+.defter-metin{font-family:var(--govde);font-size:15.5px;line-height:1.55;white-space:pre-wrap;margin-top:4px}
+/* ana sayfa */
+.gunun-ayeti{background:linear-gradient(160deg,#fbf6e2,var(--kart));border:1px solid var(--altin);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+html[data-tema="koyu"] .gunun-ayeti{background:var(--kart)}
+.gunun-ust{display:flex;justify-content:space-between;font-size:12.5px;color:var(--altin);font-weight:700;letter-spacing:.04em}
+.gunun-ar{font-family:var(--ar-font);font-size:calc(var(--ar-boyut) * .9);line-height:2.1;text-align:center;margin:6px 0}
+.gunun-ar .lafz{color:#c0262d}
+.gunun-meal{font-family:var(--govde);font-size:15.5px;line-height:1.55;text-align:center}
+.ana-kartlar{display:grid;gap:8px}

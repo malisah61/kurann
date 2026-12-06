@@ -141,17 +141,3 @@ json.dump(ozet, open('data/isari/kapsam.json', 'w', encoding='utf-8'), ensure_as
 print('\n=== Kapsam ===')
 for k, v in ozet.items(): print(k, v, 'eşlenemeyen:', eslenmedi[k])
 print('Eşlenemeyen örnekler:', ornek_eslenmedi)
-
-# --- Fâtiha bu veri setinde yok. Quranpedia'nın Rûhu'l-Beyân dökümünün yapısını tanımak için deneme.
-import gzip
-for url in ['https://quranpedia.net/dumps/tafsir-book-336.json.gz', 'https://quranpedia.net/dumps/files/tafsir-book-336.json.gz',
-            'https://quranpedia.net/storage/dumps/tafsir-book-336.json.gz', 'https://quranpedia.net/api/dumps/tafsir-book-336.json.gz']:
-    try:
-        ham = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'kurann'}), timeout=60).read()
-        try: ham = gzip.decompress(ham)
-        except OSError: pass
-        print('QURANPEDIA OK', url, len(ham)); print(ham[:1500].decode('utf-8', 'replace'))
-        open('/tmp/qp336.json', 'wb').write(ham)
-        break
-    except Exception as e:
-        print('QURANPEDIA HATA', url, e)
