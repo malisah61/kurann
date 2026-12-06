@@ -1,0 +1,43 @@
+name: Diyanet metni
+# Diyanet mushaf yazımındaki metni (alperenugus/Kuran, CC BY 4.0) ve Scheherazade New yazı tipini (SIL OFL) indirir.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/diyanet-indir.py', '.github/workflows/diyanet.yml']
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Metni indir
+        run: python3 scripts/diyanet-indir.py 2>&1 | tee /tmp/diyanet-log.txt; cp /tmp/diyanet-log.txt data/diyanet/log.txt || true
+      - name: Scheherazade New yazı tipi
+        run: |
+          mkdir -p fonts
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
+          CSS=$(curl -fsSL -A "$UA" "https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap")
+          echo "$CSS" > /tmp/sch.css
+          # arabic alt kümesi (ilk "arabic" bloğu) — 400 ve 700
+          python3 - <<'PY'
+          import re,urllib.request
+          css=open('/tmp/sch.css').read()
+          bloklar=re.findall(r'/\*\s*(\S+)\s*\*/\s*@font-face\s*\{([^}]*)\}',css)
+          for alt,govde in bloklar:
+              if alt!='arabic': continue
+              w=re.search(r'font-weight:\s*(\d+)',govde).group(1)
+              u=re.search(r'url\((https://[^)]+)\)',govde).group(1)
+              urllib.request.urlretrieve(u,f'fonts/ScheherazadeNew-{w}.woff2'); print('indirildi',w)
+          PY
+          ls -la fonts
+      - name: Kaydet
+        run: |
+          git config user.name "kurann-bot"
+          git config user.email "kurann-bot@users.noreply.github.com"
+          git add data/diyanet fonts
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Diyanet mushaf yazımı metni ve Scheherazade New yazı tipi"
+          git pull --rebase origin main
+          git push origin HEAD:main
