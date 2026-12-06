@@ -18,10 +18,21 @@ const TASAVVUFI = [
   { slug: 'tafsir-al-alusi', ad: "Âlûsî — Rûhu'l-Meânî", dil: 'ar',
     not: "Şihâbüddîn el-Âlûsî (ö. 1854). Zâhirî tefsirin yanında işârî yorumlara da yer verir. Arapça asıl metin." },
 ];
+const LUGAT = [
+  { slug: 'asseraj-fi-bayan-gharib-alquran', ad: "es-Sirâc fî Beyâni Garîbi'l-Kur'ân", dil: 'ar', not: "Kur'an'daki garîb (az bilinen) kelimelerin açıklaması. Arapça." },
+  { slug: 'tahlil-kalimat-al-qur-an', ad: "Tahlîlü Kelimâti'l-Kur'ân", dil: 'ar', not: 'Ayetteki kelimelerin tek tek tahlili. Arapça.' },
+  { slug: 'al-muyassar-fi-al-gharib', ad: "el-Müyesser fi'l-Garîb", dil: 'ar', not: 'Garîb kelimelerin kısa açıklaması. Arapça.' },
+  { slug: 'al-i-rab-al-muyassar', ad: "İ'râbü'l-Kur'âni'l-Müyesser", dil: 'ar', not: "Ayetin cümle yapısı (i'râb) — kelimenin cümledeki görevi. Arapça." },
+];
 const TEFSIRLER = [
   { slug: 'turkish-mokhtasar', ad: "el-Muhtasar fî Tefsîri'l-Kur'ân", dil: 'tr', not: 'Tefsir Araştırmaları Merkezi — kısa, Türkçe.' },
   { slug: 'tr-tafsir-ibne-kathir', ad: 'İbn Kesîr Tefsiri', dil: 'tr', not: 'İbn Kesîr (ö. 1373) — rivayet tefsiri, Türkçe.' },
   { slug: 'turkish-tafsir-as-saadi-turkish', ad: "Sa'dî Tefsiri", dil: 'tr', not: "Abdurrahman es-Sa'dî (ö. 1956), Türkçe." },
+  { slug: 'en-asbab-al-nuzul-by-al-wahidi', ad: "Vâhidî — Esbâbü'n-Nüzûl", dil: 'en', not: 'Vâhidî (ö. 1076). Ayetin iniş sebebi ve olayın arka planı; her ayette bulunmaz. İngilizce tercüme.' },
+  { slug: 'tafsir-al-nasafi', ad: "Nesefî — Medârikü't-Tenzîl", dil: 'ar', not: 'Ebü\'l-Berekât en-Nesefî (ö. 1310), Hanefî-Mâtürîdî. Arapça.' },
+  { slug: 'tafsir-al-baydawi', ad: "Beyzâvî — Envârü't-Tenzîl", dil: 'ar', not: 'Kâdî Beyzâvî (ö. 1286). Medreselerde okutulan klasik tefsir. Arapça.' },
+  { slug: 'tafsir-al-razi', ad: "Fahreddîn er-Râzî — Mefâtîhu'l-Gayb", dil: 'ar', not: 'Râzî (ö. 1210). Ayetlerin derin, çok yönlü incelemesi. Arapça.' },
+  { slug: 'en-tafsir-ibn-abbas', ad: "Tenvîrü'l-Mikbâs", dil: 'en', not: "İbn Abbâs'a nispet edilen tefsir (nispeti tartışmalıdır). İngilizce tercüme." },
 ];
 
 /* ---------- yardımcılar ---------- */
@@ -77,6 +88,16 @@ const veri = {
   sure: (n) => hafiza('sure' + n, () => json(`data/sure/${n}.json`)),
   mealler: (n) => hafiza('meal' + n, () => json(`data/meal/${n}.json`).catch(() => ({}))),
   async meal(n, yazarId) { return (await veri.mealler(n))[yazarId] || []; },
+  temalar: () => hafiza('temalar', () => json('data/temalar.json')),
+  async temaDizini() {
+    const t = await veri.temalar();
+    const d = {};
+    for (const [tur, liste] of [['Kıssa', t.kissalar], ['Mesel', t.meseller]]) liste.forEach((x, i) => x.y.forEach((r) => {
+      const [s, ar] = r.split(':'); const [b, e] = ar.split('-').map(Number);
+      for (let a = b; a <= (e || b); a++) (d[`${s}:${a}`] ||= []).push({ tur, b: x.b, i, liste: tur === 'Kıssa' ? 'k' : 'm' });
+    }));
+    return d;
+  },
   kokler: () => hafiza('kokler', () => json('data/kokler.json').catch(() => ({}))),
   async kok(anahtar) { return (await veri.kokler())[anahtar] || null; },
   tefsir: (slug, s, a) => hafiza(`t:${slug}:${s}:${a}`, async () => {
@@ -122,7 +143,8 @@ $('#btnAyar').onclick = ayarAc;
 async function yonlendir() {
   panelKapat();
   const p = location.hash.replace(/^#\/?/, '').split('/');
-  if (p[0] === 's' && +p[1] >= 1 && +p[1] <= 114) return sureGoster(+p[1], +p[2] || null);
+  if (p[0] === 's' && +p[1] >= 1 && +p[1] <= 114) return sureGoster(+p[1], +p[2] || null, +p[3] || null);
+  if (p[0] === 'temalar') return temaGoster(p[1] || 'k');
   return listeGoster();
 }
 
@@ -139,6 +161,7 @@ async function listeGoster() {
     <input class="arama-kutu" id="sureFiltre" placeholder="Sure ara… (ör. Yâsîn, 36 veya 2:255)" autocomplete="off">
     ${sonSure ? `<div class="devam" id="devam"><div style="font-size:26px">▸</div><div><small>Kaldığın yerden devam et</small><b>${h(sonSure.ad)} — ${son.a}. ayet</b></div></div>` : ''}
     ${yerImleri.length ? `<div class="bolum-baslik">Yer imleri</div><div class="yerler">${yerImleri.map((y) => `<button class="hap" data-git="${y}">${h(sureAdi(sureler, y))}</button>`).join('')}</div>` : ''}
+    <div class="devam ikincil" id="temaGit"><div style="font-size:24px">✧</div><div><small>Olay örgüleri ve benzetmeler</small><b>Kıssalar ve Meseller</b></div></div>
     <div class="bolum-baslik">Sureler</div>
     <div class="sure-liste" id="sureListe"></div>
     <p class="dipbilgi">Arapça metin, Elmalılı ve Diyanet mealleri: <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a>. Türkçe kelime mealleri, kökler ve diğer mealler: <a href="https://acikkuran.com" target="_blank" rel="noopener">Açık Kuran</a> (CC BY-NC-SA 4.0).<br>
@@ -160,6 +183,7 @@ async function listeGoster() {
     const m = e.target.value.trim().match(/^(\d{1,3})\s*[:.\/ ]\s*(\d{1,3})$/);
     if (e.key === 'Enter' && m) git(`#/s/${m[1]}/${m[2]}`);
   });
+  $('#temaGit').onclick = () => git('#/temalar');
   if ($('#devam')) $('#devam').onclick = () => git(`#/s/${son.s}/${son.a}`);
   ana.onclick = (e) => { const b = e.target.closest('[data-git]'); if (b) { const [s, a] = b.dataset.git.split(':'); git(`#/s/${s}/${a}`); } };
 }
@@ -173,7 +197,7 @@ function hataGoster(e) {
 let gecerli = null; // {sure, veri, meal, mealId}
 let gozlemci = null;
 
-async function sureGoster(n, hedefAyet) {
+async function sureGoster(n, hedefAyet, bitisAyet) {
   const ana = $('#ana');
   ana.onclick = null;
   ana.innerHTML = '<div class="yukleniyor">Sure yükleniyor…</div>';
@@ -182,6 +206,8 @@ async function sureGoster(n, hedefAyet) {
     [sureler, sv, mealId] = await Promise.all([veri.sureler(), veri.sure(n), veri.varsayilanMeal()]);
     meal = await veri.meal(n, mealId).catch(() => []);
   } catch (e) { return hataGoster(e); }
+  const temaD = await veri.temaDizini().catch(() => ({}));
+  const mushaf = !!ayar.mushaf;
   const s = sureler.find((x) => x.id === n) || { id: n, ad: 'Sure ' + n };
   gecerli = { s, sv, mealId, meal };
   $('#baslik').textContent = `${n}. ${s.ad}`;
@@ -196,8 +222,10 @@ async function sureGoster(n, hedefAyet) {
       <div class="ayet-kelimeler">${kel}<span class="ayet-no">${a.n}</span></div>
       ${ayar.okunus ? `<div class="ayet-okunus">${h(a.okunus || '')}</div>` : ''}
       <div class="ayet-meal">${h(m.t || '')}</div>
+      ${(temaD[ref] || []).length ? `<div class="tema-cipler">${temaD[ref].map((t) => `<button class="tema-cip" data-tm="${t.liste}:${t.i}">✧ ${t.tur}: ${h(t.b)}</button>`).join('')}</div>` : ''}
       <div class="ayet-alt">
         <button data-is="mealler">☰ Mealler</button>
+        <button data-is="katman">◈ Katmanlar</button>
         <button data-is="tasavvuf">✦ Tasavvufî</button>
         <button data-is="tefsir">❖ Tefsir</button>
         <button data-is="yerimi" class="yer-imi ${yerImleri.includes(ref) ? 'var' : ''}">${yerImleri.includes(ref) ? '★' : '☆'}</button>
@@ -206,34 +234,57 @@ async function sureGoster(n, hedefAyet) {
     </article>`;
   };
 
+  const rakam = (x) => String(x).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const mushafHtml = () => {
+    let html = '', sayfa = null;
+    sv.ayetler.forEach((a, k) => {
+      if (a.sayfa && a.sayfa !== sayfa) {
+        if (sayfa !== null) html += '</div>';
+        sayfa = a.sayfa;
+        html += `<div class="mushaf-sayfa-no">Sayfa ${a.sayfa}${a.cuz ? ` · ${a.cuz}. cüz` : ''}</div><div class="mushaf-sayfa" dir="rtl" lang="ar">`;
+      } else if (sayfa === null && k === 0) html += '<div class="mushaf-sayfa" dir="rtl" lang="ar">';
+      const kel = (a.kelimeler || []).length
+        ? a.kelimeler.map((w, i) => `<span class="k" data-i="${i}">${h(ka(w))}</span>`).join(' ')
+        : `<span class="k">${h(aa(a))}</span>`;
+      html += `<span class="ayet m" id="a${a.n}" data-k="${k}">${kel} <button class="ayet-son" data-is="mealler" aria-label="${a.n}. ayet">﴿${rakam(a.n)}﴾</button> </span>`;
+    });
+    return html + '</div><p class="kaynak" style="text-align:center">Kelimeye dokununca manası, ayet numarasına dokununca meal, katmanlar ve yorumlar açılır.</p>';
+  };
+
   ana.innerHTML = `
     <div class="sure-kapak">
       <div class="ar">${h(s.arapca || '')}</div>
       <h1>${h(s.ad)}</h1>
       <p>${h(s.anlam || '')}${s.ayet ? ` · ${s.ayet} ayet` : ''}</p>
       <div class="kapak-butonlar">
-        <button class="hap ${ayar.kt ? 'aktif' : ''}" id="tKt">Kelime meali</button>
+        <button class="hap ${mushaf ? 'aktif' : ''}" id="tMushaf">📖 Mushaf (mealsiz)</button>
+        ${mushaf ? '' : `<button class="hap ${ayar.kt ? 'aktif' : ''}" id="tKt">Kelime meali</button>
         <button class="hap ${ayar.ko ? 'aktif' : ''}" id="tKo">Kelime okunuşu</button>
-        <button class="hap ${ayar.okunus ? 'aktif' : ''}" id="tOk">Ayet okunuşu</button>
+        <button class="hap ${ayar.okunus ? 'aktif' : ''}" id="tOk">Ayet okunuşu</button>`}
         ${s.ses ? '<button class="hap" id="tSes">▶ Dinle</button>' : ''}
       </div>
       <div id="sesYeri"></div>
     </div>
     ${n !== 1 && n !== 9 ? `<div class="besmele">${tr() ? BESMELE_TR : BESMELE_MEDINE}</div>` : ''}
-    ${sv.ayetler.map(ayetHtml).join('')}
+    ${mushaf ? mushafHtml() : sv.ayetler.map(ayetHtml).join('')}
     <div class="sure-gecis">
       ${n > 1 ? `<button class="hap" id="onceki">‹ ${h((sureler[n - 2] || {}).ad || 'Önceki')}</button>` : '<span></span>'}
       ${n < 114 ? `<button class="hap" id="sonraki">${h((sureler[n] || {}).ad || 'Sonraki')} ›</button>` : ''}
     </div>`;
 
-  $('#tKt').onclick = () => { ayar.kt = !ayar.kt; ayarKaydet(); $('#tKt').classList.toggle('aktif', ayar.kt); };
-  $('#tKo').onclick = () => { ayar.ko = !ayar.ko; ayarKaydet(); $('#tKo').classList.toggle('aktif', ayar.ko); };
-  $('#tOk').onclick = () => { ayar.okunus = !ayar.okunus; ayarKaydet(); sureGoster(n, sonGorunen()); };
+  $('#tMushaf').onclick = () => { ayar.mushaf = !ayar.mushaf; ayarKaydet(); sureGoster(n, sonGorunen()); };
+  if ($('#tKt')) {
+    $('#tKt').onclick = () => { ayar.kt = !ayar.kt; ayarKaydet(); $('#tKt').classList.toggle('aktif', ayar.kt); };
+    $('#tKo').onclick = () => { ayar.ko = !ayar.ko; ayarKaydet(); $('#tKo').classList.toggle('aktif', ayar.ko); };
+    $('#tOk').onclick = () => { ayar.okunus = !ayar.okunus; ayarKaydet(); sureGoster(n, sonGorunen()); };
+  }
   if ($('#tSes')) $('#tSes').onclick = () => { $('#sesYeri').innerHTML = `<audio controls autoplay src="${h(s.ses)}" style="width:100%;margin-top:10px"></audio>`; };
   if ($('#onceki')) $('#onceki').onclick = () => git(`#/s/${n - 1}/1`);
   if ($('#sonraki')) $('#sonraki').onclick = () => git(`#/s/${n + 1}/1`);
 
   ana.onclick = (e) => {
+    const tc = e.target.closest('[data-tm]');
+    if (tc) { const [l, i] = tc.dataset.tm.split(':'); return temaAc(l, +i); }
     const k = e.target.closest('.k[data-i]');
     const ayetEl = e.target.closest('.ayet');
     if (k && ayetEl) {
@@ -258,6 +309,7 @@ async function sureGoster(n, hedefAyet) {
   }, { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('.ayet').forEach((el) => gozlemci.observe(el));
 
+  if (bitisAyet && hedefAyet) for (let a = hedefAyet; a <= bitisAyet; a++) document.getElementById('a' + a)?.classList.add('aralik');
   if (hedefAyet && hedefAyet > 1) {
     const el = document.getElementById('a' + hedefAyet);
     if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('vurgulu'); setTimeout(() => el.classList.remove('vurgulu'), 2500); }
@@ -295,6 +347,7 @@ async function kelimeAc(ayet, i) {
       <div class="ok">${h(w.o || '')}</div>
       <div class="anlam">${h(w.t || w.e || '—')}</div>
       ${w.e ? `<div class="en">EN: ${h(w.e)}</div>` : ''}
+      ${w.tk ? '<div class="en">Bu edat/harfin Türkçe karşılığı quran.com İngilizce kelime mealinden aktarılmıştır.</div>' : ''}
     </div>
     <div class="kutu"><h3>Ayet içindeki yeri</h3>
       <div style="font-family:var(--govde);line-height:1.6">${gecerli.sv.ayetler.length ? h(gecerli.s.ad) : ''} ${n}:${ayet.n} — ${i + 1}. kelime</div>
@@ -319,11 +372,16 @@ async function kelimeAc(ayet, i) {
       ${turkceTurevler ? `<div style="margin-top:8px;font-size:14px"><b style="color:var(--ana2)">Türkçeye geçmiş kelimeler:</b> ${h(turkceTurevler)}</div>` : ''}
       ${kok.anlam_en ? `<details style="margin-top:8px"><summary class="kaynak" style="cursor:pointer">İngilizce karşılıklar</summary><div style="font-size:14px;margin-top:4px">${h(kok.anlam_en)}</div></details>` : ''}
     </div>
+    ${kok.kullanimlar && kok.kullanimlar.length > 1 ? `<div class="kutu"><h3>Bu kökün Kur'an'daki farklı karşılıkları</h3>
+      <div class="kaynak" style="margin:0 0 6px">Aynı kökten gelen kelimeler Kur'an'ın farklı yerlerinde bu manalarla Türkçeleştirilmiştir. Bir karşılığa dokunun; geçtiği ayet açılır.</div>
+      <div class="kullanimlar">${kok.kullanimlar.slice(0, 24).map((u) => `<button data-r="${u.yer[0]}"><b>${h(u.t)}</b> <small>×${u.n}</small></button>`).join('')}</div></div>` : ''}
     ${kok.turevler && kok.turevler.length ? `<div class="kutu"><h3>Bu kökten Kur'an'daki kelimeler (${kok.turevler.reduce((t, x) => t + (x.n || 0), 0)} kez)</h3>
       <div class="cipler">${kok.turevler.map((x) => `<span class="cip">${h(x.k)}<small>×${x.n}</small></span>`).join('')}</div></div>` : ''}
     ${yerler.length ? `<div class="kutu"><h3>Geçtiği ayetler (${yerler.length})</h3>
       <div class="yerler" id="kokYerler">${yerler.slice(0, 60).map((r) => `<button data-r="${r}">${r}</button>`).join('')}${yerler.length > 60 ? `<button id="dahaYer">+${yerler.length - 60} daha</button>` : ''}</div>
       <div class="kaynak">Bir ayete dokunun; o ayete gidilir.</div></div>` : ''}`;
+  const ku = $('.kullanimlar', alan);
+  if (ku) ku.onclick = (e) => { const b = e.target.closest('[data-r]'); if (!b) return; const [s, a] = b.dataset.r.split(':'); panelKapat(); git(`#/s/${s}/${a}`); };
   const ky = $('#kokYerler');
   if (ky) ky.onclick = (e) => {
     if (e.target.id === 'dahaYer') { ky.innerHTML = yerler.map((r) => `<button data-r="${r}">${r}</button>`).join(''); return; }
@@ -340,6 +398,7 @@ async function ayetAc(ayet, sekme) {
     <div class="ayet-panel-ar">${h(aa(ayet))}</div>
     <div class="sekmeler">
       <button class="hap" data-s="mealler">☰ Mealler</button>
+      <button class="hap" data-s="katman">◈ Katmanlar</button>
       <button class="hap" data-s="tasavvuf">✦ Tasavvufî</button>
       <button class="hap" data-s="tefsir">❖ Tefsir</button>
     </div>
@@ -347,7 +406,7 @@ async function ayetAc(ayet, sekme) {
   const sekmeler = $('.sekmeler');
   const sec = (s) => {
     sekmeler.querySelectorAll('button').forEach((b) => b.classList.toggle('aktif', b.dataset.s === s));
-    if (s === 'mealler') mealSekmesi(ayet); else tefsirSekmesi(ayet, s === 'tasavvuf' ? TASAVVUFI : TEFSIRLER, s);
+    if (s === 'mealler') mealSekmesi(ayet); else if (s === 'katman') katmanSekmesi(ayet); else tefsirSekmesi(ayet, s === 'tasavvuf' ? TASAVVUFI : TEFSIRLER, s);
   };
   sekmeler.onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) sec(b.dataset.s); };
   sec(sekme);
@@ -380,13 +439,18 @@ function paragraflar(html) {
 }
 
 function tefsirSekmesi(ayet, liste, tur) {
-  const n = gecerli.s.id;
   const yer = $('#sekmeIcerik');
   const aciklama = tur === 'tasavvuf'
     ? `<p class="kaynak"><span class="etiket uyari">Önemli</span> Aşağıdakiler klasik sûfî müfessirlerin <b>işârî</b> yorumlarıdır; ayetin zâhirî manasının yerine değil, yanında okunur. Her yorumun eseri ve müellifi belirtilmiştir. Yapay zekâ yorumu eklenmemiştir.</p>`
-    : `<p class="kaynak">Klasik ve çağdaş tefsirlerden Türkçe açıklamalar.</p>`;
-  yer.innerHTML = aciklama + liste.map((t, i) => `
-    <details class="tefsir" data-i="${i}" ${i === 0 ? 'open' : ''}>
+    : `<p class="kaynak">Klasik ve çağdaş tefsirler. Olayın arka planı için Esbâbü'n-Nüzûl'e, derin inceleme için Râzî'ye bakın.</p>`;
+  yer.innerHTML = aciklama + '<div class="tefsirListe"></div>';
+  tefsirListesi($('.tefsirListe', yer), ayet, liste, true);
+}
+
+function tefsirListesi(yer, ayet, liste, ilkAcik) {
+  const n = gecerli.s.id;
+  yer.innerHTML = liste.map((t, i) => `
+    <details class="tefsir" data-i="${i}" ${ilkAcik && i === 0 ? 'open' : ''}>
       <summary><b>${h(t.ad)}</b><small>${h(t.not)}</small><small>Dil: ${t.dil === 'tr' ? 'Türkçe' : t.dil === 'ar' ? 'Arapça' : 'İngilizce tercüme'}</small></summary>
       <div class="tefsir-govde"><div class="yukleniyor">Yükleniyor…</div></div>
     </details>`).join('');
@@ -431,6 +495,72 @@ async function cevir(paragraf, dil, hedef, btn) {
     hedef.innerHTML = `<div class="ceviri">Çeviri servisine ulaşılamadı. <a href="${h(link)}" target="_blank" rel="noopener">Google Çeviri'de aç</a></div>`;
     btn.disabled = false; btn.textContent = 'Tekrar dene';
   }
+}
+
+/* ---------- kelime katmanları: her kelimenin kök manaları ---------- */
+async function katmanSekmesi(ayet) {
+  const yer = $('#sekmeIcerik');
+  yer.innerHTML = '<div class="yukleniyor">Kökler yükleniyor…</div>';
+  const kokler = await veri.kokler();
+  if ($('#sekmeIcerik') !== yer) return;
+  const satirlar = ayet.kelimeler.map((w, i) => {
+    const k = w.r ? kokler[w.r] : null;
+    const anlam = k ? String(k.anlam || '').split(/<strong>\s*Türkçe/i)[0] : '';
+    const manalar = k ? manalaraBol(paragraflar(anlam).join(' ')) : [];
+    const diger = k && k.kullanimlar ? k.kullanimlar.filter((u) => u.t !== w.t).slice(0, 5) : [];
+    return `<div class="katman">
+      <div class="katman-ust"><span class="katman-ar">${h(ka(w))}</span><span><b>${h(w.t || w.e || '')}</b>${k ? ` · kök <span class="kok-ar" style="font-size:20px">${h(k.ar || w.ra || '')}</span>` : ''}</span></div>
+      ${manalar.length ? `<div class="katman-mana"><span>Kök manaları:</span> ${manalar.map(h).join(' · ')}</div>` : ''}
+      ${diger.length ? `<div class="katman-mana"><span>Başka yerlerde:</span> ${diger.map((u) => h(u.t)).join(' · ')}</div>` : ''}
+      ${!k && i >= 0 && !manalar.length ? '<div class="katman-mana"><span>Kök kaydı yok (edat, zamir ya da özel isim)</span></div>' : ''}
+    </div>`;
+  }).join('');
+  yer.innerHTML = `<p class="kaynak">Ayetin her kelimesi, kökünün lügat manaları ve aynı kökün Kur'an'ın başka yerlerindeki karşılıklarıyla birlikte. Bir kelimenin hangi manalara açık olduğunu görmek için.</p>${satirlar}
+    <div class="bolum-baslik">Lugat ve i'râb kaynakları</div>
+    <div id="lugatYeri"></div>
+    <p class="kaynak"><span class="etiket">Kaynak</span> Kök manaları: Açık Kuran. Lugat ve i'râb: klasik Arapça eserler (tafsir_api).</p>`;
+  tefsirListesi($('#lugatYeri'), ayet, LUGAT, false);
+}
+
+/* ---------- kıssalar ve meseller ---------- */
+async function temaGoster(liste) {
+  $('#baslik').textContent = 'Kıssalar ve Meseller';
+  const ana = $('#ana'); ana.onclick = null;
+  ana.innerHTML = '<div class="yukleniyor">Yükleniyor…</div>';
+  let t; try { t = await veri.temalar(); } catch (e) { return hataGoster(e); }
+  const sureler = await veri.sureler();
+  const sad = (id) => (sureler.find((s) => s.id === +id) || {}).ad || id;
+  const l = liste === 'm' ? t.meseller : t.kissalar;
+  ana.innerHTML = `
+    <div class="sekmeler" style="margin-top:4px">
+      <button class="hap ${liste !== 'm' ? 'aktif' : ''}" data-l="k">Kıssalar (olay örgüleri)</button>
+      <button class="hap ${liste === 'm' ? 'aktif' : ''}" data-l="m">Meseller (benzetmeler)</button>
+    </div>
+    <p class="kaynak">${h(t.aciklama)}</p>
+    ${l.map((x, i) => `<div class="tema-kart">
+      <b>${h(x.b)}</b><small>${h(x.a)}</small>
+      <div class="yerler">${x.y.map((r) => { const [s, a] = r.split(':'); return `<button data-r="${r}">${h(sad(s))} ${a}</button>`; }).join('')}</div>
+    </div>`).join('')}`;
+  ana.onclick = (e) => {
+    const b = e.target.closest('[data-l]'); if (b) return git('#/temalar/' + b.dataset.l);
+    const r = e.target.closest('[data-r]'); if (!r) return;
+    const [s, ar] = r.dataset.r.split(':'); const [bas, son] = ar.split('-');
+    git(`#/s/${s}/${bas}${son ? '/' + son : ''}`);
+  };
+  window.scrollTo(0, 0);
+}
+async function temaAc(liste, i) {
+  const t = await veri.temalar();
+  const x = (liste === 'm' ? t.meseller : t.kissalar)[i];
+  const sureler = await veri.sureler();
+  panelAc(`<div class="bolum-baslik">${liste === 'm' ? 'Mesel (benzetme)' : 'Kıssa (olay örgüsü)'}</div>
+    <h2 style="margin:4px 0">${h(x.b)}</h2><p style="font-family:var(--govde);font-size:16px;line-height:1.5">${h(x.a)}</p>
+    <div class="kaynak">Geçtiği yerler:</div>
+    <div class="yerler" id="temaYer">${x.y.map((r) => { const [s, a] = r.split(':'); return `<button data-r="${r}">${h((sureler.find((q) => q.id === +s) || {}).ad || s)} ${a}</button>`; }).join('')}</div>
+    <p class="kaynak">Bu bölümün tasavvufî ve klasik yorumları için ilgili ayetlerde ✦ Tasavvufî ve ❖ Tefsir sekmelerine bakın.</p>
+    <button class="hap" id="tumTema">Tüm ${liste === 'm' ? 'meseller' : 'kıssalar'}</button>`);
+  $('#temaYer').onclick = (e) => { const r = e.target.closest('[data-r]'); if (!r) return; const [s, ar] = r.dataset.r.split(':'); const [b, son] = ar.split('-'); panelKapat(); git(`#/s/${s}/${b}${son ? '/' + son : ''}`); };
+  $('#tumTema').onclick = () => { panelKapat(); git('#/temalar/' + liste); };
 }
 
 /* ---------- arama ---------- */

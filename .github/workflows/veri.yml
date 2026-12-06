@@ -30,6 +30,7 @@ jobs:
           mkdir -p data
           set -o pipefail
           node scripts/veri-indir.mjs 2>&1 | tee data/indirme-log.txt
+          python3 scripts/zenginlestir.py 2>&1 | tee -a data/indirme-log.txt
         continue-on-error: true
         env:
           ACIKKURAN_KEY: ${{ secrets.ACIKKURAN_KEY }}
