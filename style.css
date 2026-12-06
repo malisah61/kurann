@@ -127,14 +127,27 @@ html[data-tema="koyu"] .hata{background:#3a201b;color:#f2c4b8}
 .bildirim{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ana);color:#f4ecd8;padding:10px 16px;border-radius:12px;z-index:60;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .dipbilgi{font-size:12px;color:var(--soluk);text-align:center;margin-top:24px;line-height:1.6}
 
-/* mushaf (mealsiz) okuma */
-.mushaf-sayfa{font-family:var(--ar-font);font-size:calc(var(--ar-boyut) * 1.05);line-height:2.5;text-align:justify;text-align-last:center;background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px 16px 10px;margin:6px 0 14px;box-shadow:inset 0 0 0 4px var(--zemin),inset 0 0 0 5px var(--altin)}
-.mushaf-sayfa .ayet.m{display:inline;background:none;border:0;padding:0;margin:0;box-shadow:none;border-radius:0}
-.mushaf-sayfa .k{display:inline;padding:0;border:0;border-radius:6px}
-.mushaf-sayfa .k.secili{background:var(--secili)}
-.mushaf-sayfa .ayet.vurgulu,.mushaf-sayfa .ayet.aralik{background:var(--vurgu);box-shadow:none}
-.ayet-son{background:none;border:0;padding:0 2px;font-family:var(--ar-font);font-size:.85em;color:var(--altin);cursor:pointer}
-.mushaf-sayfa-no{text-align:center;font-size:12px;color:var(--soluk);letter-spacing:.05em;margin-top:10px}
+/* mushaf (mealsiz) okuma — Türkiye mushafı sayfa görünümü */
+.sure-kapak.kucuk{padding:8px 0 4px;border:0}
+.sure-kapak.kucuk h1,.sure-kapak.kucuk p{display:none}
+.m-sayfa{background:#fbf8e4;border-radius:4px;padding:10px 12px 14px;margin:0 -6px 16px;box-shadow:0 1px 6px rgba(80,60,20,.18)}
+html[data-tema="koyu"] .m-sayfa{background:#1e1c14}
+.m-ust{display:flex;justify-content:space-between;align-items:center;font-family:var(--ar-font);font-size:20px;color:#3a2f15;padding:0 6px 6px;border-bottom:1px solid #d8cfa8;margin-bottom:8px;direction:rtl}
+html[data-tema="koyu"] .m-ust{color:#d8c89a;border-color:#4a4228}
+.m-cerceve{border:3px double #a8873f;outline:1px solid #c9ad6a;outline-offset:3px;padding:14px 12px 10px;margin:4px}
+.m-sure-baslik{margin:4px 0 10px;padding:6px;border:2px solid #5b4a22;background:
+  radial-gradient(circle at 12% 50%,#e7b9c7 0 6px,transparent 7px),radial-gradient(circle at 88% 50%,#e7b9c7 0 6px,transparent 7px),
+  radial-gradient(circle at 6% 30%,#8ad1c8 0 4px,transparent 5px),radial-gradient(circle at 94% 70%,#8ad1c8 0 4px,transparent 5px),
+  linear-gradient(90deg,#2b3f9e 0 22%,transparent 22% 78%,#2b3f9e 78%),#2b3f9e;text-align:center}
+.m-sure-baslik span{display:inline-block;width:56%;background:#8a7a4e;border-radius:40% / 100%;font-family:var(--ar-font);font-size:24px;line-height:1.9;color:#fbf3d6;padding:0 8px}
+.m-besmele{font-family:var(--ar-font);font-size:calc(var(--ar-boyut) * .95);text-align:center;line-height:2.2;color:#1d1a12}
+.m-metin{font-family:var(--ar-font);font-size:calc(var(--ar-boyut) * .95);line-height:2.25;word-spacing:-1px;text-align:justify;text-align-last:center;color:#141210}
+html[data-tema="koyu"] .m-metin,html[data-tema="koyu"] .m-besmele{color:#ece4cc}
+.m-metin .ayet.m{display:inline;background:none;border:0;padding:0;margin:0;box-shadow:none;border-radius:0}
+.m-metin .k{display:inline;padding:0;border:0;border-radius:6px}
+.m-metin .k.secili{background:var(--secili)}
+.m-metin .ayet.vurgulu,.m-metin .ayet.aralik{background:#efe3b4;box-shadow:none}
+.ayet-son{background:none;border:0;padding:0 2px;font-family:var(--ar-font);font-size:1em;color:#9a7a2c;cursor:pointer;line-height:1}
 .ayet.aralik{box-shadow:inset 4px 0 0 var(--altin)}
 /* temalar */
 .devam.ikincil{background:var(--kart);color:var(--yazi);border:1px solid var(--altin)}

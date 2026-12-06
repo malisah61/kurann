@@ -62,11 +62,36 @@ async function json(url) {
 const onbellek = new Map();
 const hafiza = (k, fn) => { if (!onbellek.has(k)) onbellek.set(k, fn().catch((e) => { onbellek.delete(k); throw e; })); return onbellek.get(k); };
 const BESMELE_MEDINE = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
-const BESMELE_TR = 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّح۪يمِ';
+const BESMELE_TR = 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحٖيمِ';
 // Yazım: 'tr' = Türkiye mushafındaki imlâî yazım, 'medine' = Medine Mushafı (Osmânî hat)
 const tr = () => ayar.yazi !== 'medine';
-const ka = (w) => (tr() && w.ai ? w.ai : w.a);
-const aa = (a) => (tr() && a.ai ? a.ai : a.ar);
+// Türkiye mushafı imlâ kuralları (Diyanet mushafındaki gibi):
+// hemzeli elif harekeli düz elif olur; Allah lafzında şedde + üstün-ü memdûde (ٰ);
+// üstün + ٰ yalnız ٰ; uzun î'de esre-i memdûde (ٖ); ayet başındaki vasl elifi harekelenir.
+const HAREKE = '\u064B-\u0652\u0670\u0656';
+function trYazim(m, ilk) {
+  if (!m) return m;
+  m = m.replace(/[أإ](?=[\u064B-\u0652])/g, 'ا');
+  m = m.replace(/(ل[\u064E-\u0650]?)ل(?:\u0651\u064E|\u064E\u0651)ه(?=[\u064E\u064F\u0650])/g, '$1لّٰه');
+  m = m.replace(/\u064E\u0670/g, '\u0670');
+  m = m.replace(new RegExp('\u0650(\u0651?)(?=ي(?![' + HAREKE + ']))', 'g'), '\u0656$1');
+  if (ilk) {
+    const bas = m.match(/^(\S*?)(ا)(?![\u064B-\u0652])(.)/);
+    if (bas && !bas[1].replace(/[\u06D6-\u06ED\s]/g, '')) {
+      const i = bas[1].length + 1;
+      if (m.startsWith('ال', bas[1].length)) m = m.slice(0, i) + '\u064E' + m.slice(i);
+      else {
+        // ifil/ufzul kalıbı: üçüncü harf ötreli ise ötre, değilse esre
+        const ucuncu = m.slice(i).match(/^.[\u0652]?(.)([\u064E-\u0650])/);
+        m = m.slice(0, i) + (ucuncu && ucuncu[2] === '\u064F' ? '\u064F' : '\u0650') + m.slice(i);
+      }
+    }
+  }
+  return m;
+}
+// Harekesiz kelimeler (الٓمٓ gibi hurûf-ı mukattaa) Osmânî hattaki med işaretli hâliyle kalır.
+const ka = (w, ilk) => (tr() && w.ai ? (/[\u064B-\u0652]/.test(w.ai) ? trYazim(w.ai, ilk) : w.a) : w.a);
+const aa = (a) => (!tr() ? a.ar : (a.kelimeler || []).length && a.kelimeler.every((w) => w.ai) ? a.kelimeler.map((w, i) => ka(w, i === 0)).join(' ') : trYazim(a.ai || a.ar, true));
 
 const veri = {
   // quran.com listesinde Türkçe sure adı translated_name (anlam) alanında gelir
@@ -216,7 +241,7 @@ async function sureGoster(n, hedefAyet, bitisAyet) {
     const m = meal[k] || {};
     const ref = `${n}:${a.n}`;
     const kel = a.kelimeler && a.kelimeler.length
-      ? a.kelimeler.map((w, i) => `<span class="k" data-i="${i}" role="button" tabindex="0"><span class="ka">${h(ka(w))}</span><span class="kt">${h(w.t || w.e || '')}</span><span class="ko">${h(w.o || '')}</span></span>`).join('')
+      ? a.kelimeler.map((w, i) => `<span class="k" data-i="${i}" role="button" tabindex="0"><span class="ka">${h(ka(w, i === 0))}</span><span class="kt">${h(w.t || w.e || '')}</span><span class="ko">${h(w.o || '')}</span></span>`).join('')
       : `<span class="k"><span class="ka">${h(aa(a))}</span></span>`;
     return `<article class="ayet" id="a${a.n}" data-k="${k}">
       <div class="ayet-kelimeler">${kel}<span class="ayet-no">${a.n}</span></div>
@@ -237,23 +262,25 @@ async function sureGoster(n, hedefAyet, bitisAyet) {
   const rakam = (x) => String(x).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
   const mushafHtml = () => {
     let html = '', sayfa = null;
+    const ust = (a) => `<div class="m-ust"><span>الجزء ${rakam(a.cuz || '')}</span><span>${rakam(a.sayfa || '')}</span><span>${h(s.arapca || '')}</span></div>`;
+    const kapak = `<div class="m-sure-baslik"><span>سُورَةُ ${h(s.arapca || '')}</span></div>${n !== 1 && n !== 9 ? `<div class="m-besmele">${tr() ? BESMELE_TR : BESMELE_MEDINE}</div>` : ''}`;
     sv.ayetler.forEach((a, k) => {
-      if (a.sayfa && a.sayfa !== sayfa) {
-        if (sayfa !== null) html += '</div>';
+      if (k === 0 || (a.sayfa && a.sayfa !== sayfa)) {
+        if (k > 0) html += '</div></div>';
         sayfa = a.sayfa;
-        html += `<div class="mushaf-sayfa-no">Sayfa ${a.sayfa}${a.cuz ? ` · ${a.cuz}. cüz` : ''}</div><div class="mushaf-sayfa" dir="rtl" lang="ar">`;
-      } else if (sayfa === null && k === 0) html += '<div class="mushaf-sayfa" dir="rtl" lang="ar">';
+        html += `<div class="m-sayfa">${ust(a)}<div class="m-cerceve">${k === 0 ? kapak : ''}<div class="m-metin" dir="rtl" lang="ar">`;
+      }
       const kel = (a.kelimeler || []).length
-        ? a.kelimeler.map((w, i) => `<span class="k" data-i="${i}">${h(ka(w))}</span>`).join(' ')
+        ? a.kelimeler.map((w, i) => `<span class="k" data-i="${i}">${h(ka(w, i === 0))}</span>`).join(' ')
         : `<span class="k">${h(aa(a))}</span>`;
-      html += `<span class="ayet m" id="a${a.n}" data-k="${k}">${kel} <button class="ayet-son" data-is="mealler" aria-label="${a.n}. ayet">﴿${rakam(a.n)}﴾</button> </span>`;
+      html += `<span class="ayet m" id="a${a.n}" data-k="${k}">${kel} <button class="ayet-son" data-is="mealler" aria-label="${a.n}. ayet">\u06DD${rakam(a.n)}</button> </span>`;
     });
-    return html + '</div><p class="kaynak" style="text-align:center">Kelimeye dokununca manası, ayet numarasına dokununca meal, katmanlar ve yorumlar açılır.</p>';
+    return html + '</div></div></div><p class="kaynak" style="text-align:center">Kelimeye dokununca manası, ayet numarasına dokununca meal, katmanlar ve yorumlar açılır.</p>';
   };
 
   ana.innerHTML = `
-    <div class="sure-kapak">
-      <div class="ar">${h(s.arapca || '')}</div>
+    <div class="sure-kapak${mushaf ? ' kucuk' : ''}">
+      ${mushaf ? '' : `<div class="ar">${h(s.arapca || '')}</div>`}
       <h1>${h(s.ad)}</h1>
       <p>${h(s.anlam || '')}${s.ayet ? ` · ${s.ayet} ayet` : ''}</p>
       <div class="kapak-butonlar">
@@ -265,7 +292,7 @@ async function sureGoster(n, hedefAyet, bitisAyet) {
       </div>
       <div id="sesYeri"></div>
     </div>
-    ${n !== 1 && n !== 9 ? `<div class="besmele">${tr() ? BESMELE_TR : BESMELE_MEDINE}</div>` : ''}
+    ${!mushaf && n !== 1 && n !== 9 ? `<div class="besmele">${tr() ? BESMELE_TR : BESMELE_MEDINE}</div>` : ''}
     ${mushaf ? mushafHtml() : sv.ayetler.map(ayetHtml).join('')}
     <div class="sure-gecis">
       ${n > 1 ? `<button class="hap" id="onceki">‹ ${h((sureler[n - 2] || {}).ad || 'Önceki')}</button>` : '<span></span>'}
