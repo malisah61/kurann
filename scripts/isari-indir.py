@@ -112,23 +112,46 @@ for i, url in enumerate(dosyalar):
 print('\n=== Veri setindeki eserler ===')
 for k, n in basliklar.most_common(): print(n, k, '->', eser_kodu(k or ''))
 
+import shutil
+PARCA = 20  # her dosyada 20 ayet: büyük surelerde bile bir ayet için az veri indirilir
 os.makedirs('data/isari', exist_ok=True)
 ozet = {}
 for kod, sureler in veri.items():
+    shutil.rmtree(f'data/isari/{kod}', ignore_errors=True)
     os.makedirs(f'data/isari/{kod}', exist_ok=True)
-    ayet_say, bayt = 0, 0
+    dizin_kod, ayet_say, bayt = {}, 0, 0
     for s, ayetler in sureler.items():
-        # aynı metni tekrar eden ardışık ayetleri "=n" ile göster
-        cikti, onceki_a, onceki_m = {}, None, None
-        for a in sorted(ayetler, key=int):
+        sirali = sorted(ayetler, key=int)
+        dizin_kod[s] = [int(a) for a in sirali]
+        parcalar = collections.defaultdict(dict)
+        onceki_a, onceki_m = None, None
+        for a in sirali:
             m = ayetler[a]
-            if m == onceki_m: cikti[a] = '=' + onceki_a
-            else: cikti[a] = m; onceki_a, onceki_m = a, m
-        j = json.dumps(cikti, ensure_ascii=False, separators=(',', ':'))
-        open(f'data/isari/{kod}/{s}.json', 'w', encoding='utf-8').write(j)
-        ayet_say += len(cikti); bayt += len(j.encode())
+            c = (int(a) - 1) // PARCA
+            if m == onceki_m and onceki_a in parcalar[c]: parcalar[c][a] = '=' + onceki_a
+            else: parcalar[c][a] = m; onceki_a, onceki_m = a, m
+        for c, icerik in parcalar.items():
+            j = json.dumps(icerik, ensure_ascii=False, separators=(',', ':'))
+            open(f'data/isari/{kod}/{s}_{c}.json', 'w', encoding='utf-8').write(j)
+            bayt += len(j.encode())
+        ayet_say += len(sirali)
+    json.dump(dizin_kod, open(f'data/isari/{kod}/dizin.json', 'w', encoding='utf-8'), separators=(',', ':'))
     ozet[kod] = {'ayet': ayet_say, 'sure': len(sureler), 'mb': round(bayt / 1e6, 1)}
 json.dump(ozet, open('data/isari/kapsam.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('\n=== Kapsam ===')
 for k, v in ozet.items(): print(k, v, 'eşlenemeyen:', eslenmedi[k])
 print('Eşlenemeyen örnekler:', ornek_eslenmedi)
+
+# --- Fâtiha bu veri setinde yok. Quranpedia'nın Rûhu'l-Beyân dökümünün yapısını tanımak için deneme.
+import gzip
+for url in ['https://quranpedia.net/dumps/tafsir-book-336.json.gz', 'https://quranpedia.net/dumps/files/tafsir-book-336.json.gz',
+            'https://quranpedia.net/storage/dumps/tafsir-book-336.json.gz', 'https://quranpedia.net/api/dumps/tafsir-book-336.json.gz']:
+    try:
+        ham = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'kurann'}), timeout=60).read()
+        try: ham = gzip.decompress(ham)
+        except OSError: pass
+        print('QURANPEDIA OK', url, len(ham)); print(ham[:1500].decode('utf-8', 'replace'))
+        open('/tmp/qp336.json', 'wb').write(ham)
+        break
+    except Exception as e:
+        print('QURANPEDIA HATA', url, e)
