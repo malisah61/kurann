@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/diyanet-indir.py', '.github/workflows/diyanet.yml']
+    paths: ['scripts/diyanet-indir.py', 'scripts/diyanet-hizala.py', '.github/workflows/diyanet.yml']
 permissions:
   contents: write
 jobs:
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Metni indir
-        run: python3 scripts/diyanet-indir.py 2>&1 | tee /tmp/diyanet-log.txt; cp /tmp/diyanet-log.txt data/diyanet/log.txt || true
+        run: (python3 scripts/diyanet-indir.py && python3 scripts/diyanet-hizala.py) 2>&1 | tee /tmp/diyanet-log.txt; cp /tmp/diyanet-log.txt data/diyanet/log.txt || true
       - name: Scheherazade New yazı tipi
         run: |
           mkdir -p fonts

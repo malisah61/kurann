@@ -1,3 +1,5 @@
+@font-face{font-family:"ScheherazadeYerel";src:url("fonts/ScheherazadeNew-400.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"ScheherazadeYerel";src:url("fonts/ScheherazadeNew-700.woff2") format("woff2");font-weight:700;font-display:block}
 @font-face{font-family:"AmiriQuranYerel";src:url("fonts/AmiriQuran.woff2") format("woff2");font-display:block}
 @font-face{font-family:"UthmanicHafs";src:url("fonts/UthmanicHafs1Ver18.woff2") format("woff2"),url("fonts/UthmanicHafs1Ver18.ttf") format("truetype");font-display:block}
 :root{
@@ -12,6 +14,7 @@ html[data-tema="sepya"]{ --zemin:#efe4cf; --kart:#f7eedb; --yazi:#3b2f20; --solu
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+body.yazi-diyanet{--ar-font:"ScheherazadeYerel","Scheherazade New","AmiriQuranYerel",serif}
 body.yazi-medine{--ar-font:"UthmanicHafs","Amiri Quran",serif}
 html,body{margin:0;background:var(--zemin);color:var(--yazi);font-family:var(--arayuz);-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
@@ -166,3 +169,9 @@ html[data-tema="koyu"] .m-metin,html[data-tema="koyu"] .m-besmele{color:#ece4cc}
 .kullanimlar{display:flex;flex-wrap:wrap;gap:6px}
 .kullanimlar button{border:1px solid var(--cizgi);background:var(--kart);border-radius:10px;padding:5px 9px;font-size:14px;cursor:pointer;text-align:left}
 .kullanimlar small{color:var(--soluk)}
+
+.lafz{color:inherit}
+.m-metin .lafz,.m-besmele .lafz{color:#c0262d}
+html[data-tema="koyu"] .m-metin .lafz{color:#ff7b7b}
+body.yazi-diyanet .m-metin{line-height:2.1;font-size:calc(var(--ar-boyut) * 1.05)}
+body.yazi-diyanet .k .ka{line-height:2.2}

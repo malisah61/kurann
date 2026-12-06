@@ -42,7 +42,8 @@ const depo = {
   al(k, v) { try { const x = localStorage.getItem('kurann.' + k); return x == null ? v : JSON.parse(x); } catch { return v; } },
   koy(k, v) { try { localStorage.setItem('kurann.' + k, JSON.stringify(v)); } catch {} },
 };
-const ayar = Object.assign({ meal: null, boyut: 30, kt: true, ko: false, okunus: false, tema: 'acik', yazi: 'tr' }, depo.al('ayar', {}));
+const ayar = Object.assign({ meal: null, boyut: 30, kt: true, ko: false, okunus: false, tema: 'acik', yazi: 'diyanet' }, depo.al('ayar', {}));
+if (!ayar.yaziV) { if (ayar.yazi === 'tr') ayar.yazi = 'diyanet'; ayar.yaziV = 2; }
 const ayarKaydet = () => { depo.koy('ayar', ayar); uygulaAyar(); };
 let yerImleri = depo.al('yerimleri', []);
 
@@ -64,7 +65,9 @@ const hafiza = (k, fn) => { if (!onbellek.has(k)) onbellek.set(k, fn().catch((e)
 const BESMELE_MEDINE = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
 const BESMELE_TR = 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحٖيمِ';
 // Yazım: 'tr' = Türkiye mushafındaki imlâî yazım, 'medine' = Medine Mushafı (Osmânî hat)
-const tr = () => ayar.yazi !== 'medine';
+const yz = () => (['diyanet', 'tr', 'medine'].includes(ayar.yazi) ? ayar.yazi : 'diyanet');
+const tr = () => yz() !== 'medine';
+const dyMi = () => yz() === 'diyanet';
 // Türkiye mushafı imlâ kuralları (Diyanet mushafındaki gibi):
 // hemzeli elif harekeli düz elif olur; Allah lafzında şedde + üstün-ü memdûde (ٰ);
 // üstün + ٰ yalnız ٰ; uzun î'de esre-i memdûde (ٖ); ayet başındaki vasl elifi harekelenir.
@@ -91,7 +94,13 @@ function trYazim(m, ilk) {
 }
 // Harekesiz kelimeler (الٓمٓ gibi hurûf-ı mukattaa) Osmânî hattaki med işaretli hâliyle kalır.
 const ka = (w, ilk) => (tr() && w.ai ? (/[\u064B-\u0652]/.test(w.ai) ? trYazim(w.ai, ilk) : w.a) : w.a);
-const aa = (a) => (!tr() ? a.ar : (a.kelimeler || []).length && a.kelimeler.every((w) => w.ai) ? a.kelimeler.map((w, i) => ka(w, i === 0)).join(' ') : trYazim(a.ai || a.ar, true));
+// Diyanet yazımı: ayetin Diyanet metni ve (eşlenmişse) kelime kelime karşılığı
+// Allah lafzı Türkiye mushaflarındaki gibi kırmızı
+const lafz = (m) => h(m).replace(/(\S*لّٰه\S*)/g, '<span class="lafz">$1</span>');
+const besmele = () => (dyMi() && gecerli && gecerli.dyBesmele ? gecerli.dyBesmele : tr() ? BESMELE_TR : BESMELE_MEDINE);
+const dyAyet = (a) => (dyMi() && gecerli && gecerli.dy ? gecerli.dy[gecerli.sv.ayetler.indexOf(a)] : null);
+const kel = (a, i) => { const d = dyAyet(a); return (d && d.w && d.w[i]) || ka(a.kelimeler[i], i === 0); };
+const aa = (a) => (dyAyet(a) ? dyAyet(a).t : !tr() ? a.ar : (a.kelimeler || []).length && a.kelimeler.every((w) => w.ai) ? a.kelimeler.map((w, i) => ka(w, i === 0)).join(' ') : trYazim(a.ai || a.ar, true));
 
 const veri = {
   // quran.com listesinde Türkçe sure adı translated_name (anlam) alanında gelir
@@ -113,6 +122,7 @@ const veri = {
   sure: (n) => hafiza('sure' + n, () => json(`data/sure/${n}.json`)),
   mealler: (n) => hafiza('meal' + n, () => json(`data/meal/${n}.json`).catch(() => ({}))),
   async meal(n, yazarId) { return (await veri.mealler(n))[yazarId] || []; },
+  diyanet: (n) => hafiza('dy' + n, () => json(`data/diyanet/${n}.json`)),
   temalar: () => hafiza('temalar', () => json('data/temalar.json')),
   async temaDizini() {
     const t = await veri.temalar();
@@ -138,6 +148,7 @@ function uygulaAyar() {
   document.body.classList.toggle('gizle-kt', !ayar.kt);
   document.body.classList.toggle('gizle-ko', !ayar.ko);
   document.body.classList.toggle('yazi-medine', !tr());
+  document.body.classList.toggle('yazi-diyanet', dyMi());
 }
 
 /* ---------- panel ---------- */
@@ -232,19 +243,25 @@ async function sureGoster(n, hedefAyet, bitisAyet) {
     meal = await veri.meal(n, mealId).catch(() => []);
   } catch (e) { return hataGoster(e); }
   const temaD = await veri.temaDizini().catch(() => ({}));
+
   const mushaf = !!ayar.mushaf;
   const s = sureler.find((x) => x.id === n) || { id: n, ad: 'Sure ' + n };
   gecerli = { s, sv, mealId, meal };
+  if (dyMi()) {
+    gecerli.dy = await veri.diyanet(n).catch(() => null);
+    gecerli.dyBesmele = await veri.diyanet(1).then((f) => f[0].t).catch(() => null);
+    if (gecerli.dy && gecerli.dy.length !== sv.ayetler.length) gecerli.dy = null;
+  }
   $('#baslik').textContent = `${n}. ${s.ad}`;
 
   const ayetHtml = (a, k) => {
     const m = meal[k] || {};
     const ref = `${n}:${a.n}`;
-    const kel = a.kelimeler && a.kelimeler.length
-      ? a.kelimeler.map((w, i) => `<span class="k" data-i="${i}" role="button" tabindex="0"><span class="ka">${h(ka(w, i === 0))}</span><span class="kt">${h(w.t || w.e || '')}</span><span class="ko">${h(w.o || '')}</span></span>`).join('')
+    const kelHtml = a.kelimeler && a.kelimeler.length
+      ? a.kelimeler.map((w, i) => `<span class="k" data-i="${i}" role="button" tabindex="0"><span class="ka">${lafz(kel(a, i))}</span><span class="kt">${h(w.t || w.e || '')}</span><span class="ko">${h(w.o || '')}</span></span>`).join('')
       : `<span class="k"><span class="ka">${h(aa(a))}</span></span>`;
     return `<article class="ayet" id="a${a.n}" data-k="${k}">
-      <div class="ayet-kelimeler">${kel}<span class="ayet-no">${a.n}</span></div>
+      <div class="ayet-kelimeler">${kelHtml}<span class="ayet-no">${a.n}</span></div>
       ${ayar.okunus ? `<div class="ayet-okunus">${h(a.okunus || '')}</div>` : ''}
       <div class="ayet-meal">${h(m.t || '')}</div>
       ${(temaD[ref] || []).length ? `<div class="tema-cipler">${temaD[ref].map((t) => `<button class="tema-cip" data-tm="${t.liste}:${t.i}">✧ ${t.tur}: ${h(t.b)}</button>`).join('')}</div>` : ''}
@@ -262,18 +279,20 @@ async function sureGoster(n, hedefAyet, bitisAyet) {
   const rakam = (x) => String(x).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
   const mushafHtml = () => {
     let html = '', sayfa = null;
-    const ust = (a) => `<div class="m-ust"><span>الجزء ${rakam(a.cuz || '')}</span><span>${rakam(a.sayfa || '')}</span><span>${h(s.arapca || '')}</span></div>`;
-    const kapak = `<div class="m-sure-baslik"><span>سُورَةُ ${h(s.arapca || '')}</span></div>${n !== 1 && n !== 9 ? `<div class="m-besmele">${tr() ? BESMELE_TR : BESMELE_MEDINE}</div>` : ''}`;
+    const ust = (a) => { const d = dyAyet(a); return `<div class="m-ust"><span>الجزء ${rakam((d ? d.j : a.cuz) || '')}</span><span>${rakam((d ? d.p : a.sayfa) || '')}</span><span>${h(s.arapca || '')}</span></div>`; };
+    const kapak = `<div class="m-sure-baslik"><span>سُورَةُ ${h(s.arapca || '')} ${s.anlam === 'Medenî' ? 'مَدَنِيَّةٌ' : 'مَكِّيَّةٌ'}</span></div>${n !== 1 && n !== 9 ? `<div class="m-besmele">${besmele()}</div>` : ''}`;
     sv.ayetler.forEach((a, k) => {
-      if (k === 0 || (a.sayfa && a.sayfa !== sayfa)) {
+      const d = dyAyet(a);
+      const sy = d ? d.p : a.sayfa, cz = d ? d.j : a.cuz;
+      if (k === 0 || (sy && sy !== sayfa)) {
         if (k > 0) html += '</div></div>';
-        sayfa = a.sayfa;
+        sayfa = sy;
         html += `<div class="m-sayfa">${ust(a)}<div class="m-cerceve">${k === 0 ? kapak : ''}<div class="m-metin" dir="rtl" lang="ar">`;
       }
-      const kel = (a.kelimeler || []).length
-        ? a.kelimeler.map((w, i) => `<span class="k" data-i="${i}">${h(ka(w, i === 0))}</span>`).join(' ')
+      const kelHtml = (a.kelimeler || []).length
+        ? (dyAyet(a) && !dyAyet(a).w ? `<span class="k">${lafz(dyAyet(a).t)}</span>` : a.kelimeler.map((w, i) => `<span class="k" data-i="${i}">${lafz(kel(a, i))}</span>`).join(' '))
         : `<span class="k">${h(aa(a))}</span>`;
-      html += `<span class="ayet m" id="a${a.n}" data-k="${k}">${kel} <button class="ayet-son" data-is="mealler" aria-label="${a.n}. ayet">\u06DD${rakam(a.n)}</button> </span>`;
+      html += `<span class="ayet m" id="a${a.n}" data-k="${k}">${kelHtml}${d && d.s ? ' ۩' : ''} <button class="ayet-son" data-is="mealler" aria-label="${a.n}. ayet">\u06DD${rakam(a.n)}</button> </span>`;
     });
     return html + '</div></div></div><p class="kaynak" style="text-align:center">Kelimeye dokununca manası, ayet numarasına dokununca meal, katmanlar ve yorumlar açılır.</p>';
   };
@@ -292,7 +311,7 @@ async function sureGoster(n, hedefAyet, bitisAyet) {
       </div>
       <div id="sesYeri"></div>
     </div>
-    ${!mushaf && n !== 1 && n !== 9 ? `<div class="besmele">${tr() ? BESMELE_TR : BESMELE_MEDINE}</div>` : ''}
+    ${!mushaf && n !== 1 && n !== 9 ? `<div class="besmele">${besmele()}</div>` : ''}
     ${mushaf ? mushafHtml() : sv.ayetler.map(ayetHtml).join('')}
     <div class="sure-gecis">
       ${n > 1 ? `<button class="hap" id="onceki">‹ ${h((sureler[n - 2] || {}).ad || 'Önceki')}</button>` : '<span></span>'}
@@ -370,7 +389,7 @@ async function kelimeAc(ayet, i) {
   const n = gecerli.s.id;
   panelAc(`
     <div class="kelime-ust">
-      <div class="ar">${h(ka(w))}</div>
+      <div class="ar">${lafz(kel(ayet, i))}</div>
       <div class="ok">${h(w.o || '')}</div>
       <div class="anlam">${h(w.t || w.e || '—')}</div>
       ${w.e ? `<div class="en">EN: ${h(w.e)}</div>` : ''}
@@ -378,7 +397,7 @@ async function kelimeAc(ayet, i) {
     </div>
     <div class="kutu"><h3>Ayet içindeki yeri</h3>
       <div style="font-family:var(--govde);line-height:1.6">${gecerli.sv.ayetler.length ? h(gecerli.s.ad) : ''} ${n}:${ayet.n} — ${i + 1}. kelime</div>
-      <div style="direction:rtl;font-family:var(--ar-font);font-size:22px;line-height:2;margin-top:6px">${ayet.kelimeler.map((k, j) => j === i ? `<mark>${h(ka(k))}</mark>` : h(ka(k))).join(' ')}</div>
+      <div style="direction:rtl;font-family:var(--ar-font);font-size:22px;line-height:2;margin-top:6px">${ayet.kelimeler.map((k, j) => j === i ? `<mark>${h(kel(ayet, j))}</mark>` : h(kel(ayet, j))).join(' ')}</div>
     </div>
     <div id="kokAlani">${w.r ? '<div class="yukleniyor">Kök bilgisi yükleniyor…</div>' : `<div class="kutu"><h3>Kök</h3><div class="kaynak">${w.t ? 'Bu kelime için kök kaydı yok (harf-i cer, zamir, edat ya da özel isim olabilir).' : 'Türkçe kelime meali ve kök bilgisi henüz yüklenmedi; şimdilik İngilizce kelime meali gösteriliyor.'}</div></div>`}</div>
     <p class="kaynak"><span class="etiket">Kaynak</span> Türkçe kelime meali ve kök: Açık Kuran (acikkuran.com, CC BY-NC-SA 4.0). İngilizce kelime meali ve okunuş: quran.com.</p>`);
@@ -536,7 +555,7 @@ async function katmanSekmesi(ayet) {
     const manalar = k ? manalaraBol(paragraflar(anlam).join(' ')) : [];
     const diger = k && k.kullanimlar ? k.kullanimlar.filter((u) => u.t !== w.t).slice(0, 5) : [];
     return `<div class="katman">
-      <div class="katman-ust"><span class="katman-ar">${h(ka(w))}</span><span><b>${h(w.t || w.e || '')}</b>${k ? ` · kök <span class="kok-ar" style="font-size:20px">${h(k.ar || w.ra || '')}</span>` : ''}</span></div>
+      <div class="katman-ust"><span class="katman-ar">${h(kel(ayet, i))}</span><span><b>${h(w.t || w.e || '')}</b>${k ? ` · kök <span class="kok-ar" style="font-size:20px">${h(k.ar || w.ra || '')}</span>` : ''}</span></div>
       ${manalar.length ? `<div class="katman-mana"><span>Kök manaları:</span> ${manalar.map(h).join(' · ')}</div>` : ''}
       ${diger.length ? `<div class="katman-mana"><span>Başka yerlerde:</span> ${diger.map((u) => h(u.t)).join(' · ')}</div>` : ''}
       ${!k && i >= 0 && !manalar.length ? '<div class="katman-mana"><span>Kök kaydı yok (edat, zamir ya da özel isim)</span></div>' : ''}
@@ -635,8 +654,9 @@ async function ayarAc() {
   panelAc(`<div class="bolum-baslik">Ayarlar</div>
     <div class="ayar-satir"><span>Meal</span><select id="aMeal">${yazarlar.map((y) => `<option value="${y.id}" ${y.id === mealId ? 'selected' : ''}>${h(y.ad)}</option>`).join('')}</select></div>
     <div class="ayar-satir"><span>Arapça yazım</span><select id="aYazi">
-      <option value="tr" ${tr() ? 'selected' : ''}>Türkiye mushafı</option>
-      <option value="medine" ${!tr() ? 'selected' : ''}>Medine Mushafı (Osmânî)</option></select></div>
+      <option value="diyanet" ${yz() === 'diyanet' ? 'selected' : ''}>Diyanet mushafı (Türkiye)</option>
+      <option value="tr" ${yz() === 'tr' ? 'selected' : ''}>Türkiye imlâsı — Amiri yazısı</option>
+      <option value="medine" ${yz() === 'medine' ? 'selected' : ''}>Medine Mushafı (Osmânî)</option></select></div>
     <div class="ayar-satir"><span>Arapça yazı boyutu</span><input type="range" id="aBoyut" min="22" max="48" value="${ayar.boyut}"></div>
     <div class="ayar-satir"><span>Tema</span><select id="aTema">
       <option value="acik" ${ayar.tema === 'acik' ? 'selected' : ''}>Açık</option>

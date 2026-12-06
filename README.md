@@ -22,6 +22,8 @@ Uygulamada yapay zekâ ile üretilmiş dinî yorum **yoktur**; her yorumun eseri
 - **GitHub Pages** için bir kez: *Settings → Pages → Source: GitHub Actions*.
 
 ## Kaynaklar ve lisanslar
+- Diyanet mushaf yazımındaki Arapça metin, Secâvendî vakıf işaretleri, sayfa ve cüz düzeni: [alperenugus/Kuran](https://github.com/alperenugus/Kuran) (CC BY 4.0); metnin kaynağı T.C. Diyanet İşleri Başkanlığı (kuran.diyanet.gov.tr)
+- Arapça yazı tipi: Scheherazade New (SIL Open Font License)
 - Arapça metin, İngilizce kelime meali, Elmalılı ve Diyanet mealleri: [quran.com](https://quran.com)
 - Türkçe kelime mealleri, kökler, diğer Türkçe mealler: [Açık Kuran](https://acikkuran.com) — CC BY-NC-SA 4.0 (ticari olmayan kullanım, kaynak göstererek)
 - Tefsirler: [spa5k/tafsir_api](https://github.com/spa5k/tafsir_api) (altafsir.com — Royal Aal al-Bayt Institute ve quran.com metinleri)
