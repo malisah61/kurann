@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/diyanet-indir.py', 'scripts/diyanet-hizala.py', 'scripts/hizalama.py', '.github/workflows/diyanet.yml']
+    paths: ['scripts/diyanet-indir.py', 'scripts/diyanet-hizala.py', 'scripts/hizalama.py', 'scripts/sayfa-dizini.py', '.github/workflows/diyanet.yml']
 permissions:
   contents: write
 jobs:
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Metni indir
-        run: (python3 scripts/diyanet-indir.py && python3 scripts/diyanet-hizala.py) 2>&1 | tee /tmp/diyanet-log.txt; cp /tmp/diyanet-log.txt data/diyanet/log.txt || true
+        run: (python3 scripts/diyanet-indir.py && python3 scripts/diyanet-hizala.py && python3 scripts/sayfa-dizini.py) 2>&1 | tee /tmp/diyanet-log.txt; cp /tmp/diyanet-log.txt data/diyanet/log.txt || true
       - name: Scheherazade New yazı tipi (SIL, tam sürüm)
         # Google Fonts alt kümesinde OpenType karakter seçenekleri (cv62 şedde+esre yerleşimi vb.) yok;
         # Türkiye mushafı görünümü için SIL'in tam sürümü indirilir. Alt küme yedek olarak kalır.
@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "kurann-bot"
           git config user.email "kurann-bot@users.noreply.github.com"
-          git add data/diyanet fonts
+          git add data/diyanet data/sayfalar.json fonts
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Diyanet mushaf yazımı metni, kelime eşlemesi ve Scheherazade New yazı tipi"
           git pull --rebase origin main

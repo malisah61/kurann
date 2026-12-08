@@ -269,3 +269,72 @@ details.cerceve[open] summary{margin-bottom:4px}
 .kitap-yazar{color:var(--soluk);font-size:14px;margin-top:4px}
 .kitap-ayet{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
 details.kavram summary{cursor:pointer}
+
+/* ---------- işaretli ayet (dokunulan ya da gidilen ayet) ---------- */
+:root{--isaret:#f8edcb;--isaret-m:rgba(214,168,52,.32)}
+html[data-tema="sepya"]{--isaret:#f2dfae;--isaret-m:rgba(170,115,30,.28)}
+html[data-tema="koyu"]{--isaret:#2f2a19;--isaret-m:rgba(210,172,95,.30)}
+.ayet.isaretli{background:var(--isaret);box-shadow:0 0 0 2px var(--altin)}
+.m-metin .ayet.m.isaretli{background:var(--isaret-m);border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.m-metin .ayet.m.isaretli .k.secili{background:var(--secili)}
+
+/* ---------- kitap gibi okuma: sayfalar sağdan sola çevrilir ---------- */
+body.okuyucu-modu{overflow:hidden;overscroll-behavior:none}
+body.okuyucu-modu main{max-width:none;padding:0}
+.okuyucu{position:relative;display:flex;flex-direction:column;height:calc(100vh - 54px)}
+.o-arac{flex:none;display:flex;gap:6px;padding:6px 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--cizgi)}
+.o-arac::-webkit-scrollbar{display:none}
+.o-arac .hap{flex:none;padding:5px 10px;font-size:12.5px}
+.o-arac{gap:5px}
+.kitap-alan{flex:1;min-height:0;display:flex;justify-content:center;padding:6px 6px 4px;overflow:hidden}
+.kitap{position:relative;width:100%;height:100%;perspective:2400px;touch-action:pan-y}
+.kitap.suruklu{-webkit-user-select:none;user-select:none;cursor:grabbing}
+.yaprak{position:absolute;inset:0;transform-origin:100% 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:var(--zemin);overflow:hidden;touch-action:pan-y}
+.yaprak.y-n{z-index:1}
+.yaprak.y-s{z-index:2}
+.yaprak.y-o{z-index:3;transform:rotateY(180deg)}
+.yaprak.hareket{box-shadow:-10px 0 28px rgba(0,0,0,.22)}
+/* cilt tarafı gölgesi ve çevrilen sayfanın kıvrım gölgesi */
+.yaprak::before{content:"";position:absolute;top:0;bottom:0;right:0;width:16px;pointer-events:none;z-index:4;background:linear-gradient(to left,rgba(60,40,10,.13),rgba(60,40,10,0))}
+.yaprak::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .15s;background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(0,0,0,0) 40%,rgba(0,0,0,.08) 82%,rgba(0,0,0,.22))}
+.yaprak.hareket::after{opacity:1}
+.y-ic{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.kitap.mushaf .y-ic{overflow:hidden}
+/* mushaf sayfası: yazı sayfaya sığdırılır (font-size JS ile .m-ic'ye verilir) */
+.m-sayfa.y-mushaf{height:100%;margin:0;border-radius:3px;display:flex;flex-direction:column;padding:6px 8px 8px;box-shadow:none}
+.y-mushaf .m-ust{flex:none;font-size:16px;padding:0 6px 4px;margin-bottom:4px}
+.y-mushaf .m-cerceve{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:8px 9px}
+.m-ic{font-size:20px}
+.yaprak .y-mushaf .m-metin{font-size:1em;line-height:calc(2.05 * var(--lhk,1))}
+.yaprak .y-mushaf .m-besmele{font-size:1em;line-height:calc(2.05 * var(--lhk,1))}
+.yaprak .y-mushaf .m-sure-baslik{margin:.15em 0 .3em;padding:.18em}
+.yaprak .y-mushaf .m-sure-baslik span{font-size:.92em;line-height:1.75;width:auto;min-width:56%;white-space:nowrap;padding:0 .8em}
+body.yazi-okunus .yaprak .y-mushaf .m-metin,body.yazi-okunus .yaprak .y-mushaf .m-besmele{font-size:1em;line-height:calc(1.75 * var(--lhk,1))}
+body.yazi-okunus .yaprak .y-mushaf .m-sure-baslik span{font-size:.92em}
+/* ilk iki tezhipli sayfa (Fâtiha ve Bakara'nın başı) */
+.y-mushaf.acilis .m-cerceve{border-width:6px;border-radius:46% 46% 14px 14px / 18% 18% 14px 14px;background:radial-gradient(ellipse at 50% 45%,#fffdf3 55%,#f1e5bf)}
+.y-mushaf.acilis .m-metin{text-align:center;text-align-last:center}
+html[data-tema="koyu"] .y-mushaf.acilis .m-cerceve{background:radial-gradient(ellipse at 50% 45%,#24211a 55%,#2e2a1e)}
+/* kelime kelime sayfası */
+.k-sayfa{padding:2px 8px 18px}
+.k-ust{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--soluk);padding:6px 4px 4px;border-bottom:1px dashed var(--cizgi)}
+.k-sure{text-align:center;padding:14px 6px 2px}
+.k-sure .ar{font-family:var(--ar-font);font-size:34px;color:var(--ana2);line-height:1.8}
+.k-sure b{display:block;font-size:18px}
+.k-sure small{color:var(--soluk)}
+.k-son{text-align:center;color:var(--soluk);font-size:12px;margin:14px 0 6px;letter-spacing:.08em}
+/* alt çubuk */
+.o-alt{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--cizgi);background:var(--kart)}
+.o-ok{flex:none;width:52px;height:38px;border-radius:12px;border:1px solid var(--cizgi);background:var(--zemin);font-size:26px;line-height:1;cursor:pointer;color:var(--ana2);padding:0 0 3px}
+.o-ok:disabled{opacity:.35;cursor:default}
+.o-bilgi{flex:1;min-width:0;background:none;border:0;font-size:14px;cursor:pointer;padding:8px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.o-ac{color:var(--soluk);font-size:11px}
+.o-dinle{flex:none;width:40px;height:38px;border-radius:50%;border:1px solid var(--altin);background:var(--kart);color:var(--ana2);font-size:15px;cursor:pointer;padding:0 0 0 3px}
+.o-ses{position:absolute;left:8px;right:8px;bottom:calc(58px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:6px;background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:6px 6px 6px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.o-ses audio{flex:1;min-width:0;height:36px}
+.o-ses-ad{font-size:13px;color:var(--ana2);font-weight:600}
+.cuz-izgara{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cuz-izgara .hap{padding:7px 0}
+.sayi-kutu{width:84px;padding:8px;border-radius:10px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);font-size:16px}
+/* Medine yazı tipi rakamları ayet durağı içinde çizer; sayfa başlığında düz rakam için başka yazı tipi */
+body.yazi-medine .m-ust{font-family:"ScheherazadeYerel","Noto Naskh Arabic",serif}

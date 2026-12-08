@@ -128,7 +128,10 @@ function trYazim(m, ilk) {
   return m;
 }
 // Harekesiz kelimeler (الٓمٓ gibi hurûf-ı mukattaa) Osmânî hattaki med işaretli hâliyle kalır.
-const ka = (w, ilk) => (tr() && w.ai ? (/[\u064B-\u0652]/.test(w.ai) ? trYazim(w.ai, ilk) : w.a) : w.a);
+const ka = (w, ilk) => (tr() && w.ai ? (/[\u064B-\u0652]/.test(w.ai) ? trYazim(w.ai, ilk) : w.a) : uthmani(w.a));
+// Medine Mushafı yazı tipi (KFGQPC Hafs v18) yuvarlak sıfırı (okunmayan harf işareti) U+06E0 konumunda çizer;
+// quran.com metnindeki U+06DF bu yazı tipinde işaret olarak tanımlı olmadığından satıra çember olarak düşer.
+const uthmani = (t) => String(t || '').replace(/\u06DF/g, '\u06E0');
 // Diyanet yazımı: ayetin Diyanet metni ve (eşlenmişse) kelime kelime karşılığı
 // Allah lafzı Türkiye mushaflarındaki gibi kırmızı
 const lafz = (m) => h(m).replace(/(\S*لّٰه\S*)/g, '<span class="lafz">$1</span>');
@@ -149,7 +152,7 @@ const kelGrubu = (a) => {
 };
 const grupBasi = (a, i) => { const w = dyW(a); if (w) while (i > 0 && w[i] === '') i--; return i; };
 const kelG = (a, i) => kel(a, grupBasi(a, i));
-const aa = (a) => (okMu() ? okTemiz(a.okt || (a.kelimeler || []).map((w) => w.o).join(' ')) : dyAyet(a) ? dyAyet(a).t : !tr() ? a.ar : (a.kelimeler || []).length && a.kelimeler.every((w) => w.ai) ? a.kelimeler.map((w, i) => ka(w, i === 0)).join(' ') : trYazim(a.ai || a.ar, true));
+const aa = (a) => (okMu() ? okTemiz(a.okt || (a.kelimeler || []).map((w) => w.o).join(' ')) : dyAyet(a) ? dyAyet(a).t : !tr() ? uthmani(a.ar) : (a.kelimeler || []).length && a.kelimeler.every((w) => w.ai) ? a.kelimeler.map((w, i) => ka(w, i === 0)).join(' ') : trYazim(a.ai || a.ar, true));
 
 // İşârî tefsir dosyaları büyük olduğu için APK'ya konmaz; yerelde yoksa web sitesinden alınır.
 async function yerelYaDaUzak(yol) {
@@ -177,6 +180,7 @@ const veri = {
   mealler: (n) => hafiza('meal' + n, () => json(`data/meal/${n}.json`).catch(() => ({}))),
   async meal(n, yazarId) { return (await veri.mealler(n))[yazarId] || []; },
   diyanet: (n) => hafiza('dy' + n, () => json(`data/diyanet/${n}.json`)),
+  sayfalar: () => hafiza('sayfalar', () => json('data/sayfalar.json')),
   temalar: () => hafiza('temalar', () => json('data/temalar.json')),
   async temaDizini() {
     const t = await veri.temalar();
@@ -248,20 +252,24 @@ $('#btnAyar').onclick = ayarAc;
 async function yonlendir() {
   panelKapat();
   const p = location.hash.replace(/^#\/?/, '').split('/');
+  const okuma = ['s', 'sayfa', 'sekme', 'tefekkur'].includes(p[0]);
+  if (!(okuma && kitapModu()) && document.body.classList.contains('okuyucu-modu')) { document.body.classList.remove('okuyucu-modu'); $('#ana').innerHTML = ''; }
+  if (!okuma) seciliAralik = null;
   if (p[0] === 's' && +p[1] >= 1 && +p[1] <= 114) return sureGoster(+p[1], +p[2] || null, +p[3] || null);
+  if (p[0] === 'sayfa' && +p[1] >= 1 && +p[1] <= 114) return sureGoster(+p[1], +p[2] || null, null, true);
   if (p[0] === 'temalar') return temaGoster(p[1] || 'k');
   if (p[0] === 'defter') return defterGoster();
   if (p[0] === 'kitap') return kitapGoster(p[1] || KITAP_ID);
   if (p[0] === 'sekme' && +p[2] >= 1 && +p[2] <= 114) {
     await sureGoster(+p[2], +p[3] || null);
     const a = gecerli && gecerli.sv.ayetler.find((x) => x.n === (+p[3] || 1));
-    if (a) ayetAc(a, p[1]);
+    if (a) { isaretle(`${+p[2]}:${a.n}`); ayetAc(a, p[1]); }
     return;
   }
   if (p[0] === 'tefekkur' && +p[1] >= 1 && +p[1] <= 114) {
     await sureGoster(+p[1], +p[2] || null);
     const a = gecerli && gecerli.sv.ayetler.find((x) => x.n === (+p[2] || 1));
-    if (a) ayetAc(a, 'tefekkur');
+    if (a) { isaretle(`${+p[1]}:${a.n}`); ayetAc(a, 'tefekkur'); }
     return;
   }
   return listeGoster();
@@ -312,7 +320,7 @@ async function listeGoster() {
   $('#defterGit').onclick = () => git('#/defter');
   onbellekSureler = sureler;
   gununAyeti($('#gununAyeti'));
-  if ($('#devam')) $('#devam').onclick = () => git(`#/s/${son.s}/${son.a}`);
+  if ($('#devam')) $('#devam').onclick = () => git(son.i ? `#/s/${son.s}/${son.a}` : `#/sayfa/${son.s}/${son.a}`);
   ana.onclick = (e) => { const b = e.target.closest('[data-git]'); if (b) { const [s, a] = b.dataset.git.split(':'); git(`#/s/${s}/${a}`); } };
 }
 const sureAdi = (sureler, ref) => { const [s, a] = ref.split(':'); const x = sureler.find((y) => y.id === +s); return `${x ? x.ad : s} ${a}`; };
@@ -322,47 +330,77 @@ function hataGoster(e) {
 }
 
 /* ---------- okuma ---------- */
-let gecerli = null; // {sure, veri, meal, mealId}
+let gecerli = null; // dokunulan / okunan ayetin suresi: {s, sv, mealId, meal, dy, dyBesmele}
 let gozlemci = null;
+const rakam = (x) => String(x).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 
-async function sureGoster(n, hedefAyet, bitisAyet) {
-  const ana = $('#ana');
-  ana.onclick = null;
-  ana.innerHTML = '<div class="yukleniyor">Sure yükleniyor…</div>';
-  let sureler, sv, mealId, meal;
-  try {
-    [sureler, sv, mealId] = await Promise.all([veri.sureler(), veri.sure(n), veri.varsayilanMeal()]);
-    meal = await veri.meal(n, mealId).catch(() => []);
-  } catch (e) { return hataGoster(e); }
-  const temaD = await veri.temaDizini().catch(() => ({}));
-  const yorumlar = await veri.yorumlar().catch(() => ({}));
-  const kitap = await veri.kitap(KITAP_ID).catch(() => null);
+// Bir surenin okuma bağlamı (metin, meal, Diyanet yazımı). Yazı ya da meal ayarı değişince anahtar da değişir.
+const baglamlar = new Map(), hazirBaglam = new Map();
+const bAnahtar = (n) => `${n}|${yz()}|${ayar.meal || ''}`;
+function baglam(n) {
+  const k = bAnahtar(n);
+  if (!baglamlar.has(k)) baglamlar.set(k, (async () => {
+    const [sureler, sv, mealId] = await Promise.all([veri.sureler(), veri.sure(n), veri.varsayilanMeal()]);
+    const meal = await veri.meal(n, mealId).catch(() => []);
+    const c = { s: sureler.find((x) => x.id === n) || { id: n, ad: 'Sure ' + n }, sv, mealId, meal };
+    if (dyMi()) {
+      c.dy = await veri.diyanet(n).catch(() => null);
+      c.dyBesmele = await veri.diyanet(1).then((f) => f[0].t).catch(() => null);
+      if (c.dy && c.dy.length !== sv.ayetler.length) c.dy = null;
+    }
+    hazirBaglam.set(k, c);
+    return c;
+  })().catch((e) => { baglamlar.delete(k); throw e; }));
+  return baglamlar.get(k);
+}
+const baglamHemen = (n) => hazirBaglam.get(bAnahtar(n)) || null;
+// Birden çok sureye yayılan sayfalarda her ayet kendi suresinin bağlamıyla çizilir
+const ile = (c, fn) => { const g = gecerli; gecerli = c; try { return fn(); } finally { gecerli = g; } };
+let okumaEk = null;
+const ekVeri = () => (okumaEk ||= (async () => ({
+  temaD: await veri.temaDizini().catch(() => ({})),
+  yorumlar: await veri.yorumlar().catch(() => ({})),
+  kitap: await veri.kitap(KITAP_ID).catch(() => null),
+}))());
 
-  const mushaf = !!ayar.mushaf;
-  const s = sureler.find((x) => x.id === n) || { id: n, ad: 'Sure ' + n };
-  onbellekSureler = sureler;
-  gecerli = { s, sv, mealId, meal };
-  if (dyMi()) {
-    gecerli.dy = await veri.diyanet(n).catch(() => null);
-    gecerli.dyBesmele = await veri.diyanet(1).then((f) => f[0].t).catch(() => null);
-    if (gecerli.dy && gecerli.dy.length !== sv.ayetler.length) gecerli.dy = null;
-  }
-  $('#baslik').textContent = `${n}. ${s.ad}`;
+/* ---------- işaretli ayet: dokunulan ya da gidilen ayet renkli zeminle gösterilir ve hatırlanır ---------- */
+let isaret = depo.al('isaret', null); // "sure:ayet"
+let seciliAralik = null; // kıssa/mesel aralığı {s, a1, a2}
+const araliktaMi = (n, an) => !!(seciliAralik && seciliAralik.s === n && an >= seciliAralik.a1 && an <= seciliAralik.a2);
+const ayetSinif = (n, an) => (isaret === `${n}:${an}` ? ' isaretli' : '') + (araliktaMi(n, an) ? ' aralik' : '');
+function isaretUygula() {
+  document.querySelectorAll('.ayet[data-r]').forEach((el) => {
+    const [n, an] = el.dataset.r.split(':').map(Number);
+    el.classList.toggle('isaretli', isaret === el.dataset.r);
+    el.classList.toggle('aralik', araliktaMi(n, an));
+  });
+}
+function isaretle(ref) {
+  isaret = ref || null;
+  depo.koy('isaret', isaret);
+  isaretUygula();
+  if (ref) { const [s, a] = ref.split(':').map(Number); depo.koy('son', { s, a, i: 1 }); }
+  else { const son = depo.al('son', null); if (son && son.i) depo.koy('son', { s: son.s, a: son.a }); }
+}
 
-  const ayetHtml = (a, k) => {
-    const m = meal[k] || {};
-    const ref = `${n}:${a.n}`;
+/* ---------- ortak ayet görünümleri ---------- */
+function kartHtml(c, a, k, ek, idli) {
+  return ile(c, () => {
+    const n = c.s.id, m = c.meal[k] || {}, ref = `${n}:${a.n}`;
+    const { temaD = {}, yorumlar = {}, kitap = null } = ek || {};
     const kelHtml = a.kelimeler && a.kelimeler.length
       ? kelGrubu(a).map(([i, j]) => {
         const ws = a.kelimeler.slice(i, j);
         return `<span class="k" data-i="${i}" role="button" tabindex="0"><span class="ka">${lafz(kel(a, i))}</span><span class="ko">${h(ws.map((w) => w.o || '').join(' '))}</span><span class="kt">${h(ws.map((w) => w.t || w.e || '').join(' '))}</span></span>`;
       }).join('')
       : `<span class="k"><span class="ka">${h(aa(a))}</span></span>`;
-    return `<article class="ayet" id="a${a.n}" data-k="${k}">
+    const tema = temaD[ref] || [], yb = yorumBul(yorumlar, n, a.n), kb = kitap && yorumBul(kitap.ayetler, n, a.n);
+    const yi = yerImleri.includes(ref);
+    return `<article class="ayet${ayetSinif(n, a.n)}"${idli ? ` id="a${a.n}"` : ''} data-s="${n}" data-k="${k}" data-r="${ref}">
       <div class="ayet-kelimeler">${kelHtml}<span class="ayet-no">${a.n}</span></div>
       ${ayar.okunus ? `<div class="ayet-okunus">${h(a.okt ? okTemiz(a.okt) : a.okunus || '')}</div>` : ''}
       <div class="ayet-meal">${h(m.t || '')}</div>
-      ${(temaD[ref] || []).length || yorumBul(yorumlar, n, a.n) || (kitap && yorumBul(kitap.ayetler, n, a.n)) ? `<div class="tema-cipler">${(temaD[ref] || []).map((t) => `<button class="tema-cip" data-tm="${t.liste}:${t.i}">✧ ${t.tur}: ${h(t.b)}</button>`).join('')}${yorumBul(yorumlar, n, a.n) ? '<button class="tema-cip zitlik-cip" data-is="zitlik">⚖ Zıtlık yorumu</button>' : ''}${kitap && yorumBul(kitap.ayetler, n, a.n) ? '<button class="tema-cip kitap-cip" data-is="kitap">📖 Neyi “Oku”du?</button>' : ''}</div>` : ''}
+      ${tema.length || yb || kb ? `<div class="tema-cipler">${tema.map((t) => `<button class="tema-cip" data-tm="${t.liste}:${t.i}">✧ ${t.tur}: ${h(t.b)}</button>`).join('')}${yb ? '<button class="tema-cip zitlik-cip" data-is="zitlik">⚖ Zıtlık yorumu</button>' : ''}${kb ? '<button class="tema-cip kitap-cip" data-is="kitap">📖 Neyi “Oku”du?</button>' : ''}</div>` : ''}
       <div class="ayet-alt">
         <button data-is="mealler">☰ Mealler</button>
         <button data-is="katman">◈ Katmanlar</button>
@@ -370,32 +408,101 @@ async function sureGoster(n, hedefAyet, bitisAyet) {
         <button data-is="tefekkur">☾ Tefekkür</button>
         <button data-is="zitlik">⚖ Zıtlık</button>
         <button data-is="tefsir">❖ Tefsir</button>
-        <button data-is="yerimi" class="yer-imi ${yerImleri.includes(ref) ? 'var' : ''}">${yerImleri.includes(ref) ? '★' : '☆'}</button>
+        <button data-is="yerimi" class="yer-imi ${yi ? 'var' : ''}">${yi ? '★' : '☆'}</button>
         <button data-is="kopyala">⧉</button>
       </div>
     </article>`;
-  };
+  });
+}
+function mushafAyetHtml(c, a, k, idli) {
+  return ile(c, () => {
+    const ok = okMu(), d = dyAyet(a), n = c.s.id;
+    const kelHtml = ok ? `<span class="ok-ayet">${h(aa(a))}</span>` : (a.kelimeler || []).length
+      ? (d && !d.w ? `<span class="k">${lafz(d.t)}</span>` : kelGrubu(a).map(([i]) => `<span class="k" data-i="${i}">${lafz(kel(a, i))}</span>`).join(' '))
+      : `<span class="k">${h(aa(a))}</span>`;
+    return `<span class="ayet m${ayetSinif(n, a.n)}"${idli ? ` id="a${a.n}"` : ''} data-s="${n}" data-k="${k}" data-r="${n}:${a.n}">${kelHtml}${d && d.s ? ' ۩' : ''} <button class="ayet-son" data-is="mealler" aria-label="${a.n}. ayet">${ok ? a.n : (tr() ? '۝' : '') + rakam(a.n)}</button> </span>`;
+  });
+}
+function mushafBaslikHtml(c) {
+  const s = c.s, n = s.id, ok = okMu();
+  return `<div class="m-sure-baslik"><span>${ok ? `${h(s.ad)} Sûresi · ${h(s.anlam || '')}` : `سُورَةُ ${h(s.arapca || '')} ${s.anlam === 'Medenî' ? 'مَدَنِيَّةٌ' : 'مَكِّيَّةٌ'}`}</span></div>${n !== 1 && n !== 9 ? `<div class="m-besmele">${lafz(ile(c, besmele))}</div>` : ''}`;
+}
+function mushafUstHtml(c, y) {
+  return okMu() ? `<div class="m-ust"><span>${h(c.s.ad)}</span><span>${y.p}</span><span>${y.j}. Cüz</span></div>`
+    : `<div class="m-ust"><span>الجزء ${rakam(y.j)}</span><span>${rakam(y.p)}</span><span>${h(c.s.arapca || '')}</span></div>`;
+}
+function kartSureBaslikHtml(c) {
+  const s = c.s, n = s.id;
+  return `<div class="k-sure">${okMu() ? '' : `<div class="ar">${h(s.arapca || '')}</div>`}<b>${n}. ${h(s.ad)}</b><small>${h(s.anlam || '')}${s.ayet ? ` · ${s.ayet} ayet` : ''}</small></div>${n !== 1 && n !== 9 ? `<div class="besmele">${lafz(ile(c, besmele))}</div>` : ''}`;
+}
 
-  const rakam = (x) => String(x).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+// Kelimeye dokununca kelime paneli, ayet numarasına / düğmelere dokununca ayet paneli; her durumda ayet işaretlenir.
+function okumaTikla(e) {
+  const tc = e.target.closest('[data-tm]');
+  if (tc) { const [l, i] = tc.dataset.tm.split(':'); return temaAc(l, +i); }
+  const ayetEl = e.target.closest('.ayet[data-r]');
+  if (!ayetEl) {
+    if (isaret && !e.target.closest('button, a, input, select, audio, .sure-kapak, .o-arac, .o-alt, .o-ses')) isaretle(null);
+    return;
+  }
+  const c = baglamHemen(+ayetEl.dataset.s);
+  if (!c) return;
+  gecerli = c;
+  const k0 = +ayetEl.dataset.k, a = c.sv.ayetler[k0], ref = ayetEl.dataset.r;
+  const k = e.target.closest('.k[data-i]');
+  if (k) {
+    isaretle(ref);
+    document.querySelectorAll('.k.secili').forEach((x) => x.classList.remove('secili'));
+    k.classList.add('secili');
+    return kelimeAc(a, +k.dataset.i);
+  }
+  const b = e.target.closest('[data-is]');
+  if (b) {
+    isaretle(ref);
+    const is = b.dataset.is;
+    if (is === 'yerimi') return yerImiDegistir(ref, b);
+    if (is === 'kopyala') return kopyala(a, c.meal[k0]);
+    return ayetAc(a, is);
+  }
+  if (ayar.mushaf && okMu()) { isaretle(ref); return ayetAc(a, 'mealler'); }
+  isaretle(isaret === ref ? null : ref); // kartın boş yerine dokunmak işareti açar / kaldırır
+}
+
+async function sureGoster(n, hedefAyet, bitisAyet, isaretsiz) {
+  seciliAralik = bitisAyet && hedefAyet ? { s: n, a1: hedefAyet, a2: bitisAyet } : null;
+  if (hedefAyet > 1 && !bitisAyet && !isaretsiz) isaretle(`${n}:${hedefAyet}`);
+  if (kitapModu()) {
+    try { return await sayfaOku(n, hedefAyet || 1, hedefAyet > 1); } catch (e) { console.warn('sayfa görünümü açılamadı', e); }
+  }
+  return sureKaydir(n, hedefAyet);
+}
+
+/* ---------- aşağı kaydırarak okuma (Ayarlar → Sayfa düzeni) ---------- */
+async function sureKaydir(n, hedefAyet) {
+  document.body.classList.remove('okuyucu-modu');
+  const ana = $('#ana');
+  ana.onclick = null;
+  ana.innerHTML = '<div class="yukleniyor">Sure yükleniyor…</div>';
+  let sureler, c, ek;
+  try { [sureler, c, ek] = await Promise.all([veri.sureler(), baglam(n), ekVeri()]); } catch (e) { return hataGoster(e); }
+  const { s, sv } = c;
+  const mushaf = !!ayar.mushaf;
+  onbellekSureler = sureler;
+  gecerli = c;
+  $('#baslik').textContent = `${n}. ${s.ad}`;
+
   const mushafHtml = () => {
     let html = '', sayfa = null;
     const ok = okMu();
-    const ust = (a) => { const d = dyAyet(a); const cz = (d ? d.j : a.cuz) || '', sy = (d ? d.p : a.sayfa) || '';
-      return ok ? `<div class="m-ust"><span>${h(s.ad)}</span><span>${sy}</span><span>${cz}. Cüz</span></div>`
-        : `<div class="m-ust"><span>الجزء ${rakam(cz)}</span><span>${rakam(sy)}</span><span>${h(s.arapca || '')}</span></div>`; };
-    const kapak = `<div class="m-sure-baslik"><span>${ok ? `${h(s.ad)} Sûresi · ${h(s.anlam || '')}` : `سُورَةُ ${h(s.arapca || '')} ${s.anlam === 'Medenî' ? 'مَدَنِيَّةٌ' : 'مَكِّيَّةٌ'}`}</span></div>${n !== 1 && n !== 9 ? `<div class="m-besmele">${besmele()}</div>` : ''}`;
     sv.ayetler.forEach((a, k) => {
-      const d = dyAyet(a);
+      const d = ile(c, () => dyAyet(a));
       const sy = d ? d.p : a.sayfa, cz = d ? d.j : a.cuz;
       if (k === 0 || (sy && sy !== sayfa)) {
-        if (k > 0) html += '</div></div>';
+        if (k > 0) html += '</div></div></div>';
         sayfa = sy;
-        html += `<div class="m-sayfa">${ust(a)}<div class="m-cerceve">${k === 0 ? kapak : ''}<div class="m-metin" ${ok ? 'dir="ltr" lang="tr"' : 'dir="rtl" lang="ar"'}>`;
+        html += `<div class="m-sayfa">${mushafUstHtml(c, { p: sy || '', j: cz || '' })}<div class="m-cerceve">${k === 0 ? mushafBaslikHtml(c) : ''}<div class="m-metin" ${ok ? 'dir="ltr" lang="tr"' : 'dir="rtl" lang="ar"'}>`;
       }
-      const kelHtml = ok ? `<span class="ok-ayet">${h(aa(a))}</span>` : (a.kelimeler || []).length
-        ? (dyAyet(a) && !dyAyet(a).w ? `<span class="k">${lafz(dyAyet(a).t)}</span>` : kelGrubu(a).map(([i]) => `<span class="k" data-i="${i}">${lafz(kel(a, i))}</span>`).join(' '))
-        : `<span class="k">${h(aa(a))}</span>`;
-      html += `<span class="ayet m" id="a${a.n}" data-k="${k}">${kelHtml}${d && d.s ? ' ۩' : ''} <button class="ayet-son" data-is="mealler" aria-label="${a.n}. ayet">${ok ? a.n : '\u06DD' + rakam(a.n)}</button> </span>`;
+      html += mushafAyetHtml(c, a, k, true);
     });
     return html + `</div></div></div><p class="kaynak" style="text-align:center">${ok ? 'Ayete dokununca meali, kelime manaları ve yorumlar açılır.' : 'Kelimeye dokununca manası, ayet numarasına dokununca meal, katmanlar ve yorumlar açılır.'}</p>`;
   };
@@ -415,58 +522,404 @@ async function sureGoster(n, hedefAyet, bitisAyet) {
       <div id="sesYeri"></div>
       ${okMu() ? '<p class="kaynak" style="margin-top:8px">Latin harfli okunuş Arapça seslerin hepsini karşılamaz; doğru telaffuz için dinleyerek okuyun (▶ Dinle).</p>' : ''}
     </div>
-    ${!mushaf && n !== 1 && n !== 9 ? `<div class="besmele">${besmele()}</div>` : ''}
-    ${mushaf ? mushafHtml() : sv.ayetler.map(ayetHtml).join('')}
+    ${!mushaf && n !== 1 && n !== 9 ? `<div class="besmele">${lafz(ile(c, besmele))}</div>` : ''}
+    ${mushaf ? mushafHtml() : sv.ayetler.map((a, k) => kartHtml(c, a, k, ek, true)).join('')}
     <div class="sure-gecis">
       ${n > 1 ? `<button class="hap" id="onceki">‹ ${h((sureler[n - 2] || {}).ad || 'Önceki')}</button>` : '<span></span>'}
       ${n < 114 ? `<button class="hap" id="sonraki">${h((sureler[n] || {}).ad || 'Sonraki')} ›</button>` : ''}
     </div>`;
 
-  $('#tMushaf').onclick = () => { ayar.mushaf = !ayar.mushaf; ayarKaydet(); sureGoster(n, sonGorunen()); };
+  $('#tMushaf').onclick = () => { ayar.mushaf = !ayar.mushaf; ayarKaydet(); sureGoster(n, sonGorunen(), null, true); };
   if ($('#tKt')) {
     $('#tKt').onclick = () => { ayar.kt = !ayar.kt; ayarKaydet(); $('#tKt').classList.toggle('aktif', ayar.kt); };
     if ($('#tKo')) $('#tKo').onclick = () => { ayar.ko = !ayar.ko; ayarKaydet(); $('#tKo').classList.toggle('aktif', ayar.ko); };
-    $('#tOk').onclick = () => { ayar.okunus = !ayar.okunus; ayarKaydet(); sureGoster(n, sonGorunen()); };
+    $('#tOk').onclick = () => { ayar.okunus = !ayar.okunus; ayarKaydet(); sureGoster(n, sonGorunen(), null, true); };
   }
   if ($('#tSes')) $('#tSes').onclick = () => { $('#sesYeri').innerHTML = `<audio controls autoplay src="${h(s.ses)}" style="width:100%;margin-top:10px"></audio>`; };
   if ($('#onceki')) $('#onceki').onclick = () => git(`#/s/${n - 1}/1`);
   if ($('#sonraki')) $('#sonraki').onclick = () => git(`#/s/${n + 1}/1`);
-
-  ana.onclick = (e) => {
-    const tc = e.target.closest('[data-tm]');
-    if (tc) { const [l, i] = tc.dataset.tm.split(':'); return temaAc(l, +i); }
-    const k = e.target.closest('.k[data-i]');
-    const ayetEl = e.target.closest('.ayet');
-    if (k && ayetEl) {
-      document.querySelectorAll('.k.secili').forEach((x) => x.classList.remove('secili'));
-      k.classList.add('secili');
-      return kelimeAc(sv.ayetler[+ayetEl.dataset.k], +k.dataset.i);
-    }
-    const b = e.target.closest('[data-is]');
-    if (!b && ayetEl && mushaf && okMu()) return ayetAc(sv.ayetler[+ayetEl.dataset.k], 'mealler');
-    if (b && ayetEl) {
-      const a = sv.ayetler[+ayetEl.dataset.k];
-      const is = b.dataset.is;
-      if (is === 'yerimi') return yerImiDegistir(`${n}:${a.n}`, b);
-      if (is === 'kopyala') return kopyala(a, meal[+ayetEl.dataset.k]);
-      return ayetAc(a, is);
-    }
-  };
+  ana.onclick = okumaTikla;
   ana.onkeydown = (e) => { if (e.key === 'Enter' && e.target.classList.contains('k')) e.target.click(); };
 
   if (gozlemci) gozlemci.disconnect();
   gozlemci = new IntersectionObserver((girdiler) => {
-    for (const g of girdiler) if (g.isIntersecting) depo.koy('son', { s: n, a: +g.target.id.slice(1) });
+    for (const g of girdiler) if (g.isIntersecting) { const a = +g.target.id.slice(1); depo.koy('son', isaret === `${n}:${a}` ? { s: n, a, i: 1 } : { s: n, a }); }
   }, { rootMargin: '-40% 0px -55% 0px' });
-  document.querySelectorAll('.ayet').forEach((el) => gozlemci.observe(el));
+  document.querySelectorAll('.ayet[id]').forEach((el) => gozlemci.observe(el));
 
-  if (bitisAyet && hedefAyet) for (let a = hedefAyet; a <= bitisAyet; a++) document.getElementById('a' + a)?.classList.add('aralik');
-  if (hedefAyet && hedefAyet > 1) {
-    const el = document.getElementById('a' + hedefAyet);
-    if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('vurgulu'); setTimeout(() => el.classList.remove('vurgulu'), 2500); }
-  } else window.scrollTo(0, 0);
+  const el = hedefAyet && hedefAyet > 1 ? document.getElementById('a' + hedefAyet) : null;
+  if (el) el.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
 }
-function sonGorunen() { const s = depo.al('son', null); return s && gecerli && s.s === gecerli.s.id ? s.a : null; }
+function sonGorunen() {
+  if (okuyucuAcik()) { const y = okuyucu.liste[okuyucu.i]; return gecerli && y.bas[0] === gecerli.s.id ? y.bas[1] : null; }
+  const s = depo.al('son', null); return s && gecerli && s.s === gecerli.s.id ? s.a : null;
+}
+
+/* ---------- kitap gibi okuma: Türkiye mushafının sayfa düzeni, sayfalar sağdan sola çevrilir ---------- */
+const okuyucu = { liste: null, i: 0, slot: [], surum: 0, mesgul: false, surukle: false, ek: null };
+const kitapModu = () => ayar.duzen !== 'kaydir';
+const okuyucuAcik = () => document.body.classList.contains('okuyucu-modu') && !!$('#kitap') && !!okuyucu.liste;
+
+// data/sayfalar.json: her sayfanın ilk ayeti ve cüzü (tr: Diyanet mushafı, md: Medine Mushafı)
+async function yapraklarAl() {
+  const [dz, sureler] = await Promise.all([veri.sayfalar(), veri.sureler()]);
+  const tur = yz() === 'medine' || !dz.tr ? 'md' : 'tr';
+  if (yapraklarAl[tur]) return yapraklarAl[tur];
+  const sayilar = {};
+  sureler.forEach((s) => (sayilar[s.id] = s.ayet));
+  const sayi = (s) => sayilar[s] || 0;
+  const bas = dz[tur];
+  const L = bas.map(([s, a, j], i) => {
+    const nx = bas[i + 1];
+    const son = !nx ? [114, sayi(114)] : nx[1] > 1 ? [nx[0], nx[1] - 1] : [nx[0] - 1, sayi(nx[0] - 1)];
+    return { p: i + 1, j, bas: [s, a], son };
+  });
+  // Türkiye mushafında 1. sayfa karşılıklı iki tezhipli sayfadır: Fâtiha ve Bakara 1-5
+  if (L[0].son[0] === 2) L.splice(0, 1, { p: 1, j: 1, bas: [1, 1], son: [1, sayi(1)], acilis: 1 }, { p: 1, j: 1, bas: [2, 1], son: L[0].son, acilis: 2 });
+  else { L[0].acilis = 1; L[1].acilis = 2; }
+  L.sayi = sayi;
+  L.tur = tur;
+  return (yapraklarAl[tur] = L);
+}
+function yaprakBul(L, s, a) {
+  let lo = 0, hi = L.length - 1;
+  while (lo < hi) {
+    const m = (lo + hi + 1) >> 1, [bs, ba] = L[m].bas;
+    if (bs < s || (bs === s && ba <= a)) lo = m; else hi = m - 1;
+  }
+  return lo;
+}
+function yaprakParcalari(L, y) {
+  const out = [];
+  let [s, a] = y.bas;
+  while (s < y.son[0]) { out.push({ n: s, a1: a, a2: L.sayi(s) }); s++; a = 1; }
+  out.push({ n: s, a1: a, a2: y.son[1] });
+  return out;
+}
+const yapraktaMi = (y, s, a) => (s > y.bas[0] || (s === y.bas[0] && a >= y.bas[1])) && (s < y.son[0] || (s === y.son[0] && a <= y.son[1]));
+
+async function yaprakHtml(i) {
+  const L = okuyucu.liste, y = L[i];
+  const parcalar = yaprakParcalari(L, y);
+  const cs = await Promise.all(parcalar.map((p) => baglam(p.n)));
+  const mushaf = !!ayar.mushaf, ok = okMu();
+  let govde = '';
+  parcalar.forEach((p, x) => {
+    const c = cs[x], secili = [];
+    c.sv.ayetler.forEach((a, k) => { if (a.n >= p.a1 && a.n <= p.a2) secili.push([a, k]); });
+    if (mushaf) {
+      if (p.a1 === 1) govde += mushafBaslikHtml(c);
+      govde += `<div class="m-metin" ${ok ? 'dir="ltr" lang="tr"' : 'dir="rtl" lang="ar"'}>${secili.map(([a, k]) => mushafAyetHtml(c, a, k)).join('')}</div>`;
+    } else {
+      if (p.a1 === 1) govde += kartSureBaslikHtml(c);
+      govde += secili.map(([a, k]) => kartHtml(c, a, k, okuyucu.ek)).join('');
+    }
+  });
+  if (mushaf) return `<div class="m-sayfa y-mushaf${y.acilis ? ' acilis' : ''}">${mushafUstHtml(cs[0], y)}<div class="m-cerceve"><div class="m-ic">${govde}</div></div></div>`;
+  const adlar = [...new Set(cs.map((c) => c.s.ad))];
+  return `<div class="k-sayfa"><div class="k-ust"><span>${h(adlar.join(' · '))}</span><span>Sayfa ${y.p} · ${y.j}. Cüz</span></div>${govde}<div class="k-son">— ${y.p} —</div></div>`;
+}
+
+// Bir yaprağı (sayfa yuvasını) i. sayfayla doldurur; aynı sayfa zaten çiziliyse dokunmaz.
+function slotDoldur(el, i) {
+  const ic = el.firstElementChild;
+  const tur = `${i}|${okuyucu.surum}|${ayar.mushaf ? 'm' : 'k'}|${L_tur()}`;
+  if (el.dataset.tur === tur && el._soz) return el._soz;
+  el.dataset.tur = tur;
+  if (i < 0 || i >= okuyucu.liste.length) { ic.innerHTML = ''; return (el._soz = Promise.resolve()); }
+  if (el !== okuyucu.slot[1]) ic.innerHTML = '<div class="yukleniyor">Sayfa hazırlanıyor…</div>';
+  return (el._soz = (async () => {
+    let html;
+    try { html = await yaprakHtml(i); } catch (e) { html = `<div class="hata">Sayfa yüklenemedi.<br><small>${h(e.message || e)}</small></div>`; }
+    if (el.dataset.tur !== tur) return;
+    ic.innerHTML = html;
+    ic.scrollTop = 0;
+    if (ayar.mushaf) await sigdir(el);
+  })());
+}
+const L_tur = () => (okuyucu.liste && okuyucu.liste.tur) || '';
+
+function rolUygula() {
+  const [o, s, n] = okuyucu.slot;
+  for (const [el, r] of [[o, 'y-o'], [s, 'y-s'], [n, 'y-n']]) { el.className = 'yaprak ' + r; el.style.transition = ''; el.style.transform = ''; }
+}
+function gecisBitti(el, ms) {
+  return new Promise((r) => {
+    let t = null;
+    const f = (e) => { if (e && e.target !== el) return; el.removeEventListener('transitionend', f); clearTimeout(t); r(); };
+    el.addEventListener('transitionend', f);
+    t = setTimeout(f, ms + 90);
+  });
+}
+// Sayfa çevirme: sonraki sayfa (yon 1) için üstteki sayfa sağ kenarı (cilt) etrafında döner;
+// önceki sayfa (yon -1) sağdan gelip üstü kapatır. aci: sürüklemede kalınan açı.
+async function tamamla(yon, onay, aci, hedefI) {
+  if (hedefI == null) hedefI = okuyucu.i + yon;
+  const [o, s, n] = okuyucu.slot;
+  const el = yon > 0 ? s : o;
+  okuyucu.mesgul = true;
+  el.classList.add('hareket');
+  const varis = yon > 0 ? (onay ? 100 : 0) : (onay ? 0 : 100);
+  if (aci == null) { aci = yon > 0 ? 0 : 92; el.style.transition = 'none'; el.style.transform = `rotateY(${aci}deg)`; void el.offsetWidth; }
+  const ms = Math.round(140 + 430 * Math.abs(varis - aci) / 100);
+  el.style.transition = `transform ${ms}ms cubic-bezier(.32,.1,.25,1)`;
+  el.style.transform = `rotateY(${varis}deg)`;
+  await gecisBitti(el, ms);
+  if (onay) { okuyucu.slot = yon > 0 ? [s, n, o] : [n, o, s]; okuyucu.i = hedefI; }
+  rolUygula();
+  okuyucu.mesgul = false;
+  if (onay) {
+    slotDoldur(okuyucu.slot[2], hedefI + 1);
+    slotDoldur(okuyucu.slot[0], hedefI - 1);
+    sayfaDegisti();
+  }
+}
+async function sayfaCevir(yon) {
+  if (okuyucu.mesgul || !okuyucuAcik()) return;
+  const hedef = okuyucu.i + yon;
+  if (hedef < 0 || hedef >= okuyucu.liste.length) return bildir(yon > 0 ? 'Son sayfa' : 'İlk sayfa');
+  const el = yon > 0 ? okuyucu.slot[2] : okuyucu.slot[0];
+  await Promise.race([slotDoldur(el, hedef), new Promise((r) => setTimeout(r, 1200))]);
+  if (!okuyucu.mesgul) await tamamla(yon, true, null);
+}
+async function atla(i) {
+  while (okuyucu.mesgul) await new Promise((r) => setTimeout(r, 60));
+  if (i === okuyucu.i) return;
+  const yon = i > okuyucu.i ? 1 : -1;
+  await slotDoldur(yon > 0 ? okuyucu.slot[2] : okuyucu.slot[0], i);
+  await tamamla(yon, true, null, i);
+}
+async function yaprakGoster(i) {
+  okuyucu.i = i;
+  rolUygula();
+  const [o, s, n] = okuyucu.slot;
+  await slotDoldur(s, i);
+  slotDoldur(n, i + 1);
+  slotDoldur(o, i - 1);
+  sayfaDegisti();
+}
+function sayfaDegisti() {
+  if (!okuyucuAcik()) return;
+  const L = okuyucu.liste, y = L[okuyucu.i];
+  const [s, a] = y.bas;
+  const c = baglamHemen(s);
+  if (c) gecerli = c;
+  const adlar = yaprakParcalari(L, y).map((p) => (onbellekSureler || []).find((x) => x.id === p.n)).filter(Boolean);
+  $('#baslik').textContent = adlar.length > 1 ? adlar.map((x) => x.ad).join(' · ') : `${s}. ${adlar[0] ? adlar[0].ad : ''}`;
+  $('#oBilgi').innerHTML = `Sayfa <b>${y.p}</b> / ${L[L.length - 1].p} · ${y.j}. Cüz <span class="o-ac">▾</span>`;
+  $('#oSonraki').disabled = okuyucu.i >= L.length - 1;
+  $('#oOnceki').disabled = okuyucu.i <= 0;
+  let son = { s, a };
+  if (isaret) { const [is, ia] = isaret.split(':').map(Number); if (yapraktaMi(y, is, ia)) son = { s: is, a: ia, i: 1 }; }
+  depo.koy('son', son);
+  try { history.replaceState(null, '', `#/sayfa/${s}/${a}`); } catch {}
+}
+// Kelime kelime görünümünde sayfa içinde hedef ayete kaydır
+function hedefeKaydir(ref) {
+  const ic = okuyucu.slot[1].firstElementChild;
+  const el = ic.querySelector(`.ayet[data-r="${ref}"]`);
+  if (el && !ayar.mushaf) ic.scrollTop = Math.max(0, el.offsetTop - 8);
+}
+
+// Mushaf sayfası ekrana sığdırılır (basılı mushaftaki gibi kaydırmadan tek sayfa)
+const fontAile = () => (okMu() ? '"Source Serif 4"' : dyMi() ? 'ScheherazadeYerel' : tr() ? 'AmiriQuranYerel' : 'UthmanicHafs');
+function fontHazir() {
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  return Promise.race([document.fonts.load(`20px ${fontAile()}`, okMu() ? 'Rahmân' : 'بِسْمِ').catch(() => {}), new Promise((r) => setTimeout(r, 2000))]);
+}
+async function sigdir(el) {
+  const cer = el.querySelector('.m-cerceve'), ic = el.querySelector('.m-ic');
+  if (!cer || !ic) return;
+  await fontHazir();
+  if (!cer.isConnected || !cer.clientHeight) return;
+  const st = getComputedStyle(cer);
+  const H = cer.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom) - 2;
+  const acilis = !!el.querySelector('.acilis');
+  const LH = okMu() ? 1.75 : 2.05;
+  const sigar = () => ic.scrollHeight <= H && ic.scrollWidth <= ic.clientWidth + 2;
+  ic.style.setProperty('--lhk', '1');
+  let lo = 9, hi = Math.max(14, Math.min(64, H / ((acilis ? 8.5 : 15) * LH))), iyi = lo;
+  ic.style.fontSize = hi + 'px';
+  if (sigar()) iyi = hi;
+  else for (let t = 0; t < 10; t++) { const m = (lo + hi) / 2; ic.style.fontSize = m + 'px'; if (sigar()) { iyi = m; lo = m; } else hi = m; }
+  // çeyrek piksele yuvarla ve doğrula (kesirli puntolarda satır kırılması bir anda değişebilir)
+  let f = Math.floor(iyi * 4) / 4;
+  ic.style.fontSize = f + 'px';
+  for (let t = 0; t < 16 && f > 9 && !sigar(); t++) { f -= 0.25; ic.style.fontSize = f + 'px'; }
+  // boşluk kaldıysa satır aralığını açarak sayfayı doldur (basılı mushaftaki gibi)
+  if (!acilis && ic.scrollHeight < H * 0.965) {
+    let a = 1, b = 1.32, k = 1;
+    for (let t = 0; t < 7; t++) { const m = (a + b) / 2; ic.style.setProperty('--lhk', m.toFixed(3)); if (ic.scrollHeight <= H) { k = m; a = m; } else b = m; }
+    ic.style.setProperty('--lhk', k.toFixed(3));
+    if (ic.scrollHeight > H) ic.style.setProperty('--lhk', '1');
+  }
+}
+
+// Parmakla çevirme: sağa çekince sonraki, sola çekince önceki sayfa (Kur'an sağdan sola okunur)
+function surukleKur(kitap) {
+  let g = null;
+  kitap.addEventListener('pointerdown', (e) => {
+    okuyucu.surukle = false;
+    if (okuyucu.mesgul || (e.pointerType === 'mouse' && e.button !== 0)) { g = null; return; }
+    g = { x: e.clientX, y: e.clientY, id: e.pointerId, yon: 0, w: kitap.clientWidth || 1, iz: [[e.timeStamp, e.clientX]], aci: 0 };
+  });
+  kitap.addEventListener('pointermove', (e) => {
+    if (!g || e.pointerId !== g.id || okuyucu.mesgul) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.yon) {
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.3) { g = null; return; } // dikey kaydırma
+      const yon = dx > 0 ? 1 : -1, hedef = okuyucu.i + yon;
+      if (hedef < 0 || hedef >= okuyucu.liste.length) { g = null; bildir(yon > 0 ? 'Son sayfa' : 'İlk sayfa'); return; }
+      g.yon = yon;
+      g.el = yon > 0 ? okuyucu.slot[1] : okuyucu.slot[0];
+      try { kitap.setPointerCapture(e.pointerId); } catch {}
+      kitap.classList.add('suruklu');
+      okuyucu.surukle = true;
+      g.el.classList.add('hareket');
+      g.el.style.transition = 'none';
+    }
+    g.iz.push([e.timeStamp, e.clientX]);
+    if (g.iz.length > 12) g.iz.shift();
+    const u = Math.min(g.w, Math.max(0, g.yon * dx)) / g.w;
+    g.aci = (g.yon > 0 ? Math.acos(1 - u) : Math.acos(u)) * 57.29578;
+    g.el.style.transform = `rotateY(${g.aci.toFixed(2)}deg)`;
+    if (e.cancelable) e.preventDefault();
+  });
+  const birak = (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    const s = g; g = null;
+    kitap.classList.remove('suruklu');
+    if (!s.yon) return;
+    const u = Math.max(0, s.yon * (e.clientX - s.x));
+    // fırlatma hızı: bırakmadan önceki son 100 ms (parmak durup bekletildiyse hız sıfırdır)
+    const iz = s.iz.filter(([t]) => e.timeStamp - t <= 100);
+    const v = iz.length > 1 ? (iz[iz.length - 1][1] - iz[0][1]) / Math.max(16, iz[iz.length - 1][0] - iz[0][0]) : 0;
+    const onay = e.type !== 'pointercancel' && (u > s.w * 0.18 || s.yon * v > 0.35);
+    tamamla(s.yon, onay, s.aci);
+  };
+  kitap.addEventListener('pointerup', birak);
+  kitap.addEventListener('pointercancel', birak);
+  kitap.addEventListener('click', (e) => { if (okuyucu.surukle) { e.stopPropagation(); e.preventDefault(); okuyucu.surukle = false; } }, true);
+}
+
+function aracCiz() {
+  const arac = $('#oArac');
+  if (!arac) return;
+  const m = !!ayar.mushaf;
+  arac.innerHTML = `<button class="hap ${m ? 'aktif' : ''}" data-ar="mushaf">📖 Mushaf</button><button class="hap ${!m ? 'aktif' : ''}" data-ar="kelime">☰ Kelime</button>${m ? '' : `${okMu() ? '' : `<button class="hap ${ayar.ko ? 'aktif' : ''}" data-ar="ko">Okunuş</button>`}<button class="hap ${ayar.kt ? 'aktif' : ''}" data-ar="kt">Anlam</button><button class="hap ${ayar.okunus ? 'aktif' : ''}" data-ar="ok">Ayet okunuşu</button>`}`;
+  arac.onclick = (e) => {
+    const b = e.target.closest('[data-ar]');
+    if (!b) return;
+    const x = b.dataset.ar;
+    if (x === 'mushaf' || x === 'kelime') { if ((x === 'mushaf') !== !!ayar.mushaf) { ayar.mushaf = x === 'mushaf'; ayarKaydet(); okuyucuYenile(); } }
+    else if (x === 'ko') { ayar.ko = !ayar.ko; ayarKaydet(); b.classList.toggle('aktif', ayar.ko); }
+    else if (x === 'kt') { ayar.kt = !ayar.kt; ayarKaydet(); b.classList.toggle('aktif', ayar.kt); }
+    else if (x === 'ok') { ayar.okunus = !ayar.okunus; ayarKaydet(); okuyucuYenile(); }
+  };
+}
+async function sesCal() {
+  const y = okuyucu.liste[okuyucu.i];
+  let c; try { c = await baglam(y.bas[0]); } catch { return; }
+  const yer = $('#sesYeri');
+  if (!yer) return;
+  if (!c.s.ses) return bildir('Bu sure için ses kaydı bulunamadı');
+  yer.hidden = false;
+  yer.innerHTML = `<span class="o-ses-ad">${h(c.s.ad)}</span><audio controls autoplay src="${h(c.s.ses)}"></audio><button class="ikon" data-kapat aria-label="Kapat">✕</button>`;
+  yer.querySelector('[data-kapat]').onclick = () => { yer.innerHTML = ''; yer.hidden = true; };
+}
+function boyutla() {
+  const o = $('#okuyucu');
+  if (!o) return;
+  o.style.height = Math.max(320, window.innerHeight - $('.ust').offsetHeight) + 'px';
+  const k = $('#kitap');
+  k.classList.toggle('mushaf', !!ayar.mushaf);
+  // mushaf sayfası kitap oranında kalsın (geniş ekranda çok yayılmasın)
+  k.style.maxWidth = ayar.mushaf ? Math.max(300, Math.round(k.parentElement.clientHeight * 0.7)) + 'px' : '780px';
+}
+function okuyucuKur(ana, L) {
+  document.body.classList.add('okuyucu-modu');
+  window.scrollTo(0, 0);
+  okuyucu.liste = L;
+  okuyucu.mesgul = false;
+  ana.innerHTML = `<div class="okuyucu" id="okuyucu">
+    <div class="o-arac" id="oArac"></div>
+    <div class="kitap-alan"><div class="kitap" id="kitap">
+      <div class="yaprak"><div class="y-ic"></div></div><div class="yaprak"><div class="y-ic"></div></div><div class="yaprak"><div class="y-ic"></div></div>
+    </div></div>
+    <div class="o-ses" id="sesYeri" hidden></div>
+    <div class="o-alt">
+      <button class="o-ok" id="oSonraki" aria-label="Sonraki sayfa">‹</button>
+      <button class="o-bilgi" id="oBilgi" aria-label="Sayfaya ya da cüze git"></button>
+      <button class="o-dinle" id="oDinle" aria-label="Sureyi dinle">▶</button>
+      <button class="o-ok" id="oOnceki" aria-label="Önceki sayfa">›</button>
+    </div>
+  </div>`;
+  okuyucu.slot = [...ana.querySelectorAll('.yaprak')];
+  rolUygula();
+  aracCiz();
+  boyutla();
+  ana.onclick = okumaTikla;
+  ana.onkeydown = (e) => { if (e.key === 'Enter' && e.target.classList.contains('k')) e.target.click(); };
+  surukleKur($('#kitap'));
+  $('#oSonraki').onclick = () => sayfaCevir(1);
+  $('#oOnceki').onclick = () => sayfaCevir(-1);
+  $('#oBilgi').onclick = sayfaGitPaneli;
+  $('#oDinle').onclick = sesCal;
+  if (!depo.al('ipucuCevir', false)) { depo.koy('ipucuCevir', true); setTimeout(() => bildir('Sayfayı sağa çekince sonraki, sola çekince önceki sayfa açılır'), 600); }
+}
+async function okuyucuYenile() {
+  if (!okuyucuAcik()) return;
+  const y = okuyucu.liste[okuyucu.i];
+  let L; try { L = await yapraklarAl(); } catch { return; }
+  okuyucu.liste = L;
+  okuyucu.surum++;
+  aracCiz();
+  boyutla();
+  await yaprakGoster(yaprakBul(L, y.bas[0], y.bas[1]));
+}
+function sayfaGitPaneli() {
+  const L = okuyucu.liste, y = L[okuyucu.i];
+  panelAc(`<div class="bolum-baslik">Sayfaya git</div>
+    <div class="ayar-satir"><span>Sayfa (1–${L[L.length - 1].p})</span><span><input type="number" inputmode="numeric" id="gSayfa" min="1" max="${L[L.length - 1].p}" value="${y.p}" class="sayi-kutu"> <button class="hap aktif" id="gGit">Git</button></span></div>
+    <div class="bolum-baslik">Cüze git</div>
+    <div class="cuz-izgara">${Array.from({ length: 30 }, (_, k) => `<button class="hap ${y.j === k + 1 ? 'aktif' : ''}" data-cz="${k + 1}">${k + 1}</button>`).join('')}</div>
+    <p class="kaynak">Sayfa numaraları ${L.tur === 'md' ? 'Medine Mushafı' : 'Diyanet (Türkiye) mushafı'} düzenine göredir: her cüz 20 sayfa, her sayfa ayet sonuyla biter. Sayfayı sağa çekince sonraki, sola çekince önceki sayfa açılır; ‹ › düğmeleri ve klavyede ← → okları da çevirir.</p>`);
+  const git_ = (i) => { panelKapat(); if (i >= 0) atla(i); };
+  $('#gGit').onclick = () => { const p = Math.min(L[L.length - 1].p, Math.max(1, Math.round(+$('#gSayfa').value) || 1)); git_(L.findIndex((x) => x.p >= p)); };
+  $('#gSayfa').onkeydown = (e) => { if (e.key === 'Enter') $('#gGit').click(); };
+  $('#panelIcerik .cuz-izgara').onclick = (e) => { const b = e.target.closest('[data-cz]'); if (b) git_(L.findIndex((x) => x.j === +b.dataset.cz)); };
+}
+async function sayfaOku(n, a, hedefli) {
+  if (gozlemci) { gozlemci.disconnect(); gozlemci = null; }
+  const ana = $('#ana');
+  const L = await yapraklarAl(); // dizin yoksa sureGoster kaydırmalı görünüme düşer
+  let c, ek, sureler;
+  try { [c, ek, sureler] = await Promise.all([baglam(n), ekVeri(), veri.sureler()]); } catch (e) { return hataGoster(e); }
+  onbellekSureler = sureler;
+  okuyucu.ek = ek;
+  const i = yaprakBul(L, n, a);
+  if (!okuyucuAcik() || okuyucu.liste !== L) {
+    okuyucuKur(ana, L);
+    okuyucu.surum++;
+    await yaprakGoster(i);
+  } else {
+    isaretUygula();
+    if (i !== okuyucu.i) await atla(i); else sayfaDegisti();
+  }
+  gecerli = c;
+  if (hedefli) hedefeKaydir(`${n}:${a}`);
+}
+let boyutZamani = null;
+window.addEventListener('resize', () => {
+  clearTimeout(boyutZamani);
+  boyutZamani = setTimeout(() => { if (!okuyucuAcik()) return; boyutla(); if (ayar.mushaf) okuyucu.slot.forEach((el) => sigdir(el)); }, 160);
+});
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (okuyucuAcik() && ayar.mushaf) okuyucu.slot.forEach((el) => sigdir(el)); });
+document.addEventListener('keydown', (e) => {
+  if (!okuyucuAcik() || !$('#panel').hidden || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); sayfaCevir(1); } else if (e.key === 'ArrowRight') { e.preventDefault(); sayfaCevir(-1); }
+});
 
 function yerImiDegistir(ref, btn) {
   if (yerImleri.includes(ref)) yerImleri = yerImleri.filter((x) => x !== ref);
@@ -1309,6 +1762,9 @@ async function ayarAc() {
       <option value="okunus" ${yz() === 'okunus' ? 'selected' : ''}>Yalnız okunuş (Arapçasız)</option>
       <option value="tr" ${yz() === 'tr' ? 'selected' : ''}>Arapça — Türkiye imlâsı, Amiri yazısı</option>
       <option value="medine" ${yz() === 'medine' ? 'selected' : ''}>Arapça — Medine Mushafı (Osmânî)</option></select></div>
+    <div class="ayar-satir"><span>Sayfa düzeni</span><select id="aDuzen">
+      <option value="kitap" ${kitapModu() ? 'selected' : ''}>Kitap gibi — sayfa çevirerek</option>
+      <option value="kaydir" ${kitapModu() ? '' : 'selected'}>Aşağı kaydırarak</option></select></div>
     <div class="ayar-satir"><span>Kur'an yazı boyutu</span><input type="range" id="aBoyut" min="22" max="48" value="${ayar.boyut}"></div>
     <div class="ayar-satir"><span>Tema</span><select id="aTema">
       <option value="acik" ${ayar.tema === 'acik' ? 'selected' : ''}>Açık</option>
@@ -1325,17 +1781,27 @@ async function ayarAc() {
       • Arapça metin: Diyanet (Türkiye) mushaf yazımı (alperenugus/Kuran, CC BY 4.0), SIL Scheherazade New yazı tipiyle; şeddeli esre Türkiye mushaflarındaki gibi harfin altında.<br>
       • 📖 Kitap sekmesi: Ahmed Hulûsi, <i>Hz. Muhammed Neyi “Oku”du?</i> (eser, telif hakkı olmadığını ve aslına sadık kalmak kaydıyla çoğaltılabileceğini belirtir). Meal cümleleri kitaptan olduğu gibi; açıklamalar Claude'un özetidir.<br>
       • <b>Zıtlık</b> sekmesindeki yorumlar, kök okumaları ve zıt çift notları, “her şey zıttıyla bilinir” düşünce yapısına göre <b>yapay zekâ (Claude)</b> ile yazılmıştır; klasik tefsir değildir ve her yerde böyle etiketlenir. Diğer sekmelerde yapay zekâ ile üretilmiş dinî yorum yoktur; makine çevirisi yalnızca istenirse ve etiketli gösterilir.</div></div>`);
-  $('#aMeal').onchange = (e) => { ayar.meal = e.target.value; ayarKaydet(); onbellek.delete('sure' + (gecerli?.s.id)); bildir('Meal değişti'); if (gecerli) sureGoster(gecerli.s.id, sonGorunen()); };
-  $('#aYazi').onchange = (e) => { ayar.yazi = e.target.value; ayarKaydet(); if (gecerli) sureGoster(gecerli.s.id, sonGorunen()); };
+  // okurken ayar değişince aynı sayfada / ayette kalınır
+  const okumaYenile = () => {
+    if (okuyucuAcik()) return okuyucuYenile();
+    if (gecerli && /^#\/(s|sayfa|sekme|tefekkur)\//.test(location.hash)) sureGoster(gecerli.s.id, sonGorunen(), null, true);
+  };
+  $('#aMeal').onchange = (e) => { ayar.meal = e.target.value; ayarKaydet(); bildir('Meal değişti'); okumaYenile(); };
+  $('#aYazi').onchange = (e) => { ayar.yazi = e.target.value; ayarKaydet(); okumaYenile(); };
+  $('#aDuzen').onchange = (e) => {
+    const r = okuyucuAcik() ? okuyucu.liste[okuyucu.i].bas : gecerli && /^#\/(s|sayfa|sekme|tefekkur)\//.test(location.hash) ? [gecerli.s.id, sonGorunen() || 1] : null;
+    ayar.duzen = e.target.value; ayarKaydet();
+    if (r) { panelKapat(); sureGoster(r[0], r[1], null, true); }
+  };
   $('#aBoyut').oninput = (e) => { ayar.boyut = +e.target.value; ayarKaydet(); };
   $('#aTema').onchange = (e) => { ayar.tema = e.target.value; ayarKaydet(); };
   $('#aIndir').onclick = async () => {
     const d = $('#aDurum'); let ok = 0;
     for (let i = 1; i <= 114; i++) {
       d.textContent = `İndiriliyor… ${i}/114`;
-      try { await Promise.all([fetch(`data/sure/${i}.json`), fetch(`data/meal/${i}.json`)]); ok++; } catch {}
+      try { await Promise.all([fetch(`data/sure/${i}.json`), fetch(`data/meal/${i}.json`), fetch(`data/diyanet/${i}.json`)]); ok++; } catch {}
     }
-    try { await fetch('data/kokler.json'); } catch {}
+    try { await Promise.all([fetch('data/kokler.json'), fetch('data/sayfalar.json')]); } catch {}
     d.textContent = ok === 114 ? 'Tamam — Kur\'an metni, kelime mealleri ve mealler artık internetsiz açılır. (Tefsirler okundukça saklanır.)' : `${ok}/114 sure indirildi.`;
   };
 }
