@@ -115,3 +115,5 @@ Sure 114 6
 Örnek: [{'n': 1, 't': 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحٖیمِ', 'p': 1, 'j': 1, 's': False}, {'n': 2, 't': 'اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمٖینَۙ', 'p': 1, 'j': 1, 's': False}]
 Sure kaydı örneği: {"number": 1, "name_turkish": "Fâtiha", "name_arabic": "الْفَاتِحَةِ", "name_arabic_unicode": "الْفَاتِحَةِ", "name_transliteration": "Al-Fatihah", "revelation_place": "meccan", "revelation_order": 5, "ayah_count": 7, "first_page": 1, "first_printed_page": 1, "juz": 1, "besmele": false}
 Kelime kelime eşlenen ayet: 6236 (birleşik/ayrık yazımlı: 397), eşlenemeyen: 0
+tr: 604 sayfa; cüz başları [1, 21, 41, 61, 81, 101, 121, 141, 161, 181, 201, 221, 241, 261, 281, 301, 321, 341, 361, 381, 401, 421, 441, 461, 481, 501, 521, 541, 561, 581]
+md: 604 sayfa; cüz başları [1, 22, 42, 63, 82, 102, 122, 142, 162, 182, 202, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 503, 522, 542, 562, 582]
