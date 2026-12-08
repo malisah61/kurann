@@ -8,7 +8,10 @@
    "f": [
     "رحمن"
    ],
-   "her": true
+   "her": true,
+   "zit": "el-Kahhâr (cemâl–celâl)",
+   "kulda": "darlık ve kahır hâlleri",
+   "klasik": false
   },
   {
    "ad": "er-Rahîm",
@@ -16,7 +19,10 @@
    "anlam": "Merhameti sürekli olan, müminlere âhirette özel rahmetiyle muamele eden",
    "f": [
     "رحيم"
-   ]
+   ],
+   "zit": "el-Müntakim",
+   "kulda": "acı, sıkıntı ve zulüm karşısında kalmak",
+   "klasik": false
   },
   {
    "ad": "el-Melik",
@@ -26,7 +32,10 @@
     "ملك"
    ],
    "siki": true,
-   "hareke": "مَلِك"
+   "hareke": "مَلِك",
+   "zit": "kulluk (sahip olmamak)",
+   "kulda": "hiçbir şeye gerçekten sahip olmadığını görmek",
+   "klasik": false
   },
   {
    "ad": "el-Mâlik",
@@ -34,7 +43,10 @@
    "anlam": "Sahip olan, hükmü elinde bulunduran",
    "f": [
     "مالك"
-   ]
+   ],
+   "zit": "kulluk (sahip olmamak)",
+   "kulda": "elindekilerin kendisine ait olmadığını fark etmek",
+   "klasik": false
   },
   {
    "ad": "el-Kuddûs",
@@ -43,7 +55,10 @@
    "f": [
     "قدوس"
    ],
-   "her": true
+   "her": true,
+   "zit": "noksanlık",
+   "kulda": "kusur ve eksikliklerle yüzleşmek",
+   "klasik": false
   },
   {
    "ad": "es-Selâm",
@@ -52,7 +67,10 @@
    "f": [
     "سلام"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "korku ve kargaşa",
+   "kulda": "tehlike, huzursuzluk ve kargaşa",
+   "klasik": false
   },
   {
    "ad": "el-Mü'min",
@@ -61,7 +79,10 @@
    "f": [
     "مؤمن"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "korku",
+   "kulda": "güvensizlik ve korku",
+   "klasik": false
   },
   {
    "ad": "el-Müheymin",
@@ -70,7 +91,10 @@
    "f": [
     "مهيمن"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "başıboşluk",
+   "kulda": "korumasız kalmışlık hissi",
+   "klasik": false
   },
   {
    "ad": "el-Azîz",
@@ -78,7 +102,10 @@
    "anlam": "İzzet sahibi, mağlup edilemeyen, mutlak galip",
    "f": [
     "عزيز"
-   ]
+   ],
+   "zit": "el-Müzill (izzet–zillet)",
+   "kulda": "zillet ve mağlubiyet",
+   "klasik": false
   },
   {
    "ad": "el-Cebbâr",
@@ -87,7 +114,10 @@
    "f": [
     "جبار"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "kırılmışlık",
+   "kulda": "kırılmak, eksik kalmak (Cebbâr kırığı saran demektir)",
+   "klasik": false
   },
   {
    "ad": "el-Mütekebbir",
@@ -96,7 +126,10 @@
    "f": [
     "متكبر"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "tevazu (küçüklük)",
+   "kulda": "kendi küçüklüğünü görmek",
+   "klasik": false
   },
   {
    "ad": "el-Hâlık",
@@ -104,7 +137,10 @@
    "anlam": "Yaratan, yoktan var eden",
    "f": [
     "خالق"
-   ]
+   ],
+   "zit": "yokluk (adem)",
+   "kulda": "yokluk, boşluk, hiçlik duygusu",
+   "klasik": false
   },
   {
    "ad": "el-Hallâk",
@@ -112,7 +148,10 @@
    "anlam": "Durmadan yaratan, yaratması sınırsız olan",
    "f": [
     "خلاق"
-   ]
+   ],
+   "zit": "yokluk (adem)",
+   "kulda": "yokluk ve yeniden başlamak",
+   "klasik": false
   },
   {
    "ad": "el-Bâri'",
@@ -120,7 +159,10 @@
    "anlam": "Kusursuz ve birbirine uyumlu biçimde yaratan",
    "f": [
     "بارئ"
-   ]
+   ],
+   "zit": "düzensizlik",
+   "kulda": "uyumsuzluk ve dağınıklık",
+   "klasik": false
   },
   {
    "ad": "el-Musavvir",
@@ -128,7 +170,10 @@
    "anlam": "Her varlığa şekil ve suret veren",
    "f": [
     "مصور"
-   ]
+   ],
+   "zit": "şekilsizlik",
+   "kulda": "şekil almamış, belirsiz hâller",
+   "klasik": false
   },
   {
    "ad": "el-Fâtır",
@@ -136,7 +181,10 @@
    "anlam": "Örneksiz olarak yaratan, yokluğu yararak var eden",
    "f": [
     "فاطر"
-   ]
+   ],
+   "zit": "yokluk (adem)",
+   "kulda": "yokluğun yarılıp bir şeyin başlaması",
+   "klasik": false
   },
   {
    "ad": "el-Bedî'",
@@ -144,7 +192,10 @@
    "anlam": "Benzersiz ve örneksiz yaratan",
    "f": [
     "بديع"
-   ]
+   ],
+   "zit": "taklit ve tekrar",
+   "kulda": "sıradanlık ve tekrar",
+   "klasik": false
   },
   {
    "ad": "el-Gaffâr",
@@ -152,7 +203,10 @@
    "anlam": "Günahları tekrar tekrar bağışlayan",
    "f": [
     "غفار"
-   ]
+   ],
+   "zit": "Şedîdü'l-ikâb (cezası çetin)",
+   "kulda": "hata ve günah",
+   "klasik": false
   },
   {
    "ad": "el-Gafûr",
@@ -160,7 +214,10 @@
    "anlam": "Bağışlaması çok olan, kusurları örten",
    "f": [
     "غفور"
-   ]
+   ],
+   "zit": "Şedîdü'l-ikâb (cezası çetin)",
+   "kulda": "hata ve günah",
+   "klasik": false
   },
   {
    "ad": "el-Kahhâr",
@@ -168,7 +225,10 @@
    "anlam": "Her şeye galip gelen, her şey kudretine boyun eğen",
    "f": [
     "قهار"
-   ]
+   ],
+   "zit": "el-Latîf / er-Rahmân (celâl–cemâl)",
+   "kulda": "isyan, direnç ve benlik",
+   "klasik": false
   },
   {
    "ad": "el-Kâhir",
@@ -176,7 +236,10 @@
    "anlam": "Kullarının üstünde mutlak hâkimiyet sahibi",
    "f": [
     "قاهر"
-   ]
+   ],
+   "zit": "el-Latîf (celâl–cemâl)",
+   "kulda": "direnç ve benlik",
+   "klasik": false
   },
   {
    "ad": "el-Vehhâb",
@@ -184,7 +247,10 @@
    "anlam": "Karşılık beklemeden bol bol bağışlayan",
    "f": [
     "وهاب"
-   ]
+   ],
+   "zit": "el-Mâni' (alıkoyan)",
+   "kulda": "mahrumiyet ve ihtiyaç",
+   "klasik": false
   },
   {
    "ad": "er-Rezzâk",
@@ -192,7 +258,10 @@
    "anlam": "Bütün canlıların rızkını veren",
    "f": [
     "رزاق"
-   ]
+   ],
+   "zit": "el-Kâbız (daraltan)",
+   "kulda": "darlık ve açlık",
+   "klasik": false
   },
   {
    "ad": "el-Fettâh",
@@ -200,7 +269,10 @@
    "anlam": "Hayır ve rahmet kapılarını açan; kullar arasında hükmeden",
    "f": [
     "فتاح"
-   ]
+   ],
+   "zit": "el-Kâbız (daraltan)",
+   "kulda": "kapanmışlık ve çıkmaz",
+   "klasik": false
   },
   {
    "ad": "el-Alîm",
@@ -208,7 +280,10 @@
    "anlam": "Her şeyi bütün incelikleriyle bilen",
    "f": [
     "عليم"
-   ]
+   ],
+   "zit": "cehl (bilmemek)",
+   "kulda": "bilmezlik ve gaflet",
+   "klasik": false
   },
   {
    "ad": "es-Semî'",
@@ -216,7 +291,10 @@
    "anlam": "Her şeyi işiten",
    "f": [
     "سميع"
-   ]
+   ],
+   "zit": "işitilmemek",
+   "kulda": "sesini duyuracak kimsesi olmamak",
+   "klasik": false
   },
   {
    "ad": "el-Basîr",
@@ -224,7 +302,10 @@
    "anlam": "Her şeyi gören",
    "f": [
     "بصير"
-   ]
+   ],
+   "zit": "görülmemek",
+   "kulda": "görülmemek, fark edilmemek",
+   "klasik": false
   },
   {
    "ad": "el-Hakîm",
@@ -232,7 +313,10 @@
    "anlam": "Her işi hikmetle, yerli yerince yapan",
    "f": [
     "حكيم"
-   ]
+   ],
+   "zit": "hikmetsiz görünen",
+   "kulda": "anlamsız görünen olaylar",
+   "klasik": false
   },
   {
    "ad": "el-Latîf",
@@ -240,7 +324,10 @@
    "anlam": "Lütfu ve ikramı bol; en ince şeyleri bilen",
    "f": [
     "لطيف"
-   ]
+   ],
+   "zit": "el-Kahhâr (cemâl–celâl)",
+   "kulda": "sertlik ve kabalık",
+   "klasik": false
   },
   {
    "ad": "el-Habîr",
@@ -248,7 +335,10 @@
    "anlam": "Her şeyin iç yüzünden haberdar olan",
    "f": [
     "خبير"
-   ]
+   ],
+   "zit": "gizlilik",
+   "kulda": "iç yüzü bilinmeyen hâller",
+   "klasik": false
   },
   {
    "ad": "el-Halîm",
@@ -256,7 +346,10 @@
    "anlam": "Cezalandırmakta acele etmeyen, yumuşak davranan",
    "f": [
     "حليم"
-   ]
+   ],
+   "zit": "el-Müntakim",
+   "kulda": "hata, acelecilik ve öfke",
+   "klasik": false
   },
   {
    "ad": "el-Azîm",
@@ -264,7 +357,10 @@
    "anlam": "Pek büyük, azamet sahibi",
    "f": [
     "عظيم"
-   ]
+   ],
+   "zit": "küçüklük",
+   "kulda": "kendi küçüklüğünü hissetmek",
+   "klasik": false
   },
   {
    "ad": "eş-Şekûr",
@@ -272,7 +368,10 @@
    "anlam": "Az amele çok mükâfat veren",
    "f": [
     "شكور"
-   ]
+   ],
+   "zit": "az amel ve nankörlük (küfran)",
+   "kulda": "yetersiz amel ve nankörlük",
+   "klasik": false
   },
   {
    "ad": "eş-Şâkir",
@@ -280,7 +379,10 @@
    "anlam": "İyiliğin karşılığını fazlasıyla veren",
    "f": [
     "شاكر"
-   ]
+   ],
+   "zit": "nankörlük (küfran)",
+   "kulda": "nankörlük ve azla yetinmemek",
+   "klasik": false
   },
   {
    "ad": "el-Aliyy",
@@ -288,7 +390,10 @@
    "anlam": "Pek yüce",
    "f": [
     "علي"
-   ]
+   ],
+   "zit": "aşağılık (süfliyet)",
+   "kulda": "aşağıda kalmışlık",
+   "klasik": false
   },
   {
    "ad": "el-A'lâ",
@@ -296,7 +401,10 @@
    "anlam": "En yüce",
    "f": [
     "اعلى"
-   ]
+   ],
+   "zit": "aşağılık (süfliyet)",
+   "kulda": "aşağıda kalmışlık",
+   "klasik": false
   },
   {
    "ad": "el-Kebîr",
@@ -304,7 +412,10 @@
    "anlam": "Pek büyük",
    "f": [
     "كبير"
-   ]
+   ],
+   "zit": "küçüklük",
+   "kulda": "acizlik ve küçüklük",
+   "klasik": false
   },
   {
    "ad": "el-Müteâl",
@@ -312,7 +423,10 @@
    "anlam": "Her şeyin üstünde olan, yüceler yücesi",
    "f": [
     "متعال"
-   ]
+   ],
+   "zit": "aşağılık",
+   "kulda": "aşağı ve sınırlı olmak",
+   "klasik": false
   },
   {
    "ad": "el-Hafîz",
@@ -320,7 +434,10 @@
    "anlam": "Her şeyi koruyup gözeten",
    "f": [
     "حفيظ"
-   ]
+   ],
+   "zit": "ed-Dârr (zarar veren)",
+   "kulda": "tehlike ve kayıp",
+   "klasik": false
   },
   {
    "ad": "el-Mukît",
@@ -328,7 +445,10 @@
    "anlam": "Her canlının azığını veren, gücü her şeye yeten",
    "f": [
     "مقيت"
-   ]
+   ],
+   "zit": "açlık",
+   "kulda": "güçsüzlük ve azıksızlık",
+   "klasik": false
   },
   {
    "ad": "el-Hasîb",
@@ -336,7 +456,10 @@
    "anlam": "Kullarını hesaba çeken; kuluna yeten",
    "f": [
     "حسيب"
-   ]
+   ],
+   "zit": "hesapsızlık",
+   "kulda": "karşılıksız kalma korkusu",
+   "klasik": false
   },
   {
    "ad": "el-Kerîm",
@@ -344,7 +467,10 @@
    "anlam": "Cömert, ikramı bol olan",
    "f": [
     "كريم"
-   ]
+   ],
+   "zit": "muhtaçlık",
+   "kulda": "muhtaç ve layık olmamak",
+   "klasik": false
   },
   {
    "ad": "el-Ekrem",
@@ -352,7 +478,10 @@
    "anlam": "Cömertlerin en cömerdi",
    "f": [
     "اكرم"
-   ]
+   ],
+   "zit": "muhtaçlık",
+   "kulda": "muhtaç olmak",
+   "klasik": false
   },
   {
    "ad": "er-Rakîb",
@@ -360,7 +489,10 @@
    "anlam": "Her şeyi gözetleyen",
    "f": [
     "رقيب"
-   ]
+   ],
+   "zit": "gaflet",
+   "kulda": "gaflet ve başıboşluk",
+   "klasik": false
   },
   {
    "ad": "el-Mücîb",
@@ -368,7 +500,10 @@
    "anlam": "Dualara karşılık veren",
    "f": [
     "مجيب"
-   ]
+   ],
+   "zit": "darda kalmak",
+   "kulda": "darda kalıp çağırmak (dua)",
+   "klasik": false
   },
   {
    "ad": "el-Karîb",
@@ -376,7 +511,10 @@
    "anlam": "Kuluna yakın olan",
    "f": [
     "قريب"
-   ]
+   ],
+   "zit": "uzaklık",
+   "kulda": "uzaklık ve gurbet hissi",
+   "klasik": false
   },
   {
    "ad": "el-Vâsi'",
@@ -384,7 +522,10 @@
    "anlam": "İlmi, rahmeti ve kudreti her şeyi kuşatan",
    "f": [
     "واسع"
-   ]
+   ],
+   "zit": "el-Kâbız (daraltan)",
+   "kulda": "darlık",
+   "klasik": false
   },
   {
    "ad": "el-Vedûd",
@@ -392,7 +533,10 @@
    "anlam": "Kullarını seven ve sevilmeye en layık olan",
    "f": [
     "ودود"
-   ]
+   ],
+   "zit": "sevgisizlik",
+   "kulda": "yalnızlık, sevgisizlik ve düşmanlık",
+   "klasik": false
   },
   {
    "ad": "el-Mecîd",
@@ -400,7 +544,10 @@
    "anlam": "Şanı yüce, şerefi büyük",
    "f": [
     "مجيد"
-   ]
+   ],
+   "zit": "değersizlik",
+   "kulda": "değersizlik hissi",
+   "klasik": false
   },
   {
    "ad": "eş-Şehîd",
@@ -408,7 +555,10 @@
    "anlam": "Her şeye şahit olan",
    "f": [
     "شهيد"
-   ]
+   ],
+   "zit": "gizlilik",
+   "kulda": "tanıksız kalmak",
+   "klasik": false
   },
   {
    "ad": "el-Hakk",
@@ -418,7 +568,10 @@
     "حق"
    ],
    "siki": true,
-   "cokSiki": true
+   "cokSiki": true,
+   "zit": "bâtıl",
+   "kulda": "yanılgı, yalan ve bâtıl",
+   "klasik": false
   },
   {
    "ad": "el-Mübîn",
@@ -427,7 +580,10 @@
    "f": [
     "مبين"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "belirsizlik",
+   "kulda": "şüphe ve belirsizlik",
+   "klasik": false
   },
   {
    "ad": "el-Vekîl",
@@ -435,7 +591,10 @@
    "anlam": "Kendisine dayanılan, kulunun işlerini yoluna koyan",
    "f": [
     "وكيل"
-   ]
+   ],
+   "zit": "acz",
+   "kulda": "acizlik ve tükenmişlik (tevekkülün başladığı yer)",
+   "klasik": false
   },
   {
    "ad": "el-Kaviyy",
@@ -443,7 +602,10 @@
    "anlam": "Pek güçlü",
    "f": [
     "قوي"
-   ]
+   ],
+   "zit": "zaaf",
+   "kulda": "güçsüzlük",
+   "klasik": false
   },
   {
    "ad": "el-Metîn",
@@ -451,7 +613,10 @@
    "anlam": "Pek sağlam, kuvveti hiç eksilmeyen",
    "f": [
     "متين"
-   ]
+   ],
+   "zit": "zaaf",
+   "kulda": "dayanıksızlık",
+   "klasik": false
   },
   {
    "ad": "el-Veliyy",
@@ -459,7 +624,10 @@
    "anlam": "İnananların dostu ve yardımcısı",
    "f": [
     "ولي"
-   ]
+   ],
+   "zit": "yalnızlık",
+   "kulda": "yardımsız ve yalnız kalmak",
+   "klasik": false
   },
   {
    "ad": "en-Nasîr",
@@ -467,7 +635,10 @@
    "anlam": "Yardım eden",
    "f": [
     "نصير"
-   ]
+   ],
+   "zit": "yalnızlık",
+   "kulda": "yardımsız kalmak",
+   "klasik": false
   },
   {
    "ad": "el-Hamîd",
@@ -475,7 +646,10 @@
    "anlam": "Övülmeye layık olan",
    "f": [
     "حميد"
-   ]
+   ],
+   "zit": "yergi",
+   "kulda": "kusur ve kınanmak",
+   "klasik": false
   },
   {
    "ad": "el-Hayy",
@@ -483,7 +657,10 @@
    "anlam": "Diri; hayatı ezelî ve ebedî olan",
    "f": [
     "حي"
-   ]
+   ],
+   "zit": "el-Mümît (öldüren)",
+   "kulda": "ölüm ve cansızlık",
+   "klasik": false
   },
   {
    "ad": "el-Kayyûm",
@@ -492,7 +669,10 @@
    "f": [
     "قيوم"
    ],
-   "her": true
+   "her": true,
+   "zit": "çöküş",
+   "kulda": "dağılma ve çöküş",
+   "klasik": false
   },
   {
    "ad": "el-Vâhid",
@@ -501,7 +681,10 @@
    "f": [
     "واحد"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "çokluk (kesret)",
+   "kulda": "dağınıklık ve çokluk",
+   "klasik": false
   },
   {
    "ad": "el-Ehad",
@@ -511,7 +694,10 @@
     "احد"
    ],
    "siki": true,
-   "ozel": "ehad"
+   "ozel": "ehad",
+   "zit": "çokluk (kesret)",
+   "kulda": "dağınıklık ve parçalanmışlık",
+   "klasik": false
   },
   {
    "ad": "es-Samed",
@@ -520,7 +706,10 @@
    "f": [
     "صمد"
    ],
-   "her": true
+   "her": true,
+   "zit": "ihtiyaç",
+   "kulda": "ihtiyaç ve boşluk",
+   "klasik": false
   },
   {
    "ad": "el-Kādir",
@@ -528,7 +717,10 @@
    "anlam": "Her şeye gücü yeten",
    "f": [
     "قادر"
-   ]
+   ],
+   "zit": "acz",
+   "kulda": "acizlik",
+   "klasik": false
   },
   {
    "ad": "el-Kadîr",
@@ -536,7 +728,10 @@
    "anlam": "Kudreti sınırsız olan",
    "f": [
     "قدير"
-   ]
+   ],
+   "zit": "acz",
+   "kulda": "acizlik",
+   "klasik": false
   },
   {
    "ad": "el-Muktedir",
@@ -544,7 +739,10 @@
    "anlam": "Kudretiyle her şeye hâkim olan",
    "f": [
     "مقتدر"
-   ]
+   ],
+   "zit": "acz",
+   "kulda": "acizlik",
+   "klasik": false
   },
   {
    "ad": "el-Evvel",
@@ -553,7 +751,10 @@
    "f": [
     "اول"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "el-Âhir",
+   "kulda": "başlangıç ve sonun birlikte düşünülmesi",
+   "klasik": true
   },
   {
    "ad": "el-Âhir",
@@ -562,7 +763,10 @@
    "f": [
     "اخر"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "el-Evvel",
+   "kulda": "bitişler ve sonlar",
+   "klasik": true
   },
   {
    "ad": "ez-Zâhir",
@@ -571,7 +775,10 @@
    "f": [
     "ظاهر"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "el-Bâtın",
+   "kulda": "görünenle görünmeyenin birlikte okunması",
+   "klasik": true
   },
   {
    "ad": "el-Bâtın",
@@ -580,7 +787,10 @@
    "f": [
     "باطن"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "ez-Zâhir",
+   "kulda": "görünmeyenin görünenle fark edilmesi",
+   "klasik": true
   },
   {
    "ad": "el-Berr",
@@ -589,7 +799,10 @@
    "f": [
     "بر"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "kötülük",
+   "kulda": "kötülük ve ihtiyaç",
+   "klasik": false
   },
   {
    "ad": "et-Tevvâb",
@@ -597,7 +810,10 @@
    "anlam": "Tövbeleri çokça kabul eden",
    "f": [
     "تواب"
-   ]
+   ],
+   "zit": "sapma",
+   "kulda": "sapma ve uzaklaşma (dönüş için)",
+   "klasik": false
   },
   {
    "ad": "el-Afüvv",
@@ -605,7 +821,10 @@
    "anlam": "Günahları affedip silen",
    "f": [
     "عفو"
-   ]
+   ],
+   "zit": "el-Müntakim",
+   "kulda": "suç ve kusur",
+   "klasik": false
   },
   {
    "ad": "er-Raûf",
@@ -614,7 +833,10 @@
    "f": [
     "رءوف",
     "رؤوف"
-   ]
+   ],
+   "zit": "katılık",
+   "kulda": "acı ve zayıflık",
+   "klasik": false
   },
   {
    "ad": "el-Ganiyy",
@@ -622,7 +844,10 @@
    "anlam": "Hiçbir şeye muhtaç olmayan",
    "f": [
     "غني"
-   ]
+   ],
+   "zit": "fakr",
+   "kulda": "fakr ve ihtiyaç (Fâtır 35:15)",
+   "klasik": false
   },
   {
    "ad": "en-Nûr",
@@ -631,7 +856,10 @@
    "f": [
     "نور"
    ],
-   "siki": true
+   "siki": true,
+   "zit": "zulmet",
+   "kulda": "karanlık",
+   "klasik": false
   },
   {
    "ad": "el-Hâdî",
@@ -640,7 +868,10 @@
    "f": [
     "هادي",
     "هاد"
-   ]
+   ],
+   "zit": "el-Mudill (saptıran)",
+   "kulda": "şaşkınlık ve sapma",
+   "klasik": false
   },
   {
    "ad": "el-Muhît",
@@ -648,7 +879,10 @@
    "anlam": "İlmi ve kudretiyle her şeyi kuşatan",
    "f": [
     "محيط"
-   ]
+   ],
+   "zit": "sınırlılık",
+   "kulda": "dağınıklık ve sınırlılık",
+   "klasik": false
   },
   {
    "ad": "el-Câmi'",
@@ -656,7 +890,10 @@
    "anlam": "İnsanları toplayan; zıtları bir araya getiren",
    "f": [
     "جامع"
-   ]
+   ],
+   "zit": "ayrılık (fark)",
+   "kulda": "ayrılık ve dağılma",
+   "klasik": false
   },
   {
    "ad": "Zü'l-Celâli ve'l-İkrâm",
@@ -665,7 +902,10 @@
    "f": [
     "جلال"
    ],
-   "ozel": "zulcelal"
+   "ozel": "zulcelal",
+   "zit": "kendi içinde iki zıt: celâl ve ikram (cemâl)",
+   "kulda": "heybet ile ikramın birlikte yaşanması",
+   "klasik": true
   }
  ]
 }

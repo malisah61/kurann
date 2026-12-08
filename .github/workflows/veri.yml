@@ -42,5 +42,6 @@ jobs:
           git add data
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           git commit -m "Kur'an verisi güncellendi (Açık Kuran API)"
-          git pull --rebase origin main
+          # aynı anda çalışan başka bir veri işiyle çakışırsa yeni üretilen veri esas alınır
+          git pull --rebase -X theirs origin main
           git push origin HEAD:main

@@ -212,3 +212,45 @@ html[data-tema="koyu"] .gunun-ayeti{background:var(--kart)}
 .gunun-ar .lafz{color:#c0262d}
 .gunun-meal{font-family:var(--govde);font-size:15.5px;line-height:1.55;text-align:center}
 .ana-kartlar{display:grid;gap:8px}
+/* kelimenin ayet içindeki yeri */
+.yer-metin{direction:rtl;font-family:var(--ar-font);font-size:22px;line-height:2;margin-top:6px}
+/* okunuş görünümü (Arapça yerine Latin harfli okunuş) */
+body.yazi-okunus .ayet-kelimeler{direction:ltr;gap:2px 4px}
+body.yazi-okunus .k{padding:5px 5px 4px}
+body.yazi-okunus .k .ka{font-family:var(--govde);font-size:calc(var(--ar-boyut) * .62);line-height:1.45;color:var(--yazi);letter-spacing:.005em}
+body.yazi-okunus .k .kt{margin-top:3px}
+body.yazi-okunus .k .ko{display:none}
+body.yazi-okunus .besmele{font-family:var(--govde);font-style:italic;font-size:calc(var(--ar-boyut) * .7);padding:8px 0 2px}
+body.yazi-okunus .ayet-panel-ar{font-family:var(--govde);font-style:italic;font-size:18px;direction:ltr;text-align:left;line-height:1.6;color:var(--ana2)}
+body.yazi-okunus .kelime-ust .ar{font-family:var(--govde);font-size:32px;line-height:1.35;margin-top:4px}
+body.yazi-okunus .kelime-ust .ok{font-family:var(--ar-font);font-style:normal;font-size:30px;direction:rtl;line-height:1.9;color:var(--soluk)}
+body.yazi-okunus .yer-metin{direction:ltr;font-family:var(--govde);font-size:16px;line-height:1.7;font-style:italic}
+body.yazi-okunus .yer-metin mark{font-style:normal;padding:0 3px;border-radius:4px}
+body.yazi-okunus .katman-ar,body.yazi-okunus .ar-ic{font-family:var(--govde);font-size:1.05em;direction:ltr;font-style:italic}
+body.yazi-okunus .katman-ar{font-size:20px}
+.gunun-ok{font-family:var(--govde);font-style:italic;font-size:17px;line-height:1.6}
+body.yazi-okunus .m-metin{font-family:var(--govde);font-size:calc(var(--ar-boyut) * .62);line-height:1.9;word-spacing:normal;text-align:justify;text-align-last:left;hyphens:none}
+body.yazi-okunus .m-ust{font-family:var(--govde);font-size:12.5px;direction:ltr;letter-spacing:.03em}
+body.yazi-okunus .m-sure-baslik span{font-family:var(--govde);font-size:15.5px;width:auto;padding:3px 22px;line-height:1.6}
+body.yazi-okunus .m-besmele{font-family:var(--govde);font-style:italic;font-size:calc(var(--ar-boyut) * .7);line-height:1.8;margin:4px 0 8px}
+body.yazi-okunus .m-metin .ayet.m{cursor:pointer;border-radius:6px}
+body.yazi-okunus .m-metin .ayet.m:hover{background:var(--secili)}
+body.yazi-okunus .ayet-son{font-family:var(--govde);font-size:.66em;font-weight:600;border:1.5px solid #b8973e;border-radius:50%;min-width:2em;height:2em;display:inline-grid;place-items:center;vertical-align:.15em;margin:0 4px;padding:0}
+/* zıtlık sekmesi */
+.zitlik-etiket{border:1px dashed var(--altin);background:var(--vurgu);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.5;color:var(--ana2);margin:2px 0 10px}
+.zit-cift{padding:9px 0;border-bottom:1px solid var(--cizgi)}
+.zit-cift:last-child{border-bottom:0}
+.zc-kel{font-size:14px;margin:4px 0 2px;line-height:1.5}
+.zc-kel i{color:var(--ana2)}
+.zc-ok{color:var(--altin);font-weight:700;padding:0 3px}
+.zc-t{color:var(--soluk);font-size:12.5px}
+.zc-alt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.zc-alt2{font-size:13.5px;color:var(--soluk);margin-top:2px}
+.yorum-metin{font-family:var(--govde);font-size:16px;line-height:1.65;margin:6px 0 0}
+.kok-okuma{font-family:var(--govde);font-size:15px;line-height:1.55;padding:8px 0;border-top:1px dashed var(--cizgi)}
+.kok-okuma i{color:var(--ana2)}
+.koklu-meal{font-family:var(--govde);font-size:16px;line-height:1.85}
+.koklu-meal .km{color:var(--altin);font-size:13px;font-style:italic}
+.zitlik-cip{border-color:var(--ana2);background:var(--kart)}
+details.cerceve summary{cursor:pointer;font-weight:600;color:var(--ana2);font-size:14px}
+details.cerceve[open] summary{margin-bottom:4px}

@@ -3,7 +3,7 @@
 Kelimeye dokunduğunuzda o kelimenin anlamını, kökünü, kökün birden çok lügat manasını ve Kur'an'da geçtiği yerleri; ayete dokunduğunuzda farklı mealleri ve klasik sûfî müfessirlerin işârî yorumlarını gösteren Kur'an uygulaması. Web'de ve Android'de çalışır.
 
 ## Özellikler
-- **114 sure**, Arapça metin, kelime altı Türkçe meal, kelime ve ayet okunuşu
+- **114 sure**, varsayılan olarak **Latin harfli okunuş** (her kelimenin altında Türkçe anlamı); ayarlardan Arapça metne (Diyanet, Türkiye imlâsı ya da Medine mushafı) geçilebilir. Mealsiz mushaf görünümü de okunuşla çalışır.
 - **Kelime paneli:** Türkçe/İngilizce karşılık, kök (Arapça + okunuş), kökün lügat manaları (madde madde), bu kökten türeyen kelimeler ve sayıları, kökün geçtiği tüm ayetler (dokununca o ayete gider)
 - **Mealler:** Elmalılı, Diyanet ve Açık Kuran'daki diğer Türkçe mealler yan yana, dipnotlarıyla
 - **Tasavvufî yorumlar (kaynaklı), dört katmanda:**
@@ -13,16 +13,22 @@ Kelimeye dokunduğunuzda o kelimenin anlamını, kökünü, kökün birden çok 
   - *Osmanlı ve son dönem:* İsmâil Hakkı Bursevî (*Rûhu'l-Beyân*), İbn Acîbe (*el-Bahrü'l-Medîd*), Âlûsî, Nîsâbûrî (te'vîl bölümleri)
   - Arapça asıl metinler; işaret bölümleri vurgulanır, istenirse etiketli makine çevirisiyle Türkçeye çevrilir.
 - **Tefekkür:** her ayet için tefekkür soruları (kök manalarından ve ayetteki İlâhî isimlerden üretilen), kelimelerin derinliği, ehl-i işaretten bir bölüm, *Tedebbür ve Amel*, kişisel **tefekkür defteri**; ana sayfada **günün ayeti**
+- **Zıtlık** (⚖): “Allah'ın zâtı hariç her şey zıttıyla, çift olarak yaratılmıştır; isimler kulda zıtlarıyla açığa çıkar” düşünce yapısına göre katman:
+  - 54 ayet/ayet grubu için yazılmış yorumlar ve kök manalarından yeni okumalar (`data/yorumlar.json`)
+  - 80 zıt kök çifti (nûr–zulmet, hayat–ölüm, kabz–bast, sabır–feryat...) ve ayette, yakın ayetlerde ya da tek tarafıyla geçtiği yerler (`scripts/zitlik-kur.py` → `data/zitlik.json`)
+  - Ayetteki İlâhî isimlerin zıtları ve “kulda açığa çıktığı hâl” (`data/esma.json`)
+  - Kök manalarıyla meal: mealdeki kelimelerin yanına kökünün öbür lügat manaları (otomatik)
+  - Kelime panelinde “Zıttıyla bilinir” kutusu
 - **Tefsir:** el-Muhtasar, İbn Kesîr, Sa'dî (Türkçe)
 - Mealde arama, `2:255` ile ayete gitme, yer imleri, kaldığın yerden devam, sure dinleme, açık/sepya/koyu tema, yazı boyutu, çevrimdışı kullanım
 
-Uygulamada yapay zekâ ile üretilmiş dinî yorum **yoktur**; her yorumun eseri ve müellifi gösterilir.
+**Zıtlık** sekmesindeki yorumlar, zıt çift notları ve kök okumaları bu düşünce yapısına göre **yapay zekâ (Claude) ile yazılmıştır; klasik tefsir değildir** ve uygulamada her yerde böyle etiketlenir. Diğer bütün sekmelerdeki yorumlar klasik eserlerdendir; her yorumun eseri ve müellifi gösterilir.
 
 ## Nasıl çalışır
 - `scripts/isari-indir.py` — **İşârî tefsirler** iş akışı.
 - `scripts/veri-indir.mjs` — **Veri indir** iş akışı bunu GitHub Actions'ta çalıştırır ve veriyi `data/` klasörüne kaydeder:
   1. **quran.com** (anahtarsız): Arapça metin, İngilizce kelime meali, okunuş, Elmalılı ve Diyanet mealleri.
-  2. **Açık Kuran** (`ACIKKURAN_KEY` sırrı gerekir): Türkçe kelime meali, kökler, kök manaları, diğer Türkçe mealler. Günlük istek sınırı olduğu için her gece kaldığı yerden devam eder (tamamı 1–2 gece sürer).
+  2. **Açık Kuran** (`ACIKKURAN_KEY` sırrı gerekir): ayetlerin Türkçe okunuşu, Türkçe kelime meali, kökler, kök manaları, diğer Türkçe mealler. Günlük istek sınırı olduğu için her gece kaldığı yerden devam eder (tamamı 1–2 gece sürer).
 - **Açık Kuran anahtarı:** acikkuran.com'da hesap açıp API anahtarı oluşturun → GitHub'da *Settings → Secrets and variables → Actions → New repository secret* → ad: `ACIKKURAN_KEY`, değer: anahtar.
 - **Siteyi yayınla** — GitHub Pages'e yayınlar.
 - **Android APK** — Cordova ile APK derler; *Releases → Son sürüm* altına `kuran-kelime.apk` olarak koyar.

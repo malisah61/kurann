@@ -1,0 +1,770 @@
+{
+ "surum": 1,
+ "ciftler": [
+  {
+   "a": "zwj",
+   "b": null,
+   "ad": "Zevc (çift, eş)",
+   "tur": "çekirdek",
+   "not": "Bu düşünce yapısının temel ayeti Zâriyât 49'dur: “Her şeyden iki eş yarattık ki düşünüp öğüt alasınız.” Allah'ın zâtı hariç yaratılan her şey çifttir ve çiftiyle bilinir.",
+   "ayet": "51:49"
+  },
+  {
+   "a": "$fE",
+   "b": "wtr",
+   "ad": "Şef' ↔ Vetr (çift ↔ tek)",
+   "tur": "zıt",
+   "not": "Fecr 3: “Çifte ve teke andolsun.” Mücâhid'e nispet edilen klasik bir yoruma göre çift, yaratılmış her şeydir; tek ise yalnız Allah'tır. Bu düşünce yapısının özü budur.",
+   "ayet": "89:3",
+   "fa": "çift",
+   "birlikte": 1
+  },
+  {
+   "a": "nwr",
+   "b": "Zlm",
+   "ad": "Nûr ↔ Zulmet",
+   "tur": "zıt",
+   "not": "Işık karanlıkla fark edilir. Bu bakışa göre kulun karanlık hâlleri (gaflet, şüphe, sıkıntı), içindeki nurun açığa çıktığı zemindir. Kur'an karanlığı daima çoğul (zulumât), nuru tekil anar: karanlık çok yüzlü, nur birdir.",
+   "ayet": "2:257",
+   "fa": "nur|aydın|ışı|parla|ziya",
+   "fb": "karanl",
+   "birlikte": 13
+  },
+  {
+   "a": "Hyy",
+   "b": "mwt",
+   "ad": "Hayat ↔ Ölüm",
+   "tur": "zıt",
+   "not": "Mülk 2'de ölüm hayattan önce anılır ve ikisi de “yaratılmış” olarak geçer: hayat, ölümle bilinir. Her bitiş, yeni bir diriliş manasının açığa çıktığı yerdir (Muhyî–Mümît).",
+   "ayet": "67:2",
+   "fa": "hayat|diri|yaşa|can",
+   "fb": "öl|leş",
+   "birlikte": 65
+  },
+  {
+   "a": "hdy",
+   "b": "Dll",
+   "ad": "Hidayet ↔ Dalâlet",
+   "tur": "zıt",
+   "not": "Doğru yol, sapma imkânıyla birlikte anlam kazanır. Dalâleti tanıyan hidayetin kıymetini bilir; Hâdî ismi şaşkınlık hâlinde yön bulmakla açığa çıkar.",
+   "ayet": "1:6",
+   "birlikte": 52
+  },
+  {
+   "a": "lyl",
+   "b": "nhr",
+   "ad": "Gece ↔ Gündüz",
+   "tur": "zıt",
+   "not": "Biri diğerine girer, biri diğerinin ardından gelir (Âl-i İmrân 27). Bu bakışa göre hâllerin de gecesi ve gündüzü vardır: daralma ile açılma birbirini doğurur.",
+   "ayet": "3:190",
+   "fb": "gündüz",
+   "birlikte": 42
+  },
+  {
+   "a": "smw",
+   "b": "ArD",
+   "ad": "Gök ↔ Yer",
+   "tur": "zıt",
+   "not": "Yüce ile alçak, mana ile madde. İnsan ikisinin buluştuğu yerdir: bedeni topraktan, ruhu yücelikten.",
+   "ayet": "2:164",
+   "fa": "gök|sema|göğ",
+   "birlikte": 222
+  },
+  {
+   "a": "$ms",
+   "b": "qmr",
+   "ad": "Güneş ↔ Ay",
+   "tur": "çift",
+   "not": "Güneşi ışık kaynağı (ziyâ), ayı ise yansıyan aydınlık (nûr) kıldı (Yûnus 5). Biri ışığı kendinden, diğeri yansımadan alır: etken ile edilgen çiftinin gökteki örneği.",
+   "ayet": "10:5",
+   "birlikte": 18
+  },
+  {
+   "a": "$rq",
+   "b": "grb",
+   "ad": "Doğu ↔ Batı",
+   "tur": "zıt",
+   "not": "Nûr 35'teki zeytin ağacı “ne doğuya ne batıya aittir”: iki ucun hiçbirine çekilmeyen denge. Rahmân 17: iki doğunun ve iki batının Rabbi.",
+   "ayet": "24:35",
+   "birlikte": 10
+  },
+  {
+   "a": "brr",
+   "b": "bHr",
+   "ad": "Kara ↔ Deniz",
+   "tur": "zıt",
+   "not": "Rûm 41: Karada ve denizde bozulma, insanların kendi elleriyle yaptıkları yüzünden ortaya çıktı. Âlemin dengesi, insanın elindeki ikilikle bozulur ya da korunur.",
+   "ayet": "30:41",
+   "fa": "kara",
+   "birlikte": 9
+  },
+  {
+   "a": "Zll",
+   "b": "Hrr",
+   "ad": "Gölge ↔ Sıcak",
+   "tur": "zıt",
+   "not": "Fâtır 21: Gölge ile sıcak bir olmaz. Serinlik, sıcağın içinde aranır ve onunla bilinir.",
+   "ayet": "35:21",
+   "fa": "gölge",
+   "fb": "sıca",
+   "birlikte": 2
+  },
+  {
+   "a": "swd",
+   "b": "byD",
+   "ad": "Kara ↔ Ak",
+   "tur": "zıt",
+   "not": "Âl-i İmrân 106: Bazı yüzlerin ağaracağı, bazılarının kararacağı gün. Dünyada iç içe yaşanan hâller, o gün yüzlerde ayrışır.",
+   "ayet": "3:106",
+   "fa": "kara|siyah",
+   "fb": "beyaz|ağar",
+   "birlikte": 3
+  },
+  {
+   "a": "pkr",
+   "b": "Anv",
+   "ad": "Erkek ↔ Dişi",
+   "tur": "zıt",
+   "not": "Zâriyât 49'daki çiftliğin en açık örneği. Bu bakışa göre biri etken, diğeri edilgen kutuptur; hayat ikisinin buluşmasından doğar.",
+   "ayet": "53:45",
+   "fa": "erkek",
+   "birlikte": 9
+  },
+  {
+   "a": "wqy",
+   "b": "fjr",
+   "ad": "Takvâ ↔ Fücur",
+   "tur": "zıt",
+   "not": "Şems 8: Nefse fücurunu ve takvasını ilham etti. İki kutup da nefsin terkibindedir; insan hangisini besleyeceğini seçer.",
+   "ayet": "91:8",
+   "fb": "kötü|bozuk|günah|fücur|facir|isyan|azg",
+   "birlikte": 1
+  },
+  {
+   "a": "zkw",
+   "b": "dsw",
+   "ad": "Tezkiye ↔ Tedsiye",
+   "tur": "zıt",
+   "not": "Zekâ kökü hem arınmak hem artmak demektir: arınan büyür. Dessâ ise gömüp örtmektir: nefsin cevheri yok olmaz, toprağa gömülür.",
+   "ayet": "91:9",
+   "birlikte": 0
+  },
+  {
+   "a": "flH",
+   "b": "xyb",
+   "ad": "Felah ↔ Hüsran",
+   "tur": "zıt",
+   "not": "Şems 9-10: Nefsini arındıran kurtuldu, onu örtüp gömen ziyana uğradı. İki son, nefsin hangi yöne işlendiğinin açığa çıkışıdır.",
+   "ayet": "91:9",
+   "birlikte": 0
+  },
+  {
+   "a": "Elw",
+   "b": "sfl",
+   "ad": "Ulvî ↔ Süflî",
+   "tur": "zıt",
+   "not": "Tevbe 40: Allah'ın kelimesi en yücedir; inkâr edenlerin sözü en alçak kılınmıştır. Tîn 5'e göre insan esfel-i sâfilîne de inebilir: yükseklik, düşüş imkânı içinde anlam kazanır.",
+   "ayet": "9:40",
+   "birlikte": 3
+  },
+  {
+   "a": "qwy",
+   "b": "DEf",
+   "ad": "Kuvvet ↔ Zaaf",
+   "tur": "zıt",
+   "not": "Rûm 54: Sizi zayıflıktan yarattı, sonra güç verdi, sonra yine zayıflık ve yaşlılık verdi. Güç, iki zayıflık arasında verilmiş bir emanettir.",
+   "ayet": "30:54",
+   "fb": "zayıf|güçsüz|aciz|zaaf",
+   "birlikte": 1
+  },
+  {
+   "a": "kbr",
+   "b": "Sgr",
+   "ad": "Büyük ↔ Küçük",
+   "tur": "zıt",
+   "not": "Kebîr isminin yansıması, kulun kendi küçüklüğünü görmesiyle başlar. Zerre kadar küçük de büyük de O'nun bilgisinden kaçmaz (Yûnus 61).",
+   "ayet": "10:61",
+   "fa": "büyük",
+   "fb": "küçük",
+   "birlikte": 4
+  },
+  {
+   "a": "Emy",
+   "b": "bSr",
+   "ad": "Körlük ↔ Basiret",
+   "tur": "zıt",
+   "not": "Fâtır 19: Kör ile gören bir olmaz. Hac 46'ya göre asıl kör olan gözler değil, göğüslerdeki kalplerdir: görmek, körlüğün farkına varmakla başlar.",
+   "ayet": "35:19",
+   "birlikte": 11
+  },
+  {
+   "a": "Elm",
+   "b": "jhl",
+   "ad": "İlim ↔ Cehl",
+   "tur": "zıt",
+   "not": "Bilgi, bilmezliğin farkına varmakla başlar. Bu bakışa göre Alîm ismi kulda, “bilmiyorum” dediği yerden açığa çıkar.",
+   "ayet": "39:9",
+   "fa": "bil|ilim|ilm",
+   "birlikte": 7
+  },
+  {
+   "a": "xyr",
+   "b": "$rr",
+   "ad": "Hayır ↔ Şer",
+   "tur": "zıt",
+   "not": "Enbiyâ 35: “Sizi bir imtihan olarak şerle ve hayırla deneriz.” İkisi de denemedir; insanın hoşlanmadığı şey hakkında hayırlı olabilir (Bakara 216).",
+   "ayet": "21:35",
+   "birlikte": 7
+  },
+  {
+   "a": "Hsn",
+   "b": "swA",
+   "ad": "Hasene ↔ Seyyie",
+   "tur": "zıt",
+   "not": "Fussilet 34: İyilik ile kötülük bir olmaz; kötülüğü en güzel olanla sav. Bu bakışa göre kötülük, iyiliğin en güzel hâliyle açığa çıkmasına vesile olabilir.",
+   "ayet": "41:34",
+   "fb": "kötü|fena|çirkin",
+   "birlikte": 26
+  },
+  {
+   "a": "Tyb",
+   "b": "xbv",
+   "ad": "Tayyib ↔ Habîs",
+   "tur": "zıt",
+   "not": "Mâide 100: Pis ile temiz bir olmaz, pisin çokluğu hoşuna gitse bile. Temizlik, kirle karşılaşıp ondan ayrılmakla bilinir.",
+   "ayet": "5:100",
+   "birlikte": 8
+  },
+  {
+   "a": "ysr",
+   "b": "Esr",
+   "ad": "Kolaylık ↔ Zorluk",
+   "tur": "zıt",
+   "not": "İnşirâh 5-6: Zorlukla “beraber” (ma'a) bir kolaylık vardır; “sonra” değil. Bu bakışa göre kolaylık zorluğun içinde doğar.",
+   "ayet": "94:5",
+   "birlikte": 6
+  },
+  {
+   "a": "qbD",
+   "b": "bsT",
+   "ad": "Kabz ↔ Bast",
+   "tur": "zıt",
+   "not": "Bakara 245: Allah daraltır ve genişletir (Kâbız–Bâsıt). Sûfîler kalbin daralma ve açılma hâllerine bu adları verir; biri diğerini hazırlar, hiçbiri kalıcı değildir.",
+   "ayet": "2:245",
+   "birlikte": 1
+  },
+  {
+   "a": "DHk",
+   "b": "bky",
+   "ad": "Gülmek ↔ Ağlamak",
+   "tur": "zıt",
+   "not": "Necm 43: Güldüren de ağlatan da O'dur. Sevinç ile hüzün aynı kalbin iki hâlidir; biri olmadan diğeri tanınmaz.",
+   "ayet": "53:43",
+   "birlikte": 3
+  },
+  {
+   "a": "Hzn",
+   "b": "frH",
+   "ad": "Hüzün ↔ Sevinç",
+   "tur": "zıt",
+   "not": "Hadîd 23: Elinizden çıkana üzülmeyesiniz, size verilene şımarmayasınız diye... İki hâlde de dengede kalmak, ikisini de O'ndan bilmektir.",
+   "ayet": "57:23",
+   "birlikte": 1
+  },
+  {
+   "a": "xwf",
+   "b": "rjw",
+   "ad": "Havf ↔ Recâ",
+   "tur": "zıt",
+   "not": "Korku ile ümit kulun iki kanadıdır: O'nun rahmetini umarlar, azabından korkarlar (İsrâ 57). Biri ağır basınca diğeri dengeyi kurar.",
+   "ayet": "17:57",
+   "birlikte": 2
+  },
+  {
+   "a": "Amn",
+   "b": "xwf",
+   "ad": "Emniyet ↔ Korku",
+   "tur": "zıt",
+   "not": "Kureyş 4: Onları açlıktan doyurdu, korkudan emin kıldı. Güven, korkunun karşısında bilinir; Mü'min ismi kulda korku hâlleriyle açığa çıkar.",
+   "ayet": "106:4",
+   "fa": "güven|emin|emniyet|esen",
+   "birlikte": 8
+  },
+  {
+   "a": "jwE",
+   "b": "TEm",
+   "ad": "Açlık ↔ Doymak",
+   "tur": "zıt",
+   "not": "Açlığı tadan, doyuranı tanır. Bu bakışa göre Rezzâk ismi en çok ihtiyaç hâlinde fark edilir.",
+   "ayet": "106:4",
+   "birlikte": 1
+  },
+  {
+   "a": "Sbr",
+   "b": "jzE",
+   "ad": "Sabır ↔ Feryat (cez')",
+   "tur": "zıt",
+   "not": "Meâric 19-21: İnsan sabırsız yaratılmıştır; kendisine kötülük dokununca feryat eder. Bu bakışa göre sabır, sabırsızlığın sınandığı yerde açığa çıkar.",
+   "ayet": "14:21",
+   "birlikte": 1
+  },
+  {
+   "a": "sEd",
+   "b": "$qw",
+   "ad": "Saadet ↔ Şekâvet",
+   "tur": "zıt",
+   "not": "Hûd 105: Onlardan kimi bedbahttır, kimi mutludur. İki son, iki yolun açığa çıkışıdır.",
+   "ayet": "11:105",
+   "birlikte": 1
+  },
+  {
+   "a": "rbH",
+   "b": "xsr",
+   "ad": "Kâr ↔ Hüsran",
+   "tur": "zıt",
+   "not": "Asr: İnsan ziyandadır; iman edip salih amel edenler hariç. Ziyan, kârın neyle ölçüldüğünü öğretir.",
+   "ayet": "103:2",
+   "birlikte": 0
+  },
+  {
+   "a": "krm",
+   "b": "hwn",
+   "ad": "İkram ↔ Alçaltılma",
+   "tur": "zıt",
+   "not": "Fecr 15-16: İkram görünce “Rabbim beni ağırladı”, rızkı daralınca “Rabbim beni alçalttı” der. Hayır! İkisi de denemedir; hiçbiri nihai hüküm değildir.",
+   "ayet": "89:15",
+   "birlikte": 1
+  },
+  {
+   "a": "gny",
+   "b": "fqr",
+   "ad": "Gınâ ↔ Fakr",
+   "tur": "zıt",
+   "not": "Fâtır 15: Siz Allah'a muhtaçsınız; Allah ise Ganî'dir. Bu bakışa göre kulun fakrı edilgen kutup, Ganî isminin aynasıdır: ihtiyacını bilen, zenginliğin kaynağını tanır.",
+   "ayet": "35:15",
+   "fa": "zengin|gani|ganî",
+   "birlikte": 7
+  },
+  {
+   "a": "Ezz",
+   "b": "pll",
+   "ad": "İzzet ↔ Zillet",
+   "tur": "zıt",
+   "not": "Âl-i İmrân 26: Dilediğini aziz, dilediğini zelil kılarsın. Zilleti tadan, izzetin kendinden değil O'ndan olduğunu öğrenir (Muizz–Müzill).",
+   "ayet": "3:26",
+   "birlikte": 4
+  },
+  {
+   "a": "Aty",
+   "b": "nzE",
+   "ad": "Vermek ↔ Çekip almak",
+   "tur": "zıt",
+   "not": "Mülkü dilediğine verirsin, dilediğinden çekip alırsın. Bu bakışa göre verilen de alınan da emanettir; alınış, verilenin kimden geldiğini hatırlatır.",
+   "ayet": "3:26",
+   "birlikte": 1
+  },
+  {
+   "a": "rfE",
+   "b": "xfD",
+   "ad": "Ref' ↔ Hafd (yükseltmek ↔ alçaltmak)",
+   "tur": "zıt",
+   "not": "Vâkıa 3: Kıyamet alçaltan ve yükselten olaydır (Hâfıd–Râfi'). Dünyadaki yüksekliğin ve alçaklığın ölçüsü o gün tersine dönebilir.",
+   "ayet": "56:3",
+   "birlikte": 1
+  },
+  {
+   "a": "xff",
+   "b": "vql",
+   "ad": "Hafif ↔ Ağır",
+   "tur": "zıt",
+   "not": "Kâria 6-9: Tartıları ağır gelen ile hafif gelen. Mîzân, iki zıddın ölçüsüdür; ağırlık, amelin manasındadır.",
+   "ayet": "101:6",
+   "birlikte": 2
+  },
+  {
+   "a": "qll",
+   "b": "kvr",
+   "ad": "Az ↔ Çok",
+   "tur": "zıt",
+   "not": "Bakara 249: Nice az topluluk, Allah'ın izniyle çok topluluğu yenmiştir. Bu bakışa göre değer sayıdan değil, mananın ağırlığından gelir.",
+   "ayet": "2:249",
+   "birlikte": 6
+  },
+  {
+   "a": "nfE",
+   "b": "Drr",
+   "ad": "Fayda ↔ Zarar",
+   "tur": "zıt",
+   "not": "Nâfi' ile Dârr karşılıklı iki isimdir. Kul, kendine bile ne zarar ne fayda verebileceğini gördüğünde (Yûnus 49) faydanın gerçek kaynağını tanır.",
+   "ayet": "10:49",
+   "birlikte": 17
+  },
+  {
+   "a": "ftH",
+   "b": "msk",
+   "ad": "Açmak ↔ Tutmak",
+   "tur": "zıt",
+   "not": "Fâtır 2: Allah'ın insanlara açtığı rahmeti tutan olmaz, tuttuğunu da salıveren olmaz. Kapanan kapı, açılacak olanın habercisidir (Fettâh).",
+   "ayet": "35:2",
+   "birlikte": 1
+  },
+  {
+   "a": "rHm",
+   "b": "Epb",
+   "ad": "Rahmet ↔ Azap",
+   "tur": "zıt",
+   "not": "A'râf 156: Azabımı dilediğime eriştiririm, rahmetim ise her şeyi kuşatmıştır. Bu bakışa göre merhamet ismini taşıyan, merhameti gerektiren hâllerle karşılaşır.",
+   "ayet": "7:156",
+   "birlikte": 25
+  },
+  {
+   "a": "nEm",
+   "b": "gDb",
+   "ad": "Nimet ↔ Gazap",
+   "tur": "zıt",
+   "not": "Fâtiha 7: Nimet verilenlerin yolu, gazaba uğrayanların değil. İki yön aynı yolun iki kenarıdır; yol, ikisinin arasından geçer.",
+   "ayet": "1:7",
+   "fa": "ni.met|nimet",
+   "birlikte": 1
+  },
+  {
+   "a": "rDw",
+   "b": "sxT",
+   "ad": "Rıza ↔ Hışım",
+   "tur": "zıt",
+   "not": "Muhammed 28: Allah'ı kızdıran şeye uydular, O'nun rızasından hoşlanmadılar. Rıza, öfkenin karşısında bilinir.",
+   "ayet": "47:28",
+   "birlikte": 3
+  },
+  {
+   "a": "rDw",
+   "b": "gDb",
+   "ad": "Rıza ↔ Gazap",
+   "tur": "zıt",
+   "not": "Âl-i İmrân 162: Allah'ın rızasına uyan, Allah'ın gazabına uğrayan gibi olur mu? İki yön, kulun yönelişinin aynasıdır.",
+   "ayet": "3:162",
+   "birlikte": 0
+  },
+  {
+   "a": "Efw",
+   "b": "nqm",
+   "ad": "Af ↔ İntikam",
+   "tur": "zıt",
+   "not": "Afüvv ile Müntakim karşılıklı iki isimdir. Haksızlığa uğrayan kul, ikisinden birini açığa çıkarma imkânıyla yüz yüze gelir (Şûrâ 40).",
+   "ayet": "5:95",
+   "birlikte": 1
+  },
+  {
+   "a": "gfr",
+   "b": "Eqb",
+   "ad": "Mağfiret ↔ İkâb",
+   "tur": "zıt",
+   "not": "Mü'min 3: Günahı bağışlayan, tevbeyi kabul eden, cezası çetin, lütfu bol olan. İki isim yan yana: biri diğerinin anlamını derinleştirir.",
+   "ayet": "40:3",
+   "fb": "ceza|azab|ikab",
+   "birlikte": 7
+  },
+  {
+   "a": "twb",
+   "b": "pnb",
+   "ad": "Tevbe ↔ Günah",
+   "tur": "zıt",
+   "not": "Günah, tevbe kapısının açıldığı yerdir; Tevvâb ismi dönüşle açığa çıkar. Bu bakışa göre hata, bir ismin tanınmasına vesile olur.",
+   "ayet": "40:3",
+   "birlikte": 2
+  },
+  {
+   "a": "Hqq",
+   "b": "bTl",
+   "ad": "Hak ↔ Bâtıl",
+   "tur": "zıt",
+   "not": "İsrâ 81: Hak geldi, bâtıl yok oldu. Bâtıl, hakkın ortaya çıkmasına vesile olan geçici zıttır.",
+   "ayet": "17:81",
+   "birlikte": 15
+  },
+  {
+   "a": "Sdq",
+   "b": "kpb",
+   "ad": "Sıdk ↔ Kizb",
+   "tur": "zıt",
+   "not": "Ankebût 3: Allah doğru olanları da yalancıları da mutlaka ortaya çıkaracaktır. Doğruluk, yalanın imkânı içinde seçilir ve sınandığı yerde açığa çıkar.",
+   "ayet": "29:3",
+   "birlikte": 9
+  },
+  {
+   "a": "Amn",
+   "b": "kfr",
+   "ad": "İman ↔ Küfür",
+   "tur": "zıt",
+   "not": "Küfrün kök manası örtmektir; imanın kökü emniyet ve güvendir. Örtünün kalkması, örtülü olanın bilinmesidir.",
+   "ayet": "2:256",
+   "fa": "inan|iman|mü.min|mümin",
+   "birlikte": 122
+  },
+  {
+   "a": "$kr",
+   "b": "kfr",
+   "ad": "Şükür ↔ Küfran",
+   "tur": "zıt",
+   "not": "İbrâhîm 7: Şükrederseniz artırırım; nankörlük ederseniz azabım çetindir. Nankörlük nimeti örtmek, şükür ise örtüyü kaldırıp nimetin kimden geldiğini görmektir.",
+   "ayet": "14:7",
+   "birlikte": 7
+  },
+  {
+   "a": "Edl",
+   "b": "Zlm",
+   "ad": "Adl ↔ Zulüm",
+   "tur": "zıt",
+   "not": "Adalet, zulmün karşısında anlam kazanır. Bu bakışa göre zulümle karşılaşan kul, adalet ve merhamet manalarının kendisinden açığa çıkma imkânıyla da karşılaşmış olur.",
+   "ayet": "16:90",
+   "fb": "zalim|zulm|zulüm|haksız",
+   "birlikte": 0
+  },
+  {
+   "a": "Hll",
+   "b": "Hrm",
+   "ad": "Helâl ↔ Haram",
+   "tur": "zıt",
+   "not": "Sınır, iki taraf arasındaki çizgidir: helâl, haramın sınırıyla belirginleşir. Bakara 275: Allah alışverişi helâl, ribayı haram kıldı.",
+   "ayet": "2:275",
+   "fa": "helal",
+   "fb": "haram",
+   "birlikte": 9
+  },
+  {
+   "a": "SlH",
+   "b": "fsd",
+   "ad": "Islah ↔ İfsad",
+   "tur": "zıt",
+   "not": "A'râf 56: Yeryüzünü düzene konulduktan sonra bozmayın. Bozulma, düzeltme isteğini doğurur; ıslah, fesadın karşısında anlam kazanır.",
+   "ayet": "7:56",
+   "birlikte": 9
+  },
+  {
+   "a": "b$r",
+   "b": "npr",
+   "ad": "Müjde ↔ Uyarı",
+   "tur": "zıt",
+   "not": "Peygamber hem müjdeleyici hem uyarıcıdır (beşîr ve nezîr). Ümit ile korkunun dengesi: yalnız müjde gevşetir, yalnız uyarı ümitsizleştirir.",
+   "ayet": "2:119",
+   "fa": "müjde|sevin",
+   "birlikte": 20
+  },
+  {
+   "a": "slm",
+   "b": "Hrb",
+   "ad": "Silm ↔ Harb",
+   "tur": "zıt",
+   "not": "Enfâl 61: Barışa yanaşırlarsa sen de yanaş. Selâm ismi, kargaşanın ortasında aranır ve orada tanınır.",
+   "ayet": "8:61",
+   "birlikte": 0
+  },
+  {
+   "a": "Awl",
+   "b": "Axr",
+   "ad": "Evvel ↔ Âhir",
+   "tur": "zıt",
+   "not": "Hadîd 3: O Evvel'dir, Âhir'dir. Başlangıç sonla bilinir; isimlerde ikisi birlikte, yaratılmışlarda ayrı ayrı açığa çıkar.",
+   "ayet": "57:3",
+   "fa": "ilk|evvel|önce|eski",
+   "fb": "ahir|son",
+   "birlikte": 11
+  },
+  {
+   "a": "Zhr",
+   "b": "bTn",
+   "ad": "Zâhir ↔ Bâtın",
+   "tur": "zıt",
+   "not": "Görünen, görünmeyenle anlam kazanır; ayetlerin de bir zâhiri, bir bâtını vardır. Hadîd 3'te ikisi tek ayette, Allah'ın isimleri olarak geçer.",
+   "ayet": "57:3",
+   "birlikte": 6
+  },
+  {
+   "a": "gyb",
+   "b": "$hd",
+   "ad": "Gayb ↔ Şehâdet",
+   "tur": "zıt",
+   "not": "Görünmeyen âlem ile görünen âlem: Âlimü'l-gaybi ve'ş-şehâde. İnsan görüneni yaşar, görünmeyenle anlamlandırır.",
+   "ayet": "59:22",
+   "birlikte": 11
+  },
+  {
+   "a": "srr",
+   "b": "Eln",
+   "ad": "Sır ↔ Alen (gizli ↔ açık)",
+   "tur": "zıt",
+   "not": "Nahl 19: Allah gizlediğinizi de açığa vurduğunuzu da bilir. Bu bakışa göre gizli olan mana, açığa çıkmak için zıddıyla karşılaşır.",
+   "ayet": "16:19",
+   "fa": "gizl|sır",
+   "birlikte": 12
+  },
+  {
+   "a": "srr",
+   "b": "jhr",
+   "ad": "Gizli ↔ Aşikâr",
+   "tur": "zıt",
+   "not": "En'âm 3: Gizlinizi de açığınızı da bilir. İçte taşınan, dışta yaşananla görünür olur.",
+   "ayet": "6:3",
+   "fa": "gizl|sır",
+   "birlikte": 5
+  },
+  {
+   "a": "bdw",
+   "b": "xfy",
+   "ad": "İzhâr ↔ İhfâ (açığa vurmak ↔ gizlemek)",
+   "tur": "zıt",
+   "not": "Bakara 284: İçinizdekini açığa vursanız da gizleseniz de Allah onunla sizi hesaba çeker. Gizli ile açık, aynı manadır; değişen, görünüş hâlidir.",
+   "ayet": "2:284",
+   "birlikte": 11
+  },
+  {
+   "a": "qrb",
+   "b": "bEd",
+   "ad": "Kurb ↔ Bu'd (yakınlık ↔ uzaklık)",
+   "tur": "zıt",
+   "not": "Bakara 186: “Ben yakınım.” Uzaklık duygusu, yakınlığın arandığı yerdir; Karîb ismi gurbet hâlinde açığa çıkar.",
+   "ayet": "2:186",
+   "fb": "uzak",
+   "birlikte": 2
+  },
+  {
+   "a": "fny",
+   "b": "bqy",
+   "ad": "Fenâ ↔ Bekâ",
+   "tur": "zıt",
+   "not": "Rahmân 26-27: Yeryüzündeki her şey fânidir; Rabbinin vechi bâkîdir. Fânî olan, bâkî olanın aynasıdır.",
+   "ayet": "55:26",
+   "birlikte": 0
+  },
+  {
+   "a": "dnw",
+   "b": "Axr",
+   "ad": "Dünya ↔ Âhiret",
+   "tur": "zıt",
+   "not": "Dünya kelimesi “en yakın”, âhiret “sonraki” demektir. Yakın olan, sonrakini tanımak için bir aynadır (A'lâ 16-17).",
+   "ayet": "87:16",
+   "fa": "dünya",
+   "fb": "ahiret",
+   "birlikte": 53
+  },
+  {
+   "a": "jnn",
+   "b": "nwr",
+   "ad": "Cennet ↔ Ateş",
+   "tur": "zıt",
+   "not": "Haşr 20: Ateş ehli ile cennet ehli bir olmaz. İki son, dünyadaki iki yönelişin açığa çıkışıdır.",
+   "ayet": "59:20",
+   "fa": "cennet|bahçe",
+   "fb": "ateş",
+   "birlikte": 10
+  },
+  {
+   "a": "ymn",
+   "b": "$ml",
+   "ad": "Sağ ↔ Sol",
+   "tur": "zıt",
+   "not": "Vâkıa'da insanlar sağdakiler ve soldakiler olarak ayrılır. İki yön, iki amelin yüzüdür.",
+   "ayet": "56:27",
+   "fa": "sağ",
+   "fb": "sol",
+   "birlikte": 7
+  },
+  {
+   "a": "xrj",
+   "b": "dxl",
+   "ad": "Çıkmak ↔ Girmek",
+   "tur": "zıt",
+   "not": "İsrâ 80: Rabbim, beni doğruluk girişiyle sok, doğruluk çıkışıyla çıkar. Her giriş bir çıkışı, her çıkış yeni bir girişi hazırlar.",
+   "ayet": "17:80",
+   "birlikte": 6
+  },
+  {
+   "a": "nzl",
+   "b": "Erj",
+   "ad": "İniş ↔ Yükseliş",
+   "tur": "zıt",
+   "not": "Sebe' 2: Gökten ineni ve oraya yükseleni bilir. Bu bakışa göre mana iner, amel yükselir: ikisi aynı merdivenin iki yönüdür.",
+   "ayet": "34:2",
+   "birlikte": 2
+  },
+  {
+   "a": "qdm",
+   "b": "Axr",
+   "ad": "Takdîm ↔ Te'hîr",
+   "tur": "zıt",
+   "not": "Mukaddim ile Muahhir: öne alan ve geri bırakan. Kıyâme 13: İnsana o gün, önden gönderdiği ve geride bıraktığı haber verilir. Bir şeyin erken ya da geç gelmesi, mananın vaktiyle açığa çıkmasıdır.",
+   "ayet": "75:13",
+   "fa": "öne|önce|ileri|takdim",
+   "fb": "geri|ertele|gecik|tehir|bırak",
+   "birlikte": 7
+  },
+  {
+   "a": "bdA",
+   "b": "Ewd",
+   "ad": "İbdâ ↔ İâde (başlatmak ↔ geri döndürmek)",
+   "tur": "zıt",
+   "not": "Rûm 27: Yaratmayı başlatan, sonra onu iade eden O'dur (Mübdi'–Muîd). Her başlangıç bir dönüşün, her dönüş yeni bir başlangıcın tohumudur.",
+   "ayet": "30:27",
+   "fb": "dön|tekrar|iade|geri",
+   "birlikte": 7
+  },
+  {
+   "a": "jmE",
+   "b": "frq",
+   "ad": "Cem' ↔ Fark",
+   "tur": "zıt",
+   "not": "Sûfîlerin “cem' ve fark” dediği hâl: çoklukta birliği, birlikte çokluğu görmek. Biri olmadan diğeri eksik kalır.",
+   "ayet": "3:103",
+   "fa": "topla|bir araya|birleş|birlikte",
+   "fb": "ayır|ayrıl|ayrı|parça|fark",
+   "birlikte": 0
+  },
+  {
+   "a": "TwE",
+   "b": "krh",
+   "ad": "Tav' ↔ Kerh (isteyerek ↔ zorla)",
+   "tur": "zıt",
+   "not": "Fussilet 11: Göklere ve yere “İsteyerek ya da istemeyerek gelin” dedi; “İsteyerek geldik” dediler. Varlık ya isteyerek ya zorla, ama mutlaka O'na yönelir.",
+   "ayet": "41:11",
+   "birlikte": 6
+  },
+  {
+   "a": "Hbb",
+   "b": "krh",
+   "ad": "Sevmek ↔ Hoşlanmamak",
+   "tur": "zıt",
+   "not": "Bakara 216: Hoşlanmadığınız şey hakkınızda hayırlı, sevdiğiniz şey şerli olabilir. Bu bakışa göre hoşa gitmeyen hâl, bir mananın açığa çıktığı zemindir.",
+   "ayet": "2:216",
+   "birlikte": 3
+  },
+  {
+   "a": "pkr",
+   "b": "nsy",
+   "ad": "Zikir ↔ Nisyân",
+   "tur": "zıt",
+   "not": "Haşr 19: Allah'ı unutanlar gibi olmayın; Allah da onlara kendilerini unutturdu. Unutmak anmanın değerini öğretir; anan, anılır (Bakara 152).",
+   "ayet": "59:19",
+   "fa": "(^| )an|anın|anma|anıl|hatırla|zikr|öğüt|düşün|ibret",
+   "birlikte": 10
+  },
+  {
+   "a": "pkr",
+   "b": "gfl",
+   "ad": "Zikir ↔ Gaflet",
+   "tur": "zıt",
+   "not": "A'râf 205: Rabbini içinden, yalvararak ve korkarak an; gafillerden olma. Bu bakışa göre zikir, bilinçle yapıldığında gafletin zıddıdır.",
+   "ayet": "7:205",
+   "fa": "(^| )an|anın|anma|anıl|hatırla|zikr|öğüt|düşün|ibret",
+   "birlikte": 2
+  },
+  {
+   "a": "rbb",
+   "b": "Ebd",
+   "ad": "Rab ↔ Kul",
+   "tur": "çift",
+   "not": "Rubûbiyet ile ubûdiyet karşılıklıdır: Rab terbiye eden, kul terbiye edilendir (etken–edilgen). Bu bakışa göre kulluk, isimlerin kul üzerinden açığa çıkmasına razı olmaktır.",
+   "ayet": "1:5",
+   "birlikte": 47
+  }
+ ]
+}
