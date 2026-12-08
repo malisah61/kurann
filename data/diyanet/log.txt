@@ -114,4 +114,4 @@ Sure 113 5
 Sure 114 6
 Örnek: [{'n': 1, 't': 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحٖیمِ', 'p': 1, 'j': 1, 's': False}, {'n': 2, 't': 'اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمٖینَۙ', 'p': 1, 'j': 1, 's': False}]
 Sure kaydı örneği: {"number": 1, "name_turkish": "Fâtiha", "name_arabic": "الْفَاتِحَةِ", "name_arabic_unicode": "الْفَاتِحَةِ", "name_transliteration": "Al-Fatihah", "revelation_place": "meccan", "revelation_order": 5, "ayah_count": 7, "first_page": 1, "first_printed_page": 1, "juz": 1, "besmele": false}
-Kelime kelime eşlenen ayet: 6189
+Kelime kelime eşlenen ayet: 6236 (birleşik/ayrık yazımlı: 397), eşlenemeyen: 0
