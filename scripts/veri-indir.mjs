@@ -122,7 +122,7 @@ async function asama2() {
   let okOrnek = false;
   for (const s of sureler) {
     const f = path.join(KOK, 'sure', s.id + '.json');
-    const sv = await oku(f, null); if (!sv || sv.okt) continue;
+    const sv = await oku(f, null); if (!sv || !sv.ayetler.length || sv.ayetler.every((a) => a.okt)) continue;
     if (sureDoldu()) throw new GunlukSinir('Süre doldu');
     const d = await akGetir(`/surahs/${s.id}?author=14`);
     const ayetler = d?.verses || [];
@@ -134,7 +134,6 @@ async function asama2() {
       const ok = v && (v.transcription || v.transcription_tr);
       if (ok) a.okt = ok;
     }
-    sv.okt = true;
     await yaz(f, sv);
     console.log(`[Açık Kuran] Sure ${s.id} okunuşu tamam`);
   }
