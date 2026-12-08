@@ -118,6 +118,27 @@ async function asama2() {
   const durum = await oku(durumF, { kelimeler: false, kokler: false, mealler: {} });
   const sureler = await oku(path.join(KOK, 'sureler.json'), []);
 
+  // 0) Ayetlerin Türkçe okunuşu (Latin harfleriyle) — sure başına tek istek
+  let okOrnek = false;
+  for (const s of sureler) {
+    const f = path.join(KOK, 'sure', s.id + '.json');
+    const sv = await oku(f, null); if (!sv || sv.okt) continue;
+    if (sureDoldu()) throw new GunlukSinir('Süre doldu');
+    const d = await akGetir(`/surahs/${s.id}?author=14`);
+    const ayetler = d?.verses || [];
+    if (!okOrnek && ayetler[0]) { console.log('Açık Kuran ayet örneği:', JSON.stringify(ayetler[0]).slice(0, 600)); okOrnek = true; }
+    if (!ayetler.length) continue;
+    const harita = new Map(ayetler.map((v) => [v.verse_number, v]));
+    for (const a of sv.ayetler) {
+      const v = harita.get(a.n);
+      const ok = v && (v.transcription || v.transcription_tr);
+      if (ok) a.okt = ok;
+    }
+    sv.okt = true;
+    await yaz(f, sv);
+    console.log(`[Açık Kuran] Sure ${s.id} okunuşu tamam`);
+  }
+
   // a) Türkçe kelime meali + kök
   if (!durum.kelimeler) {
     let ornekYazildi = false;
