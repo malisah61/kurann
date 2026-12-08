@@ -201,6 +201,7 @@ const veri = {
   },
   esma: () => hafiza('esma', () => json('data/esma.json')),
   zitlik: () => hafiza('zitlik', () => json('data/zitlik.json')),
+  kitap: (id) => hafiza('kitap:' + id, () => json(`data/kitaplar/${id}.json`)),
   yorumlar: () => hafiza('yorumlar', () => json('data/yorumlar.json').catch(() => ({}))),
   tefsir: (slug, s, a) => hafiza(`t:${slug}:${s}:${a}`, async () => {
     const d = await json(`${TEFSIR_CDN}/${slug}/${s}/${a}.json`);
@@ -250,6 +251,13 @@ async function yonlendir() {
   if (p[0] === 's' && +p[1] >= 1 && +p[1] <= 114) return sureGoster(+p[1], +p[2] || null, +p[3] || null);
   if (p[0] === 'temalar') return temaGoster(p[1] || 'k');
   if (p[0] === 'defter') return defterGoster();
+  if (p[0] === 'kitap') return kitapGoster(p[1] || KITAP_ID);
+  if (p[0] === 'sekme' && +p[2] >= 1 && +p[2] <= 114) {
+    await sureGoster(+p[2], +p[3] || null);
+    const a = gecerli && gecerli.sv.ayetler.find((x) => x.n === (+p[3] || 1));
+    if (a) ayetAc(a, p[1]);
+    return;
+  }
   if (p[0] === 'tefekkur' && +p[1] >= 1 && +p[1] <= 114) {
     await sureGoster(+p[1], +p[2] || null);
     const a = gecerli && gecerli.sv.ayetler.find((x) => x.n === (+p[2] || 1));
@@ -277,6 +285,7 @@ async function listeGoster() {
       <div class="devam ikincil" id="defterGit"><div style="font-size:22px">☾</div><div><small>Ayetler üzerine notların</small><b>Tefekkür defterim${Object.keys(defterAl()).length ? ` (${Object.keys(defterAl()).length})` : ''}</b></div></div>
     </div>
     <div class="devam ikincil" id="temaGit"><div style="font-size:24px">✧</div><div><small>Olay örgüleri ve benzetmeler</small><b>Kıssalar ve Meseller</b></div></div>
+    <div class="devam ikincil" id="kitapGit"><div style="font-size:22px">📖</div><div><small>Ahmed Hulûsi'nin kitabından yorumlar</small><b>Hz. Muhammed Neyi “Oku”du?</b></div></div>
     <div class="bolum-baslik">Sureler</div>
     <div class="sure-liste" id="sureListe"></div>
     <p class="dipbilgi">Arapça metin, Elmalılı ve Diyanet mealleri: <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a>. Türkçe kelime mealleri, kökler ve diğer mealler: <a href="https://acikkuran.com" target="_blank" rel="noopener">Açık Kuran</a> (CC BY-NC-SA 4.0).<br>
@@ -299,6 +308,7 @@ async function listeGoster() {
     if (e.key === 'Enter' && m) git(`#/s/${m[1]}/${m[2]}`);
   });
   $('#temaGit').onclick = () => git('#/temalar');
+  $('#kitapGit').onclick = () => git('#/kitap/' + KITAP_ID);
   $('#defterGit').onclick = () => git('#/defter');
   onbellekSureler = sureler;
   gununAyeti($('#gununAyeti'));
@@ -326,6 +336,7 @@ async function sureGoster(n, hedefAyet, bitisAyet) {
   } catch (e) { return hataGoster(e); }
   const temaD = await veri.temaDizini().catch(() => ({}));
   const yorumlar = await veri.yorumlar().catch(() => ({}));
+  const kitap = await veri.kitap(KITAP_ID).catch(() => null);
 
   const mushaf = !!ayar.mushaf;
   const s = sureler.find((x) => x.id === n) || { id: n, ad: 'Sure ' + n };
@@ -351,7 +362,7 @@ async function sureGoster(n, hedefAyet, bitisAyet) {
       <div class="ayet-kelimeler">${kelHtml}<span class="ayet-no">${a.n}</span></div>
       ${ayar.okunus ? `<div class="ayet-okunus">${h(a.okt ? okTemiz(a.okt) : a.okunus || '')}</div>` : ''}
       <div class="ayet-meal">${h(m.t || '')}</div>
-      ${(temaD[ref] || []).length || yorumBul(yorumlar, n, a.n) ? `<div class="tema-cipler">${(temaD[ref] || []).map((t) => `<button class="tema-cip" data-tm="${t.liste}:${t.i}">✧ ${t.tur}: ${h(t.b)}</button>`).join('')}${yorumBul(yorumlar, n, a.n) ? '<button class="tema-cip zitlik-cip" data-is="zitlik">⚖ Zıtlık yorumu</button>' : ''}</div>` : ''}
+      ${(temaD[ref] || []).length || yorumBul(yorumlar, n, a.n) || (kitap && yorumBul(kitap.ayetler, n, a.n)) ? `<div class="tema-cipler">${(temaD[ref] || []).map((t) => `<button class="tema-cip" data-tm="${t.liste}:${t.i}">✧ ${t.tur}: ${h(t.b)}</button>`).join('')}${yorumBul(yorumlar, n, a.n) ? '<button class="tema-cip zitlik-cip" data-is="zitlik">⚖ Zıtlık yorumu</button>' : ''}${kitap && yorumBul(kitap.ayetler, n, a.n) ? '<button class="tema-cip kitap-cip" data-is="kitap">📖 Neyi “Oku”du?</button>' : ''}</div>` : ''}
       <div class="ayet-alt">
         <button data-is="mealler">☰ Mealler</button>
         <button data-is="katman">◈ Katmanlar</button>
@@ -512,6 +523,7 @@ async function kelimeAc(ayet, i) {
   const turkceTurevler = duz(turkceTurev);
   const yerler = kok.yer || [];
   const zt = await zitlikKokKutusu(w.r, w).catch(() => '');
+  const kk = await kitapKavramKutusu(w).catch(() => '');
   alan.innerHTML = `
     <div class="kutu">
       <h3>Kök <span class="kok-ar">${h(kok.ar || w.ra || '')}</span> <span style="font-weight:400;color:var(--soluk)">${h(kok.okunus || kok.latin || '')}</span></h3>
@@ -527,6 +539,10 @@ async function kelimeAc(ayet, i) {
     ${yerler.length ? `<div class="kutu"><h3>Geçtiği ayetler (${yerler.length})</h3>
       <div class="yerler" id="kokYerler">${yerler.slice(0, 60).map((r) => `<button data-r="${r}">${r}</button>`).join('')}${yerler.length > 60 ? `<button id="dahaYer">+${yerler.length - 60} daha</button>` : ''}</div>
       <div class="kaynak">Bir ayete dokunun; o ayete gidilir.</div></div>` : ''}`;
+  if (kk) {
+    alan.insertAdjacentHTML('beforeend', kk);
+    alan.querySelectorAll('.kitap-kutu [data-kitap]').forEach((b) => (b.onclick = () => { panelKapat(); git('#/kitap/' + KITAP_ID); }));
+  }
   if (zt) {
     alan.insertAdjacentHTML('beforeend', zt);
     alan.querySelectorAll('.zitlik-kutu [data-r]').forEach((b) => (b.onclick = () => { const [s2, a2] = b.dataset.r.split(':'); panelKapat(); git(`#/s/${s2}/${a2}`); }));
@@ -553,6 +569,7 @@ async function ayetAc(ayet, sekme) {
       <button class="hap" data-s="tasavvuf">✦ Tasavvufî</button>
       <button class="hap" data-s="tefekkur">☾ Tefekkür</button>
       <button class="hap" data-s="zitlik">⚖ Zıtlık</button>
+      <button class="hap" data-s="kitap">📖 Kitap</button>
       <button class="hap" data-s="tefsir">❖ Tefsir</button>
     </div>
     <div id="sekmeIcerik"></div>`);
@@ -564,6 +581,7 @@ async function ayetAc(ayet, sekme) {
     else if (s === 'tasavvuf') tasavvufSekmesi(ayet);
     else if (s === 'tefekkur') tefekkurSekmesi(ayet);
     else if (s === 'zitlik') zitlikSekmesi(ayet);
+    else if (s === 'kitap') kitapSekmesi(ayet);
     else tefsirSekmesi(ayet);
   };
   sekmeler.onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) sec(b.dataset.s); };
@@ -1111,6 +1129,73 @@ async function zitlikSekmesi(ayet) {
   yer.querySelectorAll('[data-r]').forEach((b) => (b.onclick = () => { const [s2, a2] = b.dataset.r.split(':'); panelKapat(); git(`#/s/${s2}/${a2}`); }));
 }
 
+/* ---------- kitaplar: Ahmed Hulûsi, Hz. Muhammed Neyi “Oku”du? ---------- */
+const KITAP_ID = 'hulusi-oku';
+const kavramUyar = (w, kv) => !!w && !!w.r && (kv.r || []).includes(w.r) && (!kv.f || rx(kv.f).test(w.t || ''));
+const sayfaYaz = (s) => (s && s.length ? `Kitap s. ${s.join(', ')}` : '');
+const kitapEtiket = (k) => `<div class="kitap-etiket">📖 <b>${h(k.yazar)}, ${h(k.ad)}</b><br><span>Kitaptaki meal cümleleri olduğu gibi aktarılır; “Kitaba göre” bölümleri kitabın açıklamalarının Claude tarafından yazılmış özetleridir. Bu yorumlar yazarın kendi görüşleridir; klasik tefsirlerle her noktada örtüşmez.</span></div>`;
+
+async function kitapKavramKutusu(w) {
+  const k = await veri.kitap(KITAP_ID);
+  const kv = (k.kavramlar || []).filter((x) => kavramUyar(w, x));
+  if (!kv.length) return '';
+  return `<div class="kutu kitap-kutu"><h3>📖 Kitapta bu kavram</h3>
+    ${kv.map((x) => `<div class="zit-cift"><b>${h(x.ad)}</b><div class="katman-mana">${h(x.o)}</div><div class="zc-t">${sayfaYaz(x.s)}</div></div>`).join('')}
+    <p class="kaynak" style="margin-bottom:0">${h(k.yazar)}, <i>${h(k.ad)}</i> kitabındaki açıklamanın özeti. <button class="hap kucuk-hap" data-kitap="1">Kitabın özeti →</button></p></div>`;
+}
+
+async function kitapSekmesi(ayet) {
+  const yer = $('#sekmeIcerik');
+  yer.innerHTML = '<div class="yukleniyor">Yükleniyor…</div>';
+  const n = gecerli.s.id, ref = `${n}:${ayet.n}`;
+  let k;
+  try { k = await veri.kitap(KITAP_ID); } catch { if ($('#sekmeIcerik') === yer) yer.innerHTML = '<div class="kaynak">Kitap verisi yüklenemedi; bağlantıyı kontrol edin.</div>'; return; }
+  if ($('#sekmeIcerik') !== yer) return;
+  const g = yorumBul(k.ayetler, n, ayet.n);
+  const kv = (k.kavramlar || []).filter((x) => (ayet.kelimeler || []).some((w) => kavramUyar(w, x)));
+  yer.innerHTML = `
+    ${kitapEtiket(k)}
+    ${g ? `<div class="kutu"><h3>Bu ayet kitapta${g.ref !== ref ? ` <span class="zc-t" style="font-weight:400;letter-spacing:0">(${h(sureAdiKisa(g.ref))})</span>` : ''}</h3>
+      ${g.m ? `<div class="kg-baslik">${g.k ? h(g.k) : 'Kitaptaki meal'}</div><blockquote class="kitap-meal">${h(g.m)}</blockquote>${g.ms ? `<div class="zc-t">Kitap s. ${g.ms}</div>` : ''}` : ''}
+      <div class="kg-baslik" style="margin-top:10px">Kitaba göre</div>
+      <p class="yorum-metin">${h(g.y)}</p>
+      <div class="zc-t">${sayfaYaz(g.s)}</div></div>`
+    : `<div class="kaynak">Bu ayet kitapta ayrıca ele alınmıyor.${kv.length ? ' Ayette geçen ve kitapta açıklanan kavramlar aşağıda.' : ''}</div>`}
+    ${kv.length ? `<div class="kutu"><h3>Ayette geçen kavramlar</h3>
+      ${kv.map((x) => {
+        const ws = (ayet.kelimeler || []).filter((w) => kavramUyar(w, x));
+        return `<div class="zit-cift"><b>${h(x.ad)}</b> <span class="zc-t">${ws.map((w) => `<i>${h(w.o || '')}</i> “${h(w.t || '')}”`).join(', ')}</span><div class="katman-mana">${h(x.o)}</div><div class="zc-t">${sayfaYaz(x.s)}</div></div>`;
+      }).join('')}</div>` : ''}
+    <button class="hap" id="kitapSayfa" style="margin-top:4px">Kitabın özeti ve ele aldığı bütün ayetler →</button>`;
+  $('#kitapSayfa').onclick = () => { panelKapat(); git('#/kitap/' + KITAP_ID); };
+}
+
+async function kitapGoster(id) {
+  $('#baslik').textContent = 'Kitaplar';
+  const ana = $('#ana'); ana.onclick = null;
+  ana.innerHTML = '<div class="yukleniyor">Yükleniyor…</div>';
+  let k; try { k = await veri.kitap(id); } catch (e) { return hataGoster(e); }
+  const sureler = await veri.sureler();
+  const sad = (s) => (sureler.find((x) => x.id === +s) || {}).ad || s;
+  const sirali = Object.entries(k.ayetler).sort(([a], [b]) => { const [s1, a1] = a.split(/[:-]/).map(Number), [s2, a2] = b.split(/[:-]/).map(Number); return s1 - s2 || a1 - a2; });
+  ana.innerHTML = `
+    <div class="kitap-ust"><div class="kitap-ad">${h(k.ad)}</div><div class="kitap-yazar">${h(k.yazar)} · <a href="${h(k.site)}" target="_blank" rel="noopener">${h(k.site.replace(/^https?:\/\//, ''))}</a></div></div>
+    <p class="kaynak">${h(k.telif)}</p>
+    <p class="kaynak">${h(k.aciklama)}</p>
+    <div class="bolum-baslik">Kitabın özeti <span class="zc-t" style="text-transform:none;letter-spacing:0">(Claude'un özeti)</span></div>
+    <div class="tema-kart">${k.ozet.map((p) => `<p class="yorum-metin" style="margin:0 0 10px">${h(p)}</p>`).join('')}</div>
+    <div class="bolum-baslik">Kavramlar</div>
+    ${k.kavramlar.map((x) => `<details class="tema-kart kavram"><summary><b>${h(x.ad)}</b></summary><p class="yorum-metin" style="margin:6px 0 4px">${h(x.o)}</p><small>${sayfaYaz(x.s)}</small></details>`).join('')}
+    <div class="bolum-baslik">Kitabın ele aldığı ayetler (${sirali.length})</div>
+    ${sirali.map(([r, g]) => { const [s, a] = r.split(':'); return `<button class="tema-kart kitap-ayet" data-r="${r}"><b>${h(sad(s))} ${a}</b><small>${h(g.y.length > 150 ? g.y.slice(0, 150) + '…' : g.y)}</small></button>`; }).join('')}`;
+  ana.onclick = (e) => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    const [s, ar] = b.dataset.r.split(':');
+    git(`#/sekme/kitap/${s}/${ar.split('-')[0]}`);
+  };
+  window.scrollTo(0, 0);
+}
+
 /* ---------- günün ayeti ---------- */
 async function gununAyeti(kap) {
   const gun = Math.floor((Date.now() + 3 * 36e5) / 864e5);
@@ -1237,6 +1322,8 @@ async function ayarAc() {
       • Tasavvufî tefsirler: Kuşeyrî, Tüsterî, Kâşânî, Meybüdî (İngilizce tercümeler, altafsir.com — Royal Aal al-Bayt Institute), Âlûsî (Arapça).<br>
       • Tefsirler: el-Muhtasar, İbn Kesîr, Sa'dî (Türkçe).<br>
       • Okunuş: Açık Kuran (ayet ve kelime okunuşları).<br>
+      • Arapça metin: Diyanet (Türkiye) mushaf yazımı (alperenugus/Kuran, CC BY 4.0), SIL Scheherazade New yazı tipiyle; şeddeli esre Türkiye mushaflarındaki gibi harfin altında.<br>
+      • 📖 Kitap sekmesi: Ahmed Hulûsi, <i>Hz. Muhammed Neyi “Oku”du?</i> (eser, telif hakkı olmadığını ve aslına sadık kalmak kaydıyla çoğaltılabileceğini belirtir). Meal cümleleri kitaptan olduğu gibi; açıklamalar Claude'un özetidir.<br>
       • <b>Zıtlık</b> sekmesindeki yorumlar, kök okumaları ve zıt çift notları, “her şey zıttıyla bilinir” düşünce yapısına göre <b>yapay zekâ (Claude)</b> ile yazılmıştır; klasik tefsir değildir ve her yerde böyle etiketlenir. Diğer sekmelerde yapay zekâ ile üretilmiş dinî yorum yoktur; makine çevirisi yalnızca istenirse ve etiketli gösterilir.</div></div>`);
   $('#aMeal').onchange = (e) => { ayar.meal = e.target.value; ayarKaydet(); onbellek.delete('sure' + (gecerli?.s.id)); bildir('Meal değişti'); if (gecerli) sureGoster(gecerli.s.id, sonGorunen()); };
   $('#aYazi').onchange = (e) => { ayar.yazi = e.target.value; ayarKaydet(); if (gecerli) sureGoster(gecerli.s.id, sonGorunen()); };

@@ -3,7 +3,7 @@
 Kelimeye dokunduğunuzda o kelimenin anlamını, kökünü, kökün birden çok lügat manasını ve Kur'an'da geçtiği yerleri; ayete dokunduğunuzda farklı mealleri ve klasik sûfî müfessirlerin işârî yorumlarını gösteren Kur'an uygulaması. Web'de ve Android'de çalışır.
 
 ## Özellikler
-- **114 sure**, varsayılan olarak **Latin harfli okunuş** (her kelimenin altında Türkçe anlamı); ayarlardan Arapça metne (Diyanet, Türkiye imlâsı ya da Medine mushafı) geçilebilir. Mealsiz mushaf görünümü de okunuşla çalışır.
+- **114 sure**, varsayılan olarak **Diyanet (Türkiye) mushafı yazımıyla Arapça** metin; her kelimenin altında Latin harfli okunuşu ve Türkçe anlamı. Ayarlardan yalnız okunuşa, Türkiye imlâsına (Amiri) ya da Medine mushafına geçilebilir. Mealsiz mushaf görünümü sayfa düzeniyle.
 - **Kelime paneli:** Türkçe/İngilizce karşılık, kök (Arapça + okunuş), kökün lügat manaları (madde madde), bu kökten türeyen kelimeler ve sayıları, kökün geçtiği tüm ayetler (dokununca o ayete gider)
 - **Mealler:** Elmalılı, Diyanet ve Açık Kuran'daki diğer Türkçe mealler yan yana, dipnotlarıyla
 - **Tasavvufî yorumlar (kaynaklı), dört katmanda:**
@@ -13,6 +13,8 @@ Kelimeye dokunduğunuzda o kelimenin anlamını, kökünü, kökün birden çok 
   - *Osmanlı ve son dönem:* İsmâil Hakkı Bursevî (*Rûhu'l-Beyân*), İbn Acîbe (*el-Bahrü'l-Medîd*), Âlûsî, Nîsâbûrî (te'vîl bölümleri)
   - Arapça asıl metinler; işaret bölümleri vurgulanır, istenirse etiketli makine çevirisiyle Türkçeye çevrilir.
 - **Tefekkür:** her ayet için tefekkür soruları (kök manalarından ve ayetteki İlâhî isimlerden üretilen), kelimelerin derinliği, ehl-i işaretten bir bölüm, *Tedebbür ve Amel*, kişisel **tefekkür defteri**; ana sayfada **günün ayeti**
+- **Türkiye mushafı yazımı:** Diyanet metni 6.236 ayetin hepsinde kelime kelime eşlenir (Türkiye mushafında birleşik ya da ayrı yazılan kelimeler — ذُوالْفَضْلِ, یَٓا اَیُّهَا — dahil; `scripts/diyanet-hizala.py`, `scripts/hizalama.py`). SIL Scheherazade New'in tam sürümü kullanılır; `cv62=1` ile şeddeli esre harfin altına konur; imâle, işmâm, teshîl, sekte, nûn-u ıvaz ve Secâvendî vakıf işaretleri kendi glifleriyle gösterilir.
+- **📖 Kitap:** Ahmed Hulûsi, *Hz. Muhammed Neyi “Oku”du?* — kitabın ele aldığı 62 ayet/ayet grubu (Alak 1-5, Besmele, Fâtiha, Bakara 1-5 ve kitapta geçen diğer ayetler) için kitaptaki meal cümleleri (olduğu gibi) ve açıklamaların özeti, 21 kavram (Oku, Rab, Esmâ, Hamd, Din, Kulluk, Hidâyet, Gayb...), kitabın özeti sayfası (`data/kitaplar/`). Eser, telif hakkı olmadığını ve aslına sadık kalmak kaydıyla çoğaltılabileceğini belirtir.
 - **Zıtlık** (⚖): “Allah'ın zâtı hariç her şey zıttıyla, çift olarak yaratılmıştır; isimler kulda zıtlarıyla açığa çıkar” düşünce yapısına göre katman:
   - 54 ayet/ayet grubu için yazılmış yorumlar ve kök manalarından yeni okumalar (`data/yorumlar.json`)
   - 80 zıt kök çifti (nûr–zulmet, hayat–ölüm, kabz–bast, sabır–feryat...) ve ayette, yakın ayetlerde ya da tek tarafıyla geçtiği yerler (`scripts/zitlik-kur.py` → `data/zitlik.json`)

@@ -1,0 +1,831 @@
+{
+ "id": "hulusi-oku",
+ "ad": "Hz. Muhammed Neyi “Oku”du?",
+ "yazar": "Ahmed Hulûsi",
+ "site": "https://www.ahmedhulusi.org",
+ "telif": "Kitap, “Tüm eserlerimiz gibi, bu kitabın da telif hakkı yoktur. Bu kitap orijinaline sadık kalmak kaydıyla herkes tarafından basılabilir, çoğaltılabilir, yayımlanabilir ve tercüme edilebilir.” notunu taşır.",
+ "aciklama": "“Kitaptaki meal” bölümleri kitaptan olduğu gibi aktarılmıştır (büyük harfler ve parantez içi açıklamalar kitaptaki gibidir). “Kitaba göre” bölümleri ise kitabın ilgili sayfalarındaki açıklamaların Claude tarafından yazılmış kısa özetleridir; ayrıntı için belirtilen sayfalara bakın. Sayfa numaraları PDF baskısına göredir.",
+ "ozet": [
+  "Kitabın sorusu başlığında: Okuma yazma bilmeyen (ümmî) Hz. Muhammed'e Cibrîl “Oku!” dediğinde ne okundu? Yazara göre ortada okunacak yazılı bir metin yoktu; “okumak”, kişinin özünde Rab ismiyle işaret edilen Esmâ mânâlarını ve evrendeki işleyişi (Sünnetullâh) idrak etmektir.",
+  "Alak 1-5 bu bakışla okunur: “Rabbinin ismiyle oku”, okumanın kişinin kendi Esmâ bileşimi (Rubûbiyet) yönünden yapılmasıdır; Cibrîl'in “sıkması” beyne gelen yüksek frekanslı etkilerin açtığı yeni kapasite, “kalem” bilgiyi beyne yazan kozmik/melekî güç, “alak” ise genetik bilgiyi taşıyan hücre topluluğu olarak açıklanır.",
+  "Kitabın temel kavramlarından biri, Allah'ın dışarıda ya da gökte duran bir “tanrı” olmadığıdır: Allah ismi parça kavramını kabul etmez; kelime-i tevhid “tanrı kavramı yoktur, yalnız Allah ismiyle işaret edilen vardır” diye anlaşılır. Şirk, Allah yanı sıra bir tanrı varsaymaktır ve kişinin kendine yaptığı en büyük zulümdür.",
+  "Her varlık Allah'ın isimlerinin anlamlarının bir bileşimi olarak var olur ve yaratılış programı (fıtrat) doğrultusunda fiil ortaya koyar (İsrâ 84). Bu yüzden her şey zaten kulluk ve tesbih hâlindedir; bilinçli kulluk, bunu idrak ederek yaşamaktır. Din tektir: İslâm, her şeyin Allah'ın sistemine teslim olmuşluğudur.",
+  "Kitabın ikinci yarısı Besmele, Fâtiha ve Bakara 1-5'i bu anlayışla açıklar: Besmele gerçek fâilin O olduğunu idrak etmek, hamdı gerçekte Allah'ın yapması, “din günü”nün her an yaşanması, kulluk, hidâyet, takvâ (korunmak), gayb, namaz (mi'râc), infak ve âhirete kesin idrakle (ikân) inanmak.",
+  "Yazar ayrıca beynin algıladığı evren, boyutlar, melek ve cin, ruhun beyin tarafından üretilmesi ve ölümden sonra dünyaya dönüşün (reenkarnasyon) olmadığı gibi konulara da yer verir. Bu görüşler yazarın kendi yorumlarıdır; klasik tefsirlerle her noktada örtüşmez."
+ ],
+ "kavramlar": [
+  {
+   "id": "oku",
+   "ad": "Oku (İkra')",
+   "r": [
+    "qrA"
+   ],
+   "s": [
+    63,
+    77,
+    79,
+    89
+   ],
+   "o": "Kitaba göre “Oku!” emri yazılı bir metni okumak değil; kişinin özündeki, Rab ismiyle işaret edilen Esmâ mânâlarını ve evrendeki işleyişi (Sünnetullâh) idrak etmektir. Hz. Muhammed'in “Ben okuyabilenlerden değilim” cevabı, bu okumanın o an henüz açılmamış olduğuna yorumlanır."
+  },
+  {
+   "id": "ummi",
+   "ad": "Ümmî",
+   "r": [
+    "Amm"
+   ],
+   "f": "ümm|ummi",
+   "s": [
+    37
+   ],
+   "o": "Kitaba göre ümmî, yalnız okuma yazma bilmeyen değil; Tevrat ve İncil gibi önceki kitapları okumamış, Ehl-i Kitap'tan olmayan kişidir (A'râf 158, Âl-i İmrân 20, Ankebût 48)."
+  },
+  {
+   "id": "rab",
+   "ad": "Rab ve Rubûbiyet",
+   "r": [
+    "rbb"
+   ],
+   "s": [
+    85,
+    86,
+    135,
+    136
+   ],
+   "o": "Rab, her birimi yaratılış amacına göre adım adım kemâline ulaştıran “terbiye” özelliğidir. Her şey Esmâ'nın bir bileşimi olarak kendi Rabbi doğrultusunda var olur; “Bismi Rabbik”, okumanın bu Rubûbiyet yönünden yapılmasıdır (Hûd 56)."
+  },
+  {
+   "id": "esma",
+   "ad": "Esmâ (isimler)",
+   "r": [
+    "smw"
+   ],
+   "f": "ad[ıi]|isim|esma",
+   "s": [
+    65,
+    80,
+    82,
+    195
+   ],
+   "o": "Her varlık, Allah'ın isimlerinin anlamlarının belli bir bileşimi (terkip) olarak var olur. Âdem'e “bütün isimlerin öğretilmesi” (Bakara 31), bu anlamların insanın yapısına programlanması olarak okunur."
+  },
+  {
+   "id": "allah",
+   "ad": "Allah ve “tanrı” kavramı",
+   "r": [
+    "Alh"
+   ],
+   "s": [
+    53,
+    55,
+    57,
+    59
+   ],
+   "o": "Allah, dışarıda ya da gökte duran bir tanrı değildir; Allah ismi parça (cüz) kavramını kabul etmez (Zuhruf 15). Kelime-i tevhid, “tanrı kavramı yoktur, yalnız Allah ismiyle işaret edilen vardır” diye anlaşılır."
+  },
+  {
+   "id": "sirk",
+   "ad": "Şirk",
+   "r": [
+    "$rk"
+   ],
+   "s": [
+    57,
+    180
+   ],
+   "o": "Şirk, sonsuz ve sınırsız olan Allah'ın yanı sıra bir tanrı kabullenmektir; kişinin vahdet idrakinden kendini mahrum etmesi ve nefsine yaptığı en büyük zulümdür (Lokmân 13). Fâtiha'daki “gazaba uğrayanlar” bu anlayışla açıklanır."
+  },
+  {
+   "id": "kalem",
+   "ad": "Kalem",
+   "r": [
+    "qlm"
+   ],
+   "s": [
+    79,
+    80,
+    82
+   ],
+   "o": "Kitapta kalem, bilgiyi beyne yazan kozmik/melekî güç olarak açıklanır; Fahreddin Râzî'nin “kalem akıldır” sözü ve “Allah'ın ilk yarattığı kalemdir” rivayeti anılır."
+  },
+  {
+   "id": "alak",
+   "ad": "Alak",
+   "r": [
+    "Elq"
+   ],
+   "s": [
+    81,
+    82
+   ],
+   "o": "Kitap “alak”ı genetik bilgileri taşıyan hücre topluluğu olarak okur: Esmâ mânâlarının kemâlâtı, genetik aktarımla insana ulaşır."
+  },
+  {
+   "id": "melek",
+   "ad": "Melek",
+   "r": [
+    "mlk"
+   ],
+   "f": "melek",
+   "s": [
+    67,
+    88,
+    144
+   ],
+   "o": "Kitaba göre melekler, Esmâ mânâlarının açığa çıktığı bilinçli nûr yapılarıdır; evrenin farklı boyutlarındaki bilinçli varlıklar din terminolojisinde “melek” kelimesiyle anılır."
+  },
+  {
+   "id": "ruh",
+   "ad": "Ruh",
+   "r": [
+    "rwH"
+   ],
+   "f": "ruh|can",
+   "s": [
+    67,
+    71
+   ],
+   "o": "Kitapta ruh, beynin ürettiği ışınsal (holografik) beden olarak açıklanır; ölümden sonra dünyaya geri dönüş (reenkarnasyon) olmadığı Mü'minûn 99-100 ile anlatılır."
+  },
+  {
+   "id": "hamd",
+   "ad": "Hamd",
+   "r": [
+    "Hmd"
+   ],
+   "s": [
+    129,
+    131,
+    133
+   ],
+   "o": "Hamd, bir şeyi gerçek değeriyle değerlendirmektir. Yaratılmış bir birim kendi düzeyinin üstündekini değerlendiremeyeceği için gerçek hamdı ancak Allah yapar; kulun hamdı, kendi acizliğini fark etmektir."
+  },
+  {
+   "id": "din",
+   "ad": "Din ve din günü",
+   "r": [
+    "dyn"
+   ],
+   "f": "din|ceza|hesap|karşılık",
+   "s": [
+    91,
+    149,
+    150,
+    215
+   ],
+   "o": "Din hem karşılık hem sistem/düzen demektir. Allah katında din İslâm'dır: her şeyin Sünnetullâh'a teslim olmuşluğu. “Din günü” yalnız gelecekte değil her an yaşanır; her fiilin sonucu kişiye döner."
+  },
+  {
+   "id": "kulluk",
+   "ad": "Kulluk",
+   "r": [
+    "Ebd"
+   ],
+   "s": [
+    155,
+    156,
+    157,
+    159
+   ],
+   "o": "Her şey yapısındaki Esmâ anlamlarını açığa çıkararak zaten kulluk hâlindedir (İsrâ 23, Zâriyât 56). Bilinçli kulluk, bu gerçeği idrak ederek yaşamaktır."
+  },
+  {
+   "id": "hidayet",
+   "ad": "Hidâyet",
+   "r": [
+    "hdy"
+   ],
+   "s": [
+    165,
+    170,
+    171,
+    178
+   ],
+   "o": "Hidâyet, hakikate yönelmektir: dışarıdan beyni ve bilinci etkileyen tesirlerle ya da içten, kişinin yapısındaki bilginin açığa çıkmasıyla oluşur. Kitapta bu tesirler “emrin gökten yere inmesi” ayetleriyle ilişkilendirilir."
+  },
+  {
+   "id": "takva",
+   "ad": "Takvâ / müttekî",
+   "r": [
+    "wqy"
+   ],
+   "s": [
+    181,
+    189,
+    191
+   ],
+   "o": "Müttekî, kendini Sünnetullâh'ın sonuçlarına karşı korumak isteyendir. Kitap korunmayı, gerçeğin bilgisine dayanan bilinçli bir tercih olarak anlatır."
+  },
+  {
+   "id": "gayb",
+   "ad": "Gayb",
+   "r": [
+    "gyb"
+   ],
+   "s": [
+    195,
+    197
+   ],
+   "o": "Gayb, algılanamayan boyuttur; özellikle nefsin, Allah'ın isimlerinin anlamlarından oluşan bir bileşim olduğu hakikatidir."
+  },
+  {
+   "id": "salat",
+   "ad": "Salât (namaz)",
+   "r": [
+    "Slw"
+   ],
+   "s": [
+    160,
+    201,
+    202
+   ],
+   "o": "Namaz, kılınmasının yanı sıra okunanların anlamını yaşamaktır; iman edenin mi'râcıdır. Mâûn 4-5'teki uyarı, anlamından habersiz kılınan namaz içindir."
+  },
+  {
+   "id": "infak",
+   "ad": "İnfak",
+   "r": [
+    "nfq"
+   ],
+   "f": "infak|harca|ver|bağış|sadaka",
+   "s": [
+    211
+   ],
+   "o": "İnfakın iki derecesi anlatılır: verilen rızıktan başkalarıyla paylaşmak ve “birr”: sevdiğin şeyi karşılıksız vermek (Âl-i İmrân 92)."
+  },
+  {
+   "id": "ikan",
+   "ad": "Yakîn ve ikân",
+   "r": [
+    "yqn"
+   ],
+   "s": [
+    84,
+    219
+   ],
+   "o": "Kitaba göre “yakîn” yalnız ölüm değildir; kesin idrak demektir ve ölüm onun türlerinden yalnızca biridir (Hicr 99). Âhirete ikân, ölüm ötesi süreçleri kesin idrakle kabullenmektir."
+  },
+  {
+   "id": "fitrat",
+   "ad": "Fâtır ve fıtrat",
+   "r": [
+    "fTr"
+   ],
+   "f": "yarat|fıtrat|fatır|yoktan",
+   "s": [
+    47,
+    48,
+    49
+   ],
+   "o": "Fâtır, her birimi yaratılış amacına göre programlayarak var edendir; fıtrat dini, bu yaratılış programıyla uyum içinde yaşamaktır (Rûm 30)."
+  },
+  {
+   "id": "hanif",
+   "ad": "Hanîf",
+   "r": [
+    "Hnf"
+   ],
+   "s": [
+    45,
+    46,
+    51
+   ],
+   "o": "Hanîf, putlara da gökteki bir tanrıya da tapmayan; bilincini (vech) her şeyi yaratış amacına göre programlayan Fâtır'a yöneltendir (En'âm 79)."
+  }
+ ],
+ "ayetler": {
+  "96:1-5": {
+   "y": "Kitabın ana tezi bu ayetlere dayanır: ümmî olan Hz. Muhammed'e “Oku!” denmesi yazılı bir metni okumak değildir. “Rabbinin ismiyle oku”, kişinin özünü oluşturan, Rab ismiyle işaret edilen Esmâ mânâlarını, yani kendi hakikatini ve sistemi okumaktır. Cibrîl'in “sıkması”, beyne gelen yüksek frekanslı etkilerin açtığı yeni kapasite; “alak” genetik bilgiyi taşıyan hücre topluluğu; “kalem” bilgiyi beyne yazan kozmik güç olarak açıklanır. “İnsana bilmediğini öğretti” ifadesi, Bakara 31 ile birlikte, bilinmeyenin insanın yapısında ortaya çıkarılması diye anlaşılır.",
+   "s": [
+    63,
+    77,
+    79,
+    81,
+    82,
+    85
+   ],
+   "m": "− Oku! Rabbin ismiyle işaret edilen anlamlar, mânâ boyutunda yapını teşkil ederek halkoldun... Ve bu mânâ boyutundaki kemâlât, genetik intikâl ile sana da ulaşmıştır! Oku!.. Rabbin Ekremdir, yani sonsuz mânâ zenginliğine sahiptir; ki o sebeple kozmik kalemle beynine o mânâları yazmıştır... İnsanın bilmediklerini, yapısında ortaya çıkartmıştır...",
+   "ms": 82
+  },
+  "1:1": {
+   "y": "Kitaba göre besmele, bir işe Allah'ın Rahmân ve Rahîm isimlerinin açığa çıkışı olarak başlamayı ifade eder: iş kulun benliğiyle değil O'nun isimleriyle olur. Enfâl 17 (“Attığında sen atmadın”), Sâffât 96 ve İnsan 30 bu bakışla okunur: gerçek fâil O'dur. Besmele bu yüzden yalnız söylenen değil, idrak edilip yaşanan bir hâldir.",
+   "s": [
+    123,
+    125,
+    126,
+    127
+   ],
+   "m": "Rahmân ve Rahıym olan ALLÂH’ın özellikleri ve kudreti ile, hikmetinin eseri olarak, O’nun namına bu işe başlıyorum! Farkında ve idrakındayım ki Gerçek fâil O’dur! O istemiş olduğu için benden bu fiil çıkmaktadır!",
+   "ms": 126,
+   "k": "Kitaptaki ifade"
+  },
+  "1:2": {
+   "y": "Kitaba göre hamd, bir şeyi gerçek değeriyle değerlendirip övmektir. Yaratılmış bir birim kendi düzeyinin üstündekini değerlendiremeyeceği için gerçek hamdı ancak Allah yapar; kulun hamdı, acizliğini ve “hiç”liğini fark etmektir. Rab, her birimi yaratılış amacına göre kemâline ulaştıran terbiye özelliğidir (Hûd 56); âlem ise her bilinçli birimin algıladığı kendi dünyasıdır.",
+   "s": [
+    129,
+    131,
+    133,
+    135,
+    136
+   ],
+   "m": "HAMD ancak ve sadece ALLÂH’a aittir!.. HAMD işlevini yerine getirmek ancak ve sadece ALLÂH’a mahsustur!..",
+   "ms": 131,
+   "k": "Kitaptaki ifade"
+  },
+  "1:3": {
+   "y": "Kitapta Rahmân, mutlak rahmet sahibi olarak bütün mânâları kendi varlığından meydana getiren; rahmet ise zâtî ve sıfatî, genel (âmme) ve özel (hâssa) olarak ayrılır. “Cehennem rahmettir” bölümüne göre yanma, insanı gerçeğe uymayan şartlanmalardan ve kabullerden arındıran bir rahmet mekanizmasıdır; kişi, kabullerine ters düşen olaylar karşısında azap duyar. Özel rahmet ise Allah'ın kendine seçtiği kullarına ihsanıdır (Şûrâ 13, Enbiyâ 23).",
+   "s": [
+    139,
+    141,
+    143,
+    144,
+    146
+   ]
+  },
+  "1:4": {
+   "y": "Din kelimesi hem karşılık hem itaat ve sistem anlamındadır. Kitaba göre “din günü” yalnız gelecekteki kıyamet değil, her an yaşanır: her düşünce ve fiilin sonucu Sünnetullâh gereği kişiye döner. Mâûn 1'deki “dini yalanlayan” da Sünnetullâh'ı yalanlayan olarak okunur.",
+   "s": [
+    149,
+    150,
+    151
+   ]
+  },
+  "1:5": {
+   "y": "Kitaba göre her şey, yapısındaki Esmâ anlamlarını açığa çıkararak zaten Allah'a kulluk hâlindedir (İsrâ 23, İsrâ 44, Rûm 26). Zâriyât 56'daki “kulluk etsinler”, Esmâ özelliklerini açığa çıkarmak olarak anlaşılır. Bilinçli kulluk ise bunu idrak ederek yaşamaktır; var olmayı sürdürmek için yardım da ancak O'ndan beklenir.",
+   "s": [
+    155,
+    156,
+    157,
+    159
+   ]
+  },
+  "1:6": {
+   "y": "Kitapta hidâyet, hakikate yönelmek olarak anlatılır: dışarıdan beyni ve bilinci etkileyen tesirlerle ya da içten, beyindeki bilginin açığa çıkmasıyla oluşur. Secde 5, Talâk 12 ve İnfitâr 7-8 bu bağlamda anılır: “emir” gökten yere iner. Doğru yol, kişinin yaratılış programıyla uyumlu yoldur (İsrâ 84).",
+   "s": [
+    165,
+    170,
+    171,
+    174,
+    178
+   ]
+  },
+  "1:7": {
+   "y": "Kitaba göre “gazaba uğrayanlar”, sonsuz ve sınırsız olan Allah'ın yanı sıra bir tanrı kabullenenlerdir: şirk kişinin nefsine yaptığı en büyük zulümdür ve gazabı doğurur. Nimet verilenlerin yolu ise kişiyi Rabbine kulluğunun bilincine kavuşturan, Rahmân'ın rahmetiyle oluşan yoldur.",
+   "s": [
+    179,
+    180
+   ]
+  },
+  "2:1": {
+   "y": "Kitap, sûre başlarındaki harflerin Allah'ın isimlerine işaret ettiği görüşünü aktarır: İbn Abbâs'a göre Elif “Ahad, Evvel” gibi isimlere, Lâm “Latîf”e, Mîm “Melik, Mâlik, Mecîd, Mennân” gibi isimlere işaret eder. Yazarın kendi yorumunda Elif Ahad ismine, Lâm Latîf yönünden Ulûhiyet'e, Mîm Hakikat-i Muhammediyye'ye işaret eder.",
+   "s": [
+    187,
+    188
+   ],
+   "m": "Eliif, Lâââm, Miiim.",
+   "ms": 184
+  },
+  "2:2": {
+   "y": "Kitaba göre “o Kitap”, yazılı bir metinden önce Hakikat ve Sünnetullâh bilgisidir: evrensel sistemin kendisi. Müttekîler, kendilerini bu sistemin sonuçlarından korumak isteyenlerdir; takvâ bu bilinçli korunmadır.",
+   "s": [
+    183,
+    184,
+    189,
+    191
+   ],
+   "m": "Hakkında şüphe edilmesi mümkün olmayan o Hakikat ve Sünnetullâh BİLGİsi (KİTAP), korunmak isteyenlere gerçeği idrak etme kaynağıdır.",
+   "ms": 192
+  },
+  "2:3": {
+   "y": "Gayb, algılanamayan boyut ve özellikle nefsin Esmâ bileşimi olarak var olduğu hakikattir. Salâtı ikame, namazı kılmanın yanı sıra anlamını yaşamaktır; namaz iman edenin mi'râcıdır. İnfak, verilen maddi ve manevi rızkı karşılıksız paylaşmaktır; ikinci derecesi “birr”, sevilen şeyi vermektir (Âl-i İmrân 92).",
+   "s": [
+    195,
+    197,
+    201,
+    202,
+    211
+   ],
+   "m": "İşte onlar gayblarındaki (algılayamadıkları) hakikate (Nefslerinin Allâh Esmâ’sının anlamlarının bir terkip - bileşimi şeklinde meydana geldiğine) iman ederler, salâtı ikame ederler (fiilen edâ yanı sıra anlamını yaşarlar) ve kendilerine verdiğimiz maddi - manevî yaşam gıdasından Allâh adına karşılıksız paylaşırlar.",
+   "ms": 184
+  },
+  "2:4": {
+   "y": "Kitaba göre din tektir; “dinler” değil din vardır: İslâm, her şeyin Allah'ın sistemine teslim olmuşluğudur (Âl-i İmrân 19, 85). Önceki nebilere indirilenlere iman bu birliği kabul etmektir. Âhirete “ikân”, ölüm ötesindeki süreçleri kesin idrakle kabullenmektir; Meryem 71'e göre herkes cehennemin üzerinden geçecektir.",
+   "s": [
+    215,
+    216,
+    219
+   ],
+   "m": "Onlar hakikatinden sana (boyutsal geçişle) inzâl olunana ve öncekilere inzâl olmuşlara iman ederler; geleceklerindeki sonsuz yaşam süreçlerine de ikân (kesin idrakten kaynaklanan kabul) hâlindedirler.",
+   "ms": 184
+  },
+  "2:5": {
+   "y": "Kitabın Bakara 1-5 okumasının sonucu: hidâyet, kişinin kendi Rabbinden, yani nefsini oluşturan Esmâ bileşiminden kaynaklanan hakikati idrak hâlidir; kurtuluş bu idrakle gelir.",
+   "s": [
+    184
+   ],
+   "m": "İşte onlar, Rablerinden (nefslerini oluşturan Esmâ bileşiminden kaynaklanan) HÜDA (hakikati idrak) hâlindedirler ve onlar kurtuluşa ermişlerdir.",
+   "ms": 184
+  },
+  "2:31": {
+   "y": "Kitap “talim”i öğretmekten öte, Esmâ anlamlarının insanın yapısına programlanması olarak okur; Alak 5'teki “insana bilmediğini öğretti” ifadesi de bu ayetle birlikte anlaşılır.",
+   "s": [
+    65,
+    80,
+    82
+   ],
+   "m": "SONRA ÂDEM’E (Esmâ’nın programlanışı, Esmâ bileşiminin açığa çıkışıyla yoktan var edilene) BÜTÜN ESMÂ’YI (Esmâ ül Hüsnâ’sının anlamlarını açığa çıkarmayı ve kavramayı) TALİM ETTİ (programladı)…",
+   "ms": 80
+  },
+  "3:19": {
+   "y": "Kitaba göre din tektir: İslâm, her şeyin Allah'ın sistemine (Sünnetullâh) teslim olmuşluğunun idrakidir. “Semâvî dinler” ifadesi, Allah'ı gökte bir mekânda düşünen yanlış bir anlayıştan doğar.",
+   "s": [
+    7,
+    91,
+    215
+   ],
+   "m": "ALLÂH İNDÎNDE DİN, İSLÂM’DIR!..",
+   "ms": 7
+  },
+  "3:85": {
+   "y": "Kitaba göre din tektir: İslâm, her şeyin Allah'ın sistemine (Sünnetullâh) teslim olmuşluğunun idrakidir. “Semâvî dinler” ifadesi, Allah'ı gökte bir mekânda düşünen yanlış bir anlayıştan doğar.",
+   "s": [
+    7,
+    91,
+    215
+   ],
+   "m": "KİM İSLÂM’DAN (teslim olunmuşluğun idrakından) BAŞKA BİR DİN (sistem ve düzen) ARAYIŞINDAYSA, BU GEÇERSİZDİR!",
+   "ms": 7
+  },
+  "33:40": {
+   "y": "Kitabın girişinde Hz. Muhammed'in Allah Rasûlü ve nebilerin sonuncusu olduğu vurgulanır; kitap onun neyi “okuduğu”nu, getirdiği bilginin kaynağını anlatmayı amaçlar.",
+   "s": [
+    7
+   ],
+   "m": "MUHAMMED, ALLÂH RASÛLÜDÜR; NEBİLERİN HÂTEMİDİR (zirvesi - sonuncusudur)...",
+   "ms": 7
+  },
+  "29:48": {
+   "y": "Kitaba göre “ümmî”, Tevrat ve İncil gibi önceki kitapları okumamış, Ehl-i Kitap'tan olmayan demektir. Hz. Muhammed'in “okuduğu” yazılı bir metin değil, özünden açılan hakikat bilgisidir.",
+   "s": [
+    37
+   ],
+   "m": "SEN O’NDAN (inzâl ettiğimiz BİLGİden) ÖNCE (Tevrat, İncil gibisinden) BİR KİTAP OKUMUYOR VE ONU SAĞ ELİNLE DE YAZMIYORDUN...",
+   "ms": 37
+  },
+  "7:158": {
+   "y": "Ümmî nebi: kitaba göre önceki kitapları okumamış, Ehl-i Kitap'tan olmayan nebi.",
+   "s": [
+    37
+   ],
+   "m": "…ÜMMÎ NEBİ OLAN O RASÛLE Kİ...",
+   "ms": 37
+  },
+  "3:20": {
+   "y": "Ayette Ehl-i Kitap ile ümmîler ayrı anılır; kitap bunu, ümmînin “Kitap ehli olmayan” anlamına geldiğinin delili sayar.",
+   "s": [
+    37
+   ],
+   "m": "…EHLİ KİTABA VE ÜMMÎ OLANLARA DE Kİ…",
+   "ms": 37
+  },
+  "6:79": {
+   "y": "Hanîf, putlara da gökteki bir tanrıya da tapmayan demektir. Hz. İbrâhîm'in yönelişi, bilincini (vech) her şeyi yaratış amacına göre programlayan Fâtır'a çevirmesidir.",
+   "s": [
+    45,
+    51
+   ],
+   "m": "MUHAKKAK Kİ BEN VECHİMİ (bilincimi) HANÎF (tanrı objesiz) OLARAK, SEMÂLAR VE ARZIN FÂTIR’INA (her şeyi yaratış amacına göre programlayarak Yaratan’a) YÖNELTTİM... BEN MÜŞRİKLERDEN DEĞİLİM!",
+   "ms": 45
+  },
+  "30:30": {
+   "y": "Fıtrat dini: Fâtır her birimi yaratılış amacına göre programlayarak var eder; din, bu yaratılış programıyla uyum içinde yaşamaktır ve Allah'ın yaratışında değişiklik yoktur.",
+   "s": [
+    47,
+    48
+   ]
+  },
+  "41:11": {
+   "y": "Kitap semâyı şuur, arzı beden olarak okur; ikisinin “isteyerek ya da zorunlu olarak gelin” çağrısına itaatle cevap vermesi, Esmâ'nın gereğinin açığa çıkmasıdır.",
+   "s": [
+    49
+   ],
+   "m": "Sonra duhan (şekillenmemiş fıtrî benlik) hâlindeki semâya (bir kısım Esmâ mânâlarını açığa çıkarmak suretiyle) yerleşerek, ona (şuura) ve arza (bedene) dedi ki: ‘İsteyerek yahut zorunlu olarak gelin (Esmâ’mın gereğini açığa çıkarın) ikiniz!’ İkisi dediler ki: ‘İsteyerek, itaat ediciler olarak geldik!’",
+   "ms": 49
+  },
+  "17:84": {
+   "y": "Her birim yaratılış programı doğrultusunda fiil ortaya koyar; hidâyet ve sapma da bu program içinde anlaşılır.",
+   "s": [
+    49,
+    178
+   ],
+   "m": "De ki: ‘HERKES YARATILIŞ PROGRAMI (fıtratı - şâkılesi) DOĞRULTUSUNDA FİİLLER ORTAYA KOYAR!..’",
+   "ms": 49
+  },
+  "17:23": {
+   "y": "Kitaba göre buradaki “kazâ” Rabbin hükmüdür: her şey zaten yalnız O'na kulluk hâlindedir; bu hüküm değişmez.",
+   "s": [
+    50,
+    157
+   ],
+   "m": "RABBİN, SADECE O’NA KULLUK ETMENİZİ HÜKMETTİ…",
+   "ms": 50
+  },
+  "30:26": {
+   "y": "Göklerde (bilinçli) ve yerde (bedenli) ne varsa O'na itaat hâlindedir: kitapta evrensel kulluğun delillerinden biri olarak anılır.",
+   "s": [
+    50
+   ],
+   "m": "SEMÂLARDA (bilinçli) VE ARZDA (bedenli) KİM VARSA, O’NUN İÇİNDİR... HEPSİ O’NA İTAAT HÂLİNDEDİR.",
+   "ms": 50
+  },
+  "43:15": {
+   "y": "Kitaba göre Allah ismi parça (cüz) kavramını kabul etmez: hiçbir şey O'nun bir parçası ya da O'ndan ayrı bir varlık olarak düşünülemez.",
+   "s": [
+    53
+   ],
+   "m": "O’NA, O’NUN KULLARINDAN BİR CÜZ KILDILAR... MUHAKKAK Kİ İNSAN APAÇIK BİR NANKÖRDÜR!",
+   "ms": 53
+  },
+  "17:22": {
+   "y": "Allah'a “tanrı” denmez: tanrı, dışarıda ve yukarıda düşünülen bir varlıktır. Kur'an'ın uyardığı şirk, Allah yanı sıra kafada böyle bir tanrı oluşturmaktır.",
+   "s": [
+    55,
+    57
+   ],
+   "m": "ALLÂH YANI SIRA (kafanda) BAŞKA BİR TANRI OLUŞTURMA! YOKSA (şirk anlayışının sonucu) AŞAĞILANMIŞ VE KENDİ BAŞINA TERK EDİLMİŞ OLARAK OTURUP KALIRSIN!",
+   "ms": 57
+  },
+  "28:88": {
+   "y": "Kitap bu ayeti “tanrı yoktur, yalnız Hû” diye okur: dışsal bir güce yönelmek şirktir.",
+   "s": [
+    57
+   ],
+   "m": "ALLÂH YANI SIRA TANRIYA (dışsal güce) YÖNELME! TANRI YOKTUR, SADECE ‘HÛ’.",
+   "ms": 57
+  },
+  "31:13": {
+   "y": "Şirk, kişinin Kur'an'ın açıkladığı vahdet idrakinden kendini mahrum etmesi ve böylece nefsine yaptığı en büyük zulümdür.",
+   "s": [
+    57,
+    58
+   ],
+   "m": "…KESİNLİKLE ŞİRK ÇOK BÜYÜK ZULÜMDÜR!",
+   "ms": 57
+  },
+  "23:99-100": {
+   "y": "Kitap bu ayetlerden ölümden sonra dünyaya geri dönüşün, yani reenkarnasyonun mümkün olmadığı sonucunu çıkarır; ölen ile dünya arasında bir berzah (boyut farkı) vardır.",
+   "s": [
+    71
+   ],
+   "m": "Nihayet onlardan birine ölüm geldiğinde dedi ki: ‘Rabbim beni (dünya yaşamına) geri döndür. Tâ ki (önemsemeyip) uygulamadığım şeylerde (iman üzere yaşamda, kuvveden fiile çıkarmadıklarımda) sonsuz geleceğime yararlı çalışmalar yapayım!’... Hayır (geri dönüş asla mümkün değil)! Öyle bir şey söyler ki geçerliliği yoktur (sistemde yeri yoktur)! Arkalarında yeniden bâ’s olunacakları sürece kadar, bir berzah (boyutsal farklılık) vardır (geri dönemezler; reenkarnasyon da {ikinci defa dünya yaşamı} mümkün değildir)!",
+   "ms": 71
+  },
+  "17:44": {
+   "y": "Her şey yaratılış amacına uygun işlevini yerine getirerek O'nu tesbih eder; kitap bunu evrensel kulluğun bir yüzü olarak okur.",
+   "s": [
+    74,
+    157
+   ],
+   "m": "…HİÇBİR ŞEY YOK Kİ, O’NUN HAMDI OLARAK, TESPİH ETMESİN! FAKAT SİZ ONLARIN İŞLEVİNİ ANLAMIYORSUNUZ!..",
+   "ms": 74
+  },
+  "9:51": {
+   "y": "Kalem bahsinde anılır: başa gelen her şey yazılı olandır; kalem, kaderi yazan ilk yaratılış olarak anlatılır.",
+   "s": [
+    80
+   ],
+   "m": "DE Kİ: ‘ALLÂH’IN BİZE YAZDIĞINDAN BAŞKASI, ASLA BİZE ERİŞMEYECEKTİR!..’",
+   "ms": 80
+  },
+  "15:99": {
+   "y": "Kitaba göre “yakîn” yalnız ölüm diye çevrilmemelidir: Kur'an ölüm için “mevt” kelimesini kullanır; yakîn kesin idrak demektir ve ölüm onun türlerinden yalnızca biridir.",
+   "s": [
+    84
+   ],
+   "m": "Kulluk et RABBİNE, YAKÎN gelene kadar!..",
+   "ms": 84
+  },
+  "74:1-2": {
+   "y": "Hz. Muhammed'in, “okuduğu” hakikati hazmettiği bir dönemden sonra örtünün kalkıp gerçeğin insanlara bildirilmesi emri olarak anılır.",
+   "s": [
+    89
+   ],
+   "m": "EY MÜDDESSİR (bürünmüş olan)! KALK DA UYAR!",
+   "ms": 89
+  },
+  "53:49": {
+   "y": "Kitaba göre bu ayet, Arapçada Şi'râ, bugün Sirius denen yıldızın tanrı olmadığını ve Allah'ın mekân kavramlarından münezzeh olduğunu vurgular; “semâvî din” anlayışının yanlışlığı bu bağlamda anlatılır.",
+   "s": [
+    92
+   ],
+   "m": "Muhakkak ki ‘HÛ’dur, Rabbüş Şi’ra (Sirius yıldızının Rabbi)!",
+   "ms": 92
+  },
+  "6:38": {
+   "y": "Sistemi okumak bahsinde, her canlının bir düzen ve takdir içinde yaşadığına işaret olarak Elmalılı Hamdi Yazır'ın tefsirinden aktarılır.",
+   "s": [
+    97
+   ],
+   "m": "YERDE HAREKET EDEN HİÇBİR HAYVAN VE İKİ KANADIYLA UÇAR HİÇBİR KUŞ YOKTUR Kİ SİZİN EMSÂLİNİZ ÜMMETLER OLMASIN...",
+   "ms": 97,
+   "k": "Elmalılı Hamdi Yazır meali (kitapta aktarılmıştır)"
+  },
+  "54:49": {
+   "y": "Her şeyin olmadan önce takdir edildiği ve yazıldığı; kitapta Levh-i Mahfûz ve kader bahsinde, Elmalılı'dan alıntılarla anlatılır.",
+   "s": [
+    98
+   ],
+   "m": "ÇÜNKÜ BİZ HER ŞEYİ BİR KADER İLE HALKETMİŞİZDİR!..",
+   "ms": 98
+  },
+  "57:22": {
+   "y": "Kitaba göre her olay, olmadan önce “kitapta”, yani sistemin bilgisinde yazılıdır; Levh-i Mahfûz bu bilgiye işaret eder.",
+   "s": [
+    99
+   ],
+   "m": "NE ARZDA NE DE NEFİSLERİNİZDE HİÇBİR MUSÎBET İSÂBET ETMEZ Kİ HER HÂLDE BİR KİTAPTA YAZILI OLMASIN... O MUSÎBETİ, YARATMAMIZDAN EVVEL YAZMIŞIZDIR...",
+   "ms": 99
+  },
+  "85:21-22": {
+   "y": "Kur'an'ın Levh-i Mahfûz'da oluşu, sistemin bilgisinin korunmuşluğu olarak anılır.",
+   "s": [
+    99
+   ],
+   "m": "ŞANI YÜCE KUR’ÂN LEVHİ MAHFUZ’DADIR!",
+   "ms": 99
+  },
+  "8:17": {
+   "y": "Besmele bahsinde anılır: fiil kuldan görünse de gerçek fâil Allah'tır.",
+   "s": [
+    126
+   ],
+   "m": "ATTIĞINDA, SEN ATMADIN; ATAN ALLÂH’TI!..",
+   "ms": 126
+  },
+  "37:96": {
+   "y": "Besmele bahsinde anılır: insanlar da yaptıkları da O'nun yaratmasıdır.",
+   "s": [
+    126
+   ],
+   "m": "HÂLBUKİ SİZİ DE YAPTIKLARINIZI DA ALLÂH YARATMIŞTIR!",
+   "ms": 126
+  },
+  "76:30": {
+   "y": "Kişinin dilemesi bile O'nun dilemesiyle mümkündür; besmele bu idrakle çekilir.",
+   "s": [
+    127
+   ],
+   "m": "ALLÂH DİLEMEDİKÇE SİZ DİLEYEMEZSİNİZ!",
+   "ms": 127
+  },
+  "11:56": {
+   "y": "Rab, her canlıyı nâsiyesinden (alnından, beyninden) tutan, yani beynini programlayan terbiye edicidir; her şey her an O'nun ilmi, iradesi ve kudretiyle yaşamını sürdürür.",
+   "s": [
+    135,
+    136
+   ],
+   "m": "HAREKET EDEN HİÇBİR CANLI YOKTUR Kİ ONUN ‘Bİ’NASİYESİNDE (alnında-beyninde var olarak/beyninden) TUTMUŞ OLMASIN (Fâtır’ın beyni programlaması)…",
+   "ms": 136
+  },
+  "42:13": {
+   "y": "Özel rahmet (rahmet-i hâssa) bahsinde anılır: Allah dilediğini kendine seçer; bu rahmetle seçtiği kulunu önce gizli şirkten, yani benlikten arındırır.",
+   "s": [
+    146
+   ],
+   "m": "ALLÂH DİLEDİĞİNİ KENDİNE SEÇER!..",
+   "ms": 146
+  },
+  "21:23": {
+   "y": "Özel rahmet bahsinde anılır: Allah'ın yaptığından sual sorulmaz.",
+   "s": [
+    146
+   ],
+   "m": "YAPTIĞINDAN SUAL SORULMAZ!..",
+   "ms": 146
+  },
+  "107:1": {
+   "y": "Kitaba göre buradaki “din” Sünnetullâh'tır; dini yalanlamak, sistemin işleyişini yalanlamaktır.",
+   "s": [
+    150
+   ],
+   "m": "GÖRDÜN MÜ DİNİNİ (Sünnetullâh’ı) YALANLAYAN ŞU KİMSEYİ?",
+   "ms": 150
+  },
+  "107:4-5": {
+   "y": "Namazın ne olduğunu anlamadan kılanlara uyarı olarak okunur: namaz okunanların anlamını yaşamak ve iman edenin mi'râcıdır.",
+   "s": [
+    160
+   ],
+   "m": "VAY HÂLİNE O (âdet diye) NAMAZ KILANLARA Kİ; ONLAR, (iman edenin mi’râcı olan) SALÂTLARINDAN (okunanların mânâsını yaşamaktan) KOZALIDIRLAR (gâfildirler)!",
+   "ms": 160
+  },
+  "51:56": {
+   "y": "Kitaba göre insan ve cin, Allah'ın Esmâ özelliklerini açığa çıkarmak suretiyle kulluk etsin diye yaratılmıştır; her şey bu anlamda zaten kulluk hâlindedir.",
+   "s": [
+    156,
+    157,
+    159
+   ],
+   "m": "BEN CİNİ VE İNSİ YALNIZCA (Esmâ özelliklerimi açığa çıkarmak suretiyle) KULLUK ETMELERİ İÇİN YARATTIM!",
+   "ms": 156
+  },
+  "22:16": {
+   "y": "Hidâyet bahsinde anılır: Allah dilediğini hakikate yönlendirir.",
+   "s": [
+    170
+   ],
+   "m": "…Muhakkak ki Allâh kimi dilerse onu hakikate yönlendirir, hidâyet eder.",
+   "ms": 170
+  },
+  "16:16": {
+   "y": "Hidâyet bahsinde anılır: yıldızlar (ve hakikat ehli) yön gösterir.",
+   "s": [
+    170
+   ],
+   "m": "Necm (yıldız - hakikat ehli {ashabım gökteki yıldıza benzer; hangisine uyarsanız hakikate erdirir... hadisi}) olarak hakikate erdirir!",
+   "ms": 170
+  },
+  "16:12": {
+   "y": "Kitapta yıldızların yaydıkları dalgalarla O'nun hükmünü yansıttığı, yani insan üzerinde etkileri olduğu görüşü bu ayetle anılır.",
+   "s": [
+    170
+   ],
+   "m": "…Yıldızlar da (yaydıkları dalgalarla) O’nun hükmünü yansıtarak hizmet verenlerdir...",
+   "ms": 170
+  },
+  "32:5": {
+   "y": "Hidâyet bahsinde: emir gökten yere iner; kitap bunu Esmâ'nın açığa çıkışı olan kozmik ve melekî tesirlerin varlığa etkisi olarak okur.",
+   "s": [
+    171
+   ],
+   "m": "EMRİ SEMÂDAN ARZA NÂZİL OLARAK TEDBİR EDER.",
+   "ms": 171
+  },
+  "65:12": {
+   "y": "Emir (hüküm) yedi gök ile yer arasında sürekli iner: kitap bunu kozmik (melekî) tesirlerin varlık üzerindeki etkisi olarak açıklar.",
+   "s": [
+    171
+   ],
+   "m": "O Allâh ki, yedi semâ yarattı ve arzdan da onların bir mislini! Emir (hüküm - iş) onların ARALARINDAN sürekli kesintisiz inzâl olur (Allâh’ın Esmâ’sındaki özelliklerin açığa çıkışı olan Astrolojik {melekî} tesirlerin varlık üzerindeki etkileri)!..",
+   "ms": 171
+  },
+  "82:7-8": {
+   "y": "İnsanın yaratılışı, tesviyesi ve dilenen sûrette terkip edilmesi; kitap bunu beynin, bilincin ve ruhun oluşumu olarak okur.",
+   "s": [
+    171
+   ],
+   "m": "O ki seni yarattı (izhar etti), seni tesviye etti (beynini, bilincini ve ruhunu oluşturacak şekilde meydana getirdi), seni tam dengeli yaptı! Hangi sûrette olmanı diledi ise öylece terkibini - bileşimini oluşturdu!",
+   "ms": 171
+  },
+  "29:69": {
+   "y": "Hidâyet bahsinde: Allah, yakîn ve ihsan ehliyle beraberdir (maiyyet sırrı).",
+   "s": [
+    174
+   ],
+   "m": "Kesinlikle Allâh, yakîn ehliyle (ihsan sahibi {Allâh’a görüyormuşcasına yönelen}) elbette beraberdir! (Mâiyet sırrı.)",
+   "ms": 174
+  },
+  "38:41": {
+   "y": "Kitap, hidâyetten alıkoyan cin etkilerinden korunmak için Sâd 41, Mü'minûn 97-98 ve Sâffât 7'deki duaların ezberlenip okunmasını önerir; nasıl okunacağını yazarın “Dua ve Zikir” kitabına bırakır.",
+   "s": [
+    176
+   ]
+  },
+  "23:97-98": {
+   "y": "Kitap, hidâyetten alıkoyan cin etkilerinden korunmak için Sâd 41, Mü'minûn 97-98 ve Sâffât 7'deki duaların ezberlenip okunmasını önerir; nasıl okunacağını yazarın “Dua ve Zikir” kitabına bırakır.",
+   "s": [
+    176
+   ]
+  },
+  "37:7": {
+   "y": "Kitap, hidâyetten alıkoyan cin etkilerinden korunmak için Sâd 41, Mü'minûn 97-98 ve Sâffât 7'deki duaların ezberlenip okunmasını önerir; nasıl okunacağını yazarın “Dua ve Zikir” kitabına bırakır.",
+   "s": [
+    176
+   ]
+  },
+  "3:92": {
+   "y": "İnfakın ikinci derecesi “birr”dir: sevdiğin şeyleri karşılıksız vermek.",
+   "s": [
+    211
+   ],
+   "m": "SEVDİĞİNİZ ŞEYLERİ BAŞKALARINA KARŞILIKSIZ OLARAK BAĞIŞLAMADIKÇA “BİRR”E (hayra) EREMEZSİNİZ...",
+   "ms": 211
+  },
+  "19:71": {
+   "y": "Âhirete ikân bahsinde: herkes cehennemin üzerinden geçecektir; kitap ölüm ötesindeki aşamaları bu bağlamda anlatır.",
+   "s": [
+    219
+   ],
+   "m": "SİZDEN CEHENNEME UĞRAMAYACAK HİÇ KİMSE YOKTUR!",
+   "ms": 219
+  },
+  "55:29": {
+   "y": "Sisteme dair açıklamada anılır: “Hû” her an bir iştedir; birimlerin özündeki birlik boyutu sürekli faaliyettedir.",
+   "s": [
+    238
+   ],
+   "m": "…Külle yevmin HUve fiy şe’n",
+   "ms": 238
+  }
+ }
+}

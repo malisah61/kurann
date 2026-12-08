@@ -15,7 +15,8 @@ html[data-tema="sepya"]{ --zemin:#efe4cf; --kart:#f7eedb; --yazi:#3b2f20; --solu
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body.yazi-diyanet{--ar-font:"ScheherazadeYerel","Scheherazade New","AmiriQuranYerel",serif}
+body.yazi-diyanet{--ar-font:"ScheherazadeYerel","Scheherazade New","AmiriQuranYerel",serif;font-feature-settings:"cv62" 1}
+/* cv62=1: şeddeli esre harfin altında (Türkiye mushafı yazımı); diğer yazı tiplerinde etkisizdir */
 body.yazi-medine{--ar-font:"UthmanicHafs","Amiri Quran",serif}
 html,body{margin:0;background:var(--zemin);color:var(--yazi);font-family:var(--arayuz);-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
@@ -258,3 +259,13 @@ details.cerceve[open] summary{margin-bottom:4px}
 
 /* Türkiye mushafında birlikte yazılan kelimeler */
 .birlesik{font-size:12.5px;color:var(--soluk);margin-top:8px;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center}
+/* kitaplar */
+.kitap-etiket{border:1px dashed var(--ana2);background:var(--vurgu);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.5;color:var(--ana2);margin:2px 0 10px}
+.kitap-etiket span{color:var(--soluk);font-size:12.5px}
+.kitap-meal{font-family:var(--govde);font-size:15px;line-height:1.6;border-left:3px solid var(--altin);padding:7px 11px;background:var(--vurgu);border-radius:0 10px 10px 0;margin:4px 0}
+.kitap-cip{border-color:var(--altin);background:var(--kart)}
+.kitap-ust{text-align:center;padding:14px 0 4px}
+.kitap-ad{font-family:var(--govde);font-size:24px;font-weight:700;color:var(--ana2)}
+.kitap-yazar{color:var(--soluk);font-size:14px;margin-top:4px}
+.kitap-ayet{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
+details.kavram summary{cursor:pointer}
