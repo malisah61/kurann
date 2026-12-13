@@ -24,9 +24,11 @@ Kelimeye dokunduğunuzda o kelimenin anlamını, kökünü, kökün birden çok 
   - Kök manalarıyla meal: mealdeki kelimelerin yanına kökünün öbür lügat manaları (otomatik)
   - Kelime panelinde “Zıttıyla bilinir” kutusu
 - **Tefsir:** el-Muhtasar, İbn Kesîr, Sa'dî (Türkçe)
+- **🗺 Kelime tekrarı yorum haritası:** her surede birden çok geçen kelimeler (köke göre; Allah lafzı ayrıca) — geçtiği ayetler, surede aldığı farklı Türkçe karşılıklar, tekrarla derinleşen mana, kökün **gündelik Türkçedeki tabirleri**, Türkçeye geçmiş kelimeler ve kökün Kur'an genelindeki sıklığıyla karşılaştırma. Ana sayfadan, sure kapağından ya da kitap okumadaki alt çubuktan açılır. Nakarat ve öne çıkan tekrarlar için sure notları (`data/tekrar-yorum.json`).
+- **Seçili kelime:** dokunulan kelime ayette vurgulu kalır, aynı surede geçtiği öbür yerler kesik çizgiyle işaretlenir; alttaki çubukla ‹ › tekrarlar arasında gezilir. Panel kapansa da seçim kalır; ✕ ya da boş yere dokunmak kaldırır.
 - Mealde arama, `2:255` ile ayete gitme, yer imleri, kaldığın yerden devam, sure dinleme, açık/sepya/koyu tema, yazı boyutu, çevrimdışı kullanım
 
-**Zıtlık** sekmesindeki yorumlar, zıt çift notları ve kök okumaları bu düşünce yapısına göre **yapay zekâ (Claude) ile yazılmıştır; klasik tefsir değildir** ve uygulamada her yerde böyle etiketlenir. Diğer bütün sekmelerdeki yorumlar klasik eserlerdendir; her yorumun eseri ve müellifi gösterilir.
+**Zıtlık** sekmesindeki yorumlar, zıt çift notları, kök okumaları ve **yorum haritasındaki** “derinleştirilen mana” notları ile gündelik tabirler bu düşünce yapısına göre **yapay zekâ (Claude) ile yazılmıştır; klasik tefsir değildir** ve uygulamada her yerde böyle etiketlenir. Diğer bütün sekmelerdeki yorumlar klasik eserlerdendir; her yorumun eseri ve müellifi gösterilir.
 
 ## Nasıl çalışır
 - `scripts/isari-indir.py` — **İşârî tefsirler** iş akışı.
