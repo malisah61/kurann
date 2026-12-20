@@ -1,3 +1,5 @@
 Bitti.
 Edat karşılığı eklendi: 5520, hâlâ Türkçesi olmayan: 14
 İmlâî kelimeleri yeniden eşlenen ayet: 0
+13568 biçim, 5861 tanesi en az iki kez geçiyor; toplam 77426 kelime
+27 ayet kaydı, 42 kök aslı, 128 kökün Türkçe akrabaları, 145 yanlış akraba
