@@ -206,6 +206,10 @@ const veri = {
   esma: () => hafiza('esma', () => json('data/esma.json')),
   zitlik: () => hafiza('zitlik', () => json('data/zitlik.json')),
   kitap: (id) => hafiza('kitap:' + id, () => json(`data/kitaplar/${id}.json`)),
+  derin: () => hafiza('derin', () => json('data/derin.json')),
+  bSirri: () => hafiza('bSirri', () => json('data/b-sirri.json')),
+  kelimeYer: () => hafiza('kelimeYer', () => json('data/kelime-yer.json')),
+  kokAkraba: () => hafiza('kokAkraba', () => json('data/kok-akraba.json')),
   yorumlar: () => hafiza('yorumlar', () => json('data/yorumlar.json').catch(() => ({}))),
   tekrarYorum: () => hafiza('tekrarYorum', () => json('data/tekrar-yorum.json').catch(() => ({ kokler: {}, sureler: {} }))),
   tefsir: (slug, s, a) => hafiza(`t:${slug}:${s}:${a}`, async () => {
@@ -252,7 +256,7 @@ $('#btnAyar').onclick = ayarAc;
 async function yonlendir() {
   panelKapat();
   const p = location.hash.replace(/^#\/?/, '').split('/');
-  const okuma = ['s', 'sayfa', 'sekme', 'tefekkur'].includes(p[0]);
+  const okuma = ['s', 'sayfa', 'sekme', 'tefekkur', 'k'].includes(p[0]);
   if (!(okuma && kitapModu()) && document.body.classList.contains('okuyucu-modu')) { document.body.classList.remove('okuyucu-modu'); $('#ana').innerHTML = ''; }
   if (!okuma) seciliAralik = null;
   secimCubugu(okuma);
@@ -262,6 +266,8 @@ async function yonlendir() {
   if (p[0] === 'defter') return defterGoster();
   if (p[0] === 'kitap') return kitapGoster(p[1] || KITAP_ID);
   if (p[0] === 'harita') return haritaGoster(+p[1] || 0, p[2] ? decodeURIComponent(p[2]) : null);
+  if (p[0] === 'derin') return derinGoster();
+  if (p[0] === 'k' && +p[1] >= 1 && +p[1] <= 114) return kelimeRotasi(+p[1], +p[2] || 1, p[3] === '-' || p[3] === undefined ? -1 : +p[3], p[4] ? decodeURIComponent(p[4]) : null);
   if (p[0] === 'sekme' && +p[2] >= 1 && +p[2] <= 114) {
     await sureGoster(+p[2], +p[3] || null);
     const a = gecerli && gecerli.sv.ayetler.find((x) => x.n === (+p[3] || 1));
@@ -296,6 +302,7 @@ async function listeGoster() {
     </div>
     <div class="devam ikincil" id="temaGit"><div style="font-size:24px">✧</div><div><small>Olay örgüleri ve benzetmeler</small><b>Kıssalar ve Meseller</b></div></div>
     <div class="devam ikincil" id="haritaGit"><div style="font-size:22px">🗺</div><div><small>Surelerde tekrar eden kelimeler, derin manaları ve gündelik tabirler</small><b>Kelime tekrarı yorum haritası</b></div></div>
+    <div class="devam ikincil" id="derinGit"><div style="font-size:22px">🔎</div><div><small>Kök kök, katman katman: kelimenin iki ucu, çöldeki kökeni, Türkçedeki akrabaları</small><b>Derin okuma</b></div></div>
     <div class="devam ikincil" id="kitapGit"><div style="font-size:22px">📖</div><div><small>Ahmed Hulûsi'nin kitabından yorumlar</small><b>Hz. Muhammed Neyi “Oku”du?</b></div></div>
     <div class="bolum-baslik">Sureler</div>
     <div class="sure-liste" id="sureListe"></div>
@@ -321,6 +328,7 @@ async function listeGoster() {
   $('#temaGit').onclick = () => git('#/temalar');
   $('#kitapGit').onclick = () => git('#/kitap/' + KITAP_ID);
   $('#haritaGit').onclick = () => git(son && son.s ? `#/harita/${son.s}` : '#/harita');
+  $('#derinGit').onclick = () => git('#/derin');
   $('#defterGit').onclick = () => git('#/defter');
   onbellekSureler = sureler;
   gununAyeti($('#gununAyeti'));
@@ -365,6 +373,7 @@ const ekVeri = () => (okumaEk ||= (async () => ({
   temaD: await veri.temaDizini().catch(() => ({})),
   yorumlar: await veri.yorumlar().catch(() => ({})),
   kitap: await veri.kitap(KITAP_ID).catch(() => null),
+  derin: await veri.derin().catch(() => null),
 }))());
 
 /* ---------- işaretli ayet: dokunulan ya da gidilen ayet renkli zeminle gösterilir ve hatırlanır ---------- */
@@ -392,20 +401,20 @@ function isaretle(ref) {
 function kartHtml(c, a, k, ek, idli) {
   return ile(c, () => {
     const n = c.s.id, m = c.meal[k] || {}, ref = `${n}:${a.n}`;
-    const { temaD = {}, yorumlar = {}, kitap = null } = ek || {};
+    const { temaD = {}, yorumlar = {}, kitap = null, derin = null } = ek || {};
     const kelHtml = a.kelimeler && a.kelimeler.length
       ? kelGrubu(a).map(([i, j]) => {
         const ws = a.kelimeler.slice(i, j);
         return `<span class="k${kelSinifi(n, a, i, j)}" data-i="${i}" role="button" tabindex="0"><span class="ka">${lafz(kel(a, i))}</span><span class="ko">${h(ws.map((w) => w.o || '').join(' '))}</span><span class="kt">${h(ws.map((w) => w.t || w.e || '').join(' '))}</span></span>`;
       }).join('')
       : `<span class="k"><span class="ka">${h(aa(a))}</span></span>`;
-    const tema = temaD[ref] || [], yb = yorumBul(yorumlar, n, a.n), kb = kitap && yorumBul(kitap.ayetler, n, a.n);
+    const tema = temaD[ref] || [], yb = yorumBul(yorumlar, n, a.n), kb = kitap && yorumBul(kitap.ayetler, n, a.n), db = derin && yorumBul(derin.ayetler, n, a.n);
     const yi = yerImleri.includes(ref);
     return `<article class="ayet${ayetSinif(n, a.n)}"${idli ? ` id="a${a.n}"` : ''} data-s="${n}" data-k="${k}" data-r="${ref}">
       <div class="ayet-kelimeler">${kelHtml}<span class="ayet-no">${a.n}</span></div>
       ${ayar.okunus ? `<div class="ayet-okunus">${h(a.okt ? okTemiz(a.okt) : a.okunus || '')}</div>` : ''}
       <div class="ayet-meal">${h(m.t || '')}</div>
-      ${tema.length || yb || kb ? `<div class="tema-cipler">${tema.map((t) => `<button class="tema-cip" data-tm="${t.liste}:${t.i}">✧ ${t.tur}: ${h(t.b)}</button>`).join('')}${yb ? '<button class="tema-cip zitlik-cip" data-is="zitlik">⚖ Zıtlık yorumu</button>' : ''}${kb ? '<button class="tema-cip kitap-cip" data-is="kitap">📖 Neyi “Oku”du?</button>' : ''}</div>` : ''}
+      ${tema.length || yb || kb || db ? `<div class="tema-cipler">${db ? `<button class="tema-cip derin-cip" data-is="derin">🔎 Derin okuma</button>` : ''}${tema.map((t) => `<button class="tema-cip" data-tm="${t.liste}:${t.i}">✧ ${t.tur}: ${h(t.b)}</button>`).join('')}${yb ? '<button class="tema-cip zitlik-cip" data-is="zitlik">⚖ Zıtlık yorumu</button>' : ''}${kb ? '<button class="tema-cip kitap-cip" data-is="kitap">📖 Neyi “Oku”du?</button>' : ''}</div>` : ''}
       <div class="ayet-alt">
         <button data-is="mealler">☰ Mealler</button>
         <button data-is="katman">◈ Katmanlar</button>
@@ -970,11 +979,15 @@ async function kelimeAc(ayet, i) {
       <div style="font-family:var(--govde);line-height:1.6">${gecerli.sv.ayetler.length ? h(gecerli.s.ad) : ''} ${n}:${ayet.n} — ${i + 1}. kelime</div>
       <div class="yer-metin">${kelGrubu(ayet).map(([g0, g1]) => (i >= g0 && i < g1 ? `<mark>${h(kel(ayet, g0))}</mark>` : h(kel(ayet, g0)))).join(' ')}</div>
     </div>
+    <div id="bAlani"></div>
     <div id="tekrarAlani">${tekrarKutusuHtml(gecerli, ayet, i)}</div>
+    <div id="digerAlani"></div>
     <div id="kokAlani">${w.r ? '<div class="yukleniyor">Kök bilgisi yükleniyor…</div>' : `<div class="kutu"><h3>Kök</h3><div class="kaynak">${w.t ? 'Bu kelime için kök kaydı yok (harf-i cer, zamir, edat ya da özel isim olabilir).' : 'Türkçe kelime meali ve kök bilgisi henüz yüklenmedi; şimdilik İngilizce kelime meali gösteriliyor.'}</div></div>`}</div>
     <p class="kaynak"><span class="etiket">Kaynak</span> Türkçe kelime meali ve kök: Açık Kuran (acikkuran.com, CC BY-NC-SA 4.0). İngilizce kelime meali ve okunuş: quran.com.</p>`);
   document.querySelectorAll('#panelIcerik [data-kb]').forEach((b) => (b.onclick = () => { kelSec({ s: n, a: ayet.n, i: +b.dataset.kb, k: kelAnahtar(ayet.kelimeler[+b.dataset.kb]) }); kelimeAc(ayet, +b.dataset.kb); }));
   tekrarKutusuBagla(n);
+  bSirriKutusu(w, ayet, i).then((x) => { const y = $('#bAlani'); if (x && y) y.innerHTML = x; }).catch(() => {});
+  digerAyetlerKutusu(w, ayet, i).then((x) => { const y = $('#digerAlani'); if (x && y) { y.innerHTML = x; digerBagla(y); } }).catch(() => {});
   if (!w.r) return;
   let kok;
   try { kok = await veri.kok(w.r); } catch { kok = null; }
@@ -987,9 +1000,10 @@ async function kelimeAc(ayet, i) {
   const yerler = kok.yer || [];
   const zt = await zitlikKokKutusu(w.r, w).catch(() => '');
   const kk = await kitapKavramKutusu(w).catch(() => '');
+  const dk = await derinKokKutusu(w, ayet).catch(() => '');
   alan.innerHTML = `
     <div class="kutu">
-      <h3>Kök <span class="kok-ar">${h(kok.ar || w.ra || '')}</span> <span style="font-weight:400;color:var(--soluk)">${h(kok.okunus || kok.latin || '')}</span></h3>
+      <h3>${kelimeYazi(ayet, i)} <span class="kok-ok">kelimesinin kökü</span> <span class="kok-ar">${h(kok.ar || w.ra || '')}</span> <span style="font-weight:400;color:var(--soluk)">${h(kok.okunus || kok.latin || '')}</span></h3>
       ${manalar.length ? `<div style="font-size:13px;color:var(--soluk)">Kökün lügat manaları:</div><ol class="manalar">${manalar.map((m) => `<li>${h(m)}</li>`).join('')}</ol>` : '<div class="kaynak">Bu kök için mana kaydı yok.</div>'}
       ${turkceTurevler ? `<div style="margin-top:8px;font-size:14px"><b style="color:var(--ana2)">Türkçeye geçmiş kelimeler:</b> ${h(turkceTurevler)}</div>` : ''}
       ${kok.anlam_en ? `<details style="margin-top:8px"><summary class="kaynak" style="cursor:pointer">İngilizce karşılıklar</summary><div style="font-size:14px;margin-top:4px">${h(kok.anlam_en)}</div></details>` : ''}
@@ -1002,6 +1016,10 @@ async function kelimeAc(ayet, i) {
     ${yerler.length ? `<div class="kutu"><h3>Geçtiği ayetler (${yerler.length})</h3>
       <div class="yerler" id="kokYerler">${yerler.slice(0, 60).map((r) => `<button data-r="${r}">${r}</button>`).join('')}${yerler.length > 60 ? `<button id="dahaYer">+${yerler.length - 60} daha</button>` : ''}</div>
       <div class="kaynak">Bir ayete dokunun; o ayete gidilir.</div></div>` : ''}`;
+  if (dk) {
+    alan.insertAdjacentHTML('afterbegin', dk);
+    alan.querySelectorAll('.derin-kutu [data-derin]').forEach((b) => (b.onclick = () => ayetAc(ayet, 'derin')));
+  }
   if (kk) {
     alan.insertAdjacentHTML('beforeend', kk);
     alan.querySelectorAll('.kitap-kutu [data-kitap]').forEach((b) => (b.onclick = () => { panelKapat(); git('#/kitap/' + KITAP_ID); }));
@@ -1011,12 +1029,12 @@ async function kelimeAc(ayet, i) {
     alan.querySelectorAll('.zitlik-kutu [data-r]').forEach((b) => (b.onclick = () => { const [s2, a2] = b.dataset.r.split(':'); panelKapat(); git(`#/s/${s2}/${a2}`); }));
   }
   const ku = $('.kullanimlar', alan);
-  if (ku) ku.onclick = (e) => { const b = e.target.closest('[data-r]'); if (!b) return; const [s, a] = b.dataset.r.split(':'); panelKapat(); git(`#/s/${s}/${a}`); };
+  const kokGit = (r) => { const [s, a] = r.split(':'); panelKapat(); if (isaret) isaretle(null); git(`#/k/${s}/${a}/-/${encodeURIComponent(w.r)}`); };
+  if (ku) ku.onclick = (e) => { const b = e.target.closest('[data-r]'); if (b) kokGit(b.dataset.r); };
   const ky = $('#kokYerler');
   if (ky) ky.onclick = (e) => {
     if (e.target.id === 'dahaYer') { ky.innerHTML = yerler.map((r) => `<button data-r="${r}">${r}</button>`).join(''); return; }
-    const b = e.target.closest('[data-r]'); if (!b) return;
-    const [s, a] = b.dataset.r.split(':'); panelKapat(); git(`#/s/${s}/${a}`);
+    const b = e.target.closest('[data-r]'); if (b) kokGit(b.dataset.r);
   };
 }
 
@@ -1028,6 +1046,7 @@ async function ayetAc(ayet, sekme) {
     <div class="ayet-panel-ar">${h(aa(ayet))}</div>
     <div class="sekmeler">
       <button class="hap" data-s="mealler">☰ Mealler</button>
+      <button class="hap" data-s="derin">🔎 Derin</button>
       <button class="hap" data-s="katman">◈ Katmanlar</button>
       <button class="hap" data-s="tasavvuf">✦ Tasavvufî</button>
       <button class="hap" data-s="tefekkur">☾ Tefekkür</button>
@@ -1045,6 +1064,7 @@ async function ayetAc(ayet, sekme) {
     else if (s === 'tefekkur') tefekkurSekmesi(ayet);
     else if (s === 'zitlik') zitlikSekmesi(ayet);
     else if (s === 'kitap') kitapSekmesi(ayet);
+    else if (s === 'derin') derinSekmesi(ayet);
     else tefsirSekmesi(ayet);
   };
   sekmeler.onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) sec(b.dataset.s); };
@@ -1659,6 +1679,282 @@ async function kitapGoster(id) {
   window.scrollTo(0, 0);
 }
 
+/* ---------- derin okuma: kök kök, katman katman (kaynaklı; sentez bölümü yorumdur) ---------- */
+// data/derin.json: { aciklama, mercekler[], etiketler[], uyarilar[], kokler{ "شعر": {asl, aslAr, kaynak} }, ayetler{ "53:49": {...} } }
+// data/kok-akraba.json: { kokler{ "شعر": [{k, a, not}] }, yanlis[{kelime, sanilan, dogru, kaynak}] }
+const GUVEN = { 'sözlükte sabit': 'sabit', 'sözlük aktarımı': 'aktarim', 'tefsirde nakledilen': 'nakil', 'tartışmalı': 'tartisma', 'yorum': 'yorum' };
+const guvenRozet = (g) => (g ? `<span class="guven guven-${GUVEN[g] || 'yorum'}">${h(g)}</span>` : '');
+// d: 'N' = kökü Nişanyan Sözlük'te doğrulandı; 'M' = Arapça kalıp çözümlemesi (sözlükte ayrıca doğrulanmadı)
+const akrabaCipleri = (lst) => (lst || []).map((x) => `<span class="akraba${x.d === 'M' ? ' akraba-m' : ''}" title="${h(x.a || '')}${x.not ? ' — ' + h(x.not) : ''}${x.d === 'M' ? ' (kalıp çözümlemesi)' : x.d === 'N' ? ' (Nişanyan Sözlük)' : ''}">${h(x.k)}${x.not ? '<sup>*</sup>' : ''}</span>`).join('');
+const akrabaAciklama = (lst) => ((lst || []).some((x) => x.d === 'M') ? `<div class="zc-t">Düz çerçeveli kelimelerin kökü Nişanyan Sözlük'te doğrulandı; kesik çerçeveliler Arapça kalıp çözümlemesine dayanır (sözlükte ayrıca doğrulanmadı).</div>` : '');
+const akrabaNotlari = (lst) => (lst || []).filter((x) => x.not).map((x) => `<div class="zc-t">* <b>${h(x.k)}</b>: ${h(x.not)}</div>`).join('');
+const derinEtiket = () => `<div class="derin-etiket">🔎 <b>Derin okuma</b> — kelimeyi kökünün iki ucuna, çöl hayatındaki somut kökenine, Türkçede yaşayan akrabalarına, cümlenin yapısına, tarihî bağlamına ve klasik tefsirlerdeki ikinci okumalara kadar izler.<br><span>Kök ve tefsir bilgileri kaynaklıdır ve her maddenin yanında güven düzeyi yazar. <b>Sentez</b> bölümü bu kaynaklara dayanan bir yorumdur (Claude); klasik tefsir değildir.</span></div>`;
+
+async function derinKokKutusu(w, ayet) {
+  if (!w || !w.ra) return '';
+  const [d, ak] = await Promise.all([veri.derin().catch(() => null), veri.kokAkraba().catch(() => null)]);
+  const asl = d && d.kokler && d.kokler[w.ra];
+  const akr = ak && ak.kokler && ak.kokler[w.ra];
+  const yanlis = ak && (ak.yanlis || []).filter((x) => (x.sanilan || '').replace(/[\s-]/g, '') === w.ra);
+  const ayetDerin = d && ayet && gecerli && yorumBul(d.ayetler, gecerli.s.id, ayet.n);
+  if (!asl && !(akr && akr.length) && !(yanlis && yanlis.length) && !ayetDerin) return '';
+  return `<div class="kutu derin-kutu"><h3>🔎 Kökün derinliği <span class="kok-ar">${h(w.ra)}</span></h3>
+    ${asl ? `<div class="kg-baslik">Kökün ucu ${guvenRozet(asl.g)}</div>${asl.aslAr ? `<div class="derin-ar" dir="rtl" lang="ar">${h(asl.aslAr)}</div>` : ''}<div class="katman-mana">${h(asl.asl)}</div>${asl.kaynak ? `<div class="zc-t">${h(asl.kaynak)}</div>` : ''}` : ''}
+    ${akr && akr.length ? `<div class="kg-baslik" style="margin-top:10px">Türkçede yaşayan akrabaları</div><div class="akrabalar">${akrabaCipleri(akr)}</div>${akrabaNotlari(akr)}${akrabaAciklama(akr)}` : ''}
+    ${yanlis && yanlis.length ? `<div class="kg-baslik" style="margin-top:10px">Akraba sanılan ama olmayan</div>${yanlis.map((x) => `<div class="zc-t"><b>${h(x.kelime)}</b> bu kökten değil; ${h(x.dogru)}</div>`).join('')}` : ''}
+    ${ayetDerin ? `<p class="kaynak" style="margin-bottom:0"><button class="hap kucuk-hap" data-derin="1">Bu ayetin derin okuması →</button></p>` : ''}</div>`;
+}
+
+function derinKelimeHtml(x, kokler, akraba) {
+  const akr = (x.tr && x.tr.length ? x.tr.map((k) => (typeof k === 'string' ? { k } : k)) : null) || (akraba && akraba[x.kok]) || [];
+  const kk = kokler && kokler[x.kok];
+  return `<div class="derin-kel">
+    <div class="dk-ust"><span class="dk-ar" dir="rtl" lang="ar">${h(x.ar || '')}</span><span class="dk-ok">${h(x.o || '')}</span>${x.kok ? `<span class="dk-kok">kök <b dir="rtl">${h(x.kok)}</b>${x.kh ? ` · ${h(x.kh)}` : ''}</span>` : ''}${guvenRozet(x.g)}</div>
+    ${x.asl || (kk && kk.asl) ? `<div class="dk-satir"><span>Kökün ucu</span>${h(x.asl || kk.asl)}</div>` : ''}
+    ${x.somut ? `<div class="dk-satir"><span>Somut kökeni</span>${h(x.somut)}</div>` : ''}
+    ${x.not ? `<div class="dk-satir"><span>Not</span>${h(x.not)}</div>` : ''}
+    ${akr.length ? `<div class="dk-satir"><span>Türkçede</span><span class="akrabalar">${akrabaCipleri(akr)}</span></div>${akrabaNotlari(akr)}${akrabaAciklama(akr)}` : ''}
+    ${x.degil && x.degil.length ? `<div class="dk-satir dk-degil"><span>Akraba değil</span>${x.degil.map((k) => h(k)).join(' · ')}</div>` : ''}
+  </div>`;
+}
+
+function mealSatiri(ayet, yazarlar) {
+  const k = gecerli.sv.ayetler.indexOf(ayet), m = (gecerli.meal || [])[k];
+  if (!m || !m.t) return '';
+  const ad = ((yazarlar || []).find((x) => x.id === gecerli.mealId) || {}).ad || '';
+  return `<blockquote class="kitap-meal">${h(m.t)}</blockquote>${ad ? `<div class="zc-t">${h(ad)} meali</div>` : ''}`;
+}
+async function derinSekmesi(ayet) {
+  const yer = $('#sekmeIcerik');
+  yer.innerHTML = '<div class="yukleniyor">Yükleniyor…</div>';
+  const n = gecerli.s.id, ref = `${n}:${ayet.n}`;
+  let d, ak, kokler, yazarlar;
+  try { [d, ak, kokler, yazarlar] = await Promise.all([veri.derin(), veri.kokAkraba().catch(() => null), veri.kokler().catch(() => ({})), veri.yazarlar().catch(() => [])]); }
+  catch { if ($('#sekmeIcerik') === yer) yer.innerHTML = '<div class="kaynak">Derin okuma verisi yüklenemedi; bağlantıyı kontrol edin.</div>'; return; }
+  if ($('#sekmeIcerik') !== yer) return;
+  const g = yorumBul(d.ayetler, n, ayet.n);
+  const akraba = (ak && ak.kokler) || {};
+  const liste = (b, xs, f) => (xs && xs.length ? `<div class="kutu"><h3>${b}</h3>${xs.map(f).join('')}</div>` : '');
+  if (g) {
+    yer.innerHTML = `${derinEtiket()}
+      <div class="kutu"><h3>${h(g.b || 'Derin okuma')}${g.ref !== ref ? ` <span class="zc-t" style="font-weight:400;letter-spacing:0">(${h(sureAdiKisa(g.ref))})</span>` : ''}</h3>
+        ${g.m ? `<blockquote class="kitap-meal">${h(g.m)}</blockquote>${g.mk ? `<div class="zc-t">${h(g.mk)}</div>` : ''}` : mealSatiri(ayet, yazarlar)}</div>
+      ${liste('Kelimeler ve kökleri', g.kel, (x) => derinKelimeHtml(x, d.kokler, akraba))}
+      ${liste('Yapı ve belâgat', g.yapi, (x) => `<p class="yorum-metin">${h(x)}</p>`)}
+      ${liste('Tarihî bağlam', g.baglam, (x) => `<p class="yorum-metin">${h(x)}</p>`)}
+      ${liste('Klasik tefsirlerdeki okumalar', g.klasik, (x) => `<div class="zit-cift"><div class="katman-mana">${h(x.t)}</div>${x.k ? `<div class="zc-t">— ${h(x.k)}</div>` : ''}</div>`)}
+      ${g.sentez ? `<div class="kutu derin-sentez"><h3>Sentez <span class="etiket uyari" style="vertical-align:middle">Yorum · Claude</span></h3>${String(g.sentez).split(/\n\n+/).map((p) => `<p class="yorum-metin">${h(p)}</p>`).join('')}</div>` : ''}
+      ${g.soru ? `<div class="kutu"><h3>☾ Tefekkür sorusu</h3><p class="yorum-metin">${h(g.soru)}</p><button class="hap kucuk-hap" id="derinDefter">Tefekkür defterine yaz →</button></div>` : ''}
+      ${g.kaynak && g.kaynak.length ? `<details class="kutu"><summary class="kaynak" style="cursor:pointer;margin:0">Kaynaklar (${g.kaynak.length})</summary><ul class="derin-kaynak">${g.kaynak.map((k) => `<li>${k.url ? `<a href="${h(k.url)}" target="_blank" rel="noopener">${h(k.ad || k.url)}</a>` : h(k.ad)}</li>`).join('')}</ul></details>` : ''}
+      <button class="hap" id="derinSayfa" style="margin-top:4px">Yöntem ve bütün derin okumalar →</button>`;
+  } else {
+    // Henüz yazılmamış ayetlerde: kaynaklı kök kayıtlarından otomatik kök görünümü
+    const kel = (ayet.kelimeler || []).map((w, i) => ({ w, i })).filter(({ w }) => w.r && w.ra);
+    const tek = [...new Map(kel.map((x) => [x.w.ra, x])).values()];
+    yer.innerHTML = `${derinEtiket()}
+      <div class="kaynak">Bu ayet için kaynaklı derin okuma henüz hazırlanmadı. Aşağıda ayetteki kelimelerin kökleri, lügat manaları ve Türkçede yaşayan akrabaları var.</div>
+      ${tek.length ? `<div class="kutu"><h3>Ayetteki kökler</h3>${tek.map(({ w }) => {
+        const kk = kokler[w.r], asl = d.kokler && d.kokler[w.ra];
+        const manalar = kk ? manalaraBol(paragraflar(String(kk.anlam || '').split(/<strong>/)[0]).join(' ')).slice(0, 4) : [];
+        const akr = akraba[w.ra] || [];
+        return `<div class="derin-kel"><div class="dk-ust"><span class="dk-ar" dir="rtl" lang="ar">${h(w.a || '')}</span><span class="dk-ok">${h(w.o || '')} · ${h(w.t || '')}</span><span class="dk-kok">kök <b dir="rtl">${h(w.ra)}</b></span></div>
+          ${asl ? `<div class="dk-satir"><span>Kökün ucu</span>${h(asl.asl)}</div>` : ''}
+          ${manalar.length ? `<div class="dk-satir"><span>Lügatte</span>${manalar.map((m) => h(m)).join(' · ')}</div>` : ''}
+          ${akr.length ? `<div class="dk-satir"><span>Türkçede</span><span class="akrabalar">${akrabaCipleri(akr)}</span></div>` : ''}</div>`;
+      }).join('')}<p class="kaynak" style="margin-bottom:0"><span class="etiket">Otomatik</span> Lügat manaları Açık Kuran kök kaydından; Türkçe akrabalar etimoloji sözlüklerinden doğrulanmış listeden.</p></div>` : ''}
+      <button class="hap" id="derinSayfa" style="margin-top:4px">Derin okuması hazır ayetler →</button>`;
+  }
+  $('#derinSayfa').onclick = () => { panelKapat(); git('#/derin'); };
+  const df = $('#derinDefter');
+  if (df) df.onclick = () => { const s = yer.closest('#panelIcerik') && $('.sekmeler [data-s="tefekkur"]'); if (s) s.click(); };
+}
+
+async function derinGoster() {
+  $('#baslik').textContent = 'Derin okuma';
+  const ana = $('#ana'); ana.onclick = null;
+  ana.innerHTML = '<div class="yukleniyor">Yükleniyor…</div>';
+  let d, ak, bs; try { [d, ak, bs] = await Promise.all([veri.derin(), veri.kokAkraba().catch(() => null), veri.bSirri().catch(() => null)]); } catch (e) { return hataGoster(e); }
+  const sureler = await veri.sureler();
+  const sad = (s) => (sureler.find((x) => x.id === +s) || {}).ad || s;
+  const sirali = Object.entries(d.ayetler).sort(([a], [b]) => { const [s1, a1] = a.split(/[:-]/).map(Number), [s2, a2] = b.split(/[:-]/).map(Number); return s1 - s2 || a1 - a2; });
+  const gruplar = {};
+  sirali.forEach(([r, g]) => { const s = r.split(':')[0]; (gruplar[s] ||= []).push([r, g]); });
+  const akSay = ak && ak.kokler ? Object.keys(ak.kokler).length : 0;
+  ana.innerHTML = `
+    <div class="kitap-ust"><div class="kitap-ad">🔎 Derin okuma</div><div class="kitap-yazar">Kök kök, katman katman</div></div>
+    ${(d.aciklama || []).map((p) => `<p class="yorum-metin">${h(p)}</p>`).join('')}
+    ${d.mercekler && d.mercekler.length ? `<div class="bolum-baslik">${d.mercekler.length} mercek</div>${d.mercekler.map((m, i) => `<details class="tema-kart kavram"><summary><b>${i + 1}. ${h(m.ad)}</b></summary><p class="yorum-metin" style="margin:6px 0 4px">${h(m.aciklama)}</p>${m.kaynak ? `<small>${h(m.kaynak)}</small>` : ''}</details>`).join('')}` : ''}
+    ${d.etiketler && d.etiketler.length ? `<div class="bolum-baslik">Güven düzeyleri</div><div class="tema-kart">${d.etiketler.map((e) => `<div style="margin:4px 0">${guvenRozet(e.ad)} ${h(e.aciklama)}</div>`).join('')}</div>` : ''}
+    ${d.uyarilar && d.uyarilar.length ? `<div class="bolum-baslik">Dikkat edilenler</div><div class="tema-kart">${d.uyarilar.map((u) => `<p class="yorum-metin" style="margin:0 0 8px">• ${h(u)}</p>`).join('')}</div>` : ''}
+    ${bs ? `<div class="bolum-baslik">B sırrı</div><details class="tema-kart"><summary><b>B harfi, besmelenin sırrı ve “Ben B'nin altındaki noktayım” sözü</b></summary>
+      <p class="yorum-metin">${h(bs.aciklama)}</p>
+      <blockquote class="kitap-meal">${h(bs.zincir.t)}</blockquote><div class="zc-t">— ${h(bs.zincir.k)}</div>
+      <div class="kg-baslik" style="margin-top:10px">Harfin anlamı (Elmalılı)</div><blockquote class="kitap-meal">${h(bs.dil.t)}</blockquote><div class="zc-t">— ${h(bs.dil.k)}</div>
+      <div class="kg-baslik" style="margin-top:10px">“Ben B'nin altındaki noktayım”</div>${noktaHtml(bs.nokta)}
+      <p class="kaynak" style="margin-bottom:0">Bi- ile başlayan bir kelimeye (bismi, billâhi, bi-kaderin, bi'l-gaybi…) dokunduğunuzda kelime panelinde o kelimenin B sırrı okuması açılır.</p></details>` : ''}
+    <div class="bolum-baslik">Derin okuması hazır ayetler (${sirali.length})</div>
+    ${Object.entries(gruplar).map(([s, xs]) => `<div class="kg-baslik" style="margin:12px 2px 6px">${h(sad(s))}</div>${xs.map(([r, g]) => { const a = r.split(':')[1]; return `<button class="tema-kart kitap-ayet" data-r="${r}"><b>${h(sad(s))} ${a}</b><small>${h(g.b || '')}</small></button>`; }).join('')}`).join('')}
+    ${akSay ? `<p class="kaynak">Kelime panelinde ${akSay} kökün Türkçede yaşayan akrabaları gösterilir${ak.yanlis && ak.yanlis.length ? `; akraba sanılan ama olmayan ${ak.yanlis.length} kelime de ayrıca belirtilir` : ''}.</p>` : ''}
+    ${ak && ak.yanlis && ak.yanlis.length ? `<details class="tema-kart"><summary><b>Akraba sanılan ama olmayan kelimeler</b></summary>${ak.yanlis.map((x) => `<div class="zit-cift"><b>${h(x.kelime)}</b> <span class="zc-t">sanılan kök ${h(x.sanilan)}</span><div class="katman-mana">${h(x.dogru)}</div></div>`).join('')}</details>` : ''}
+    ${d.kaynaklar && d.kaynaklar.length ? `<div class="bolum-baslik">Başvurulan kaynaklar</div><ul class="derin-kaynak">${d.kaynaklar.map((k) => `<li>${k.url ? `<a href="${h(k.url)}" target="_blank" rel="noopener">${h(k.ad)}</a>` : h(k.ad)}</li>`).join('')}</ul>` : ''}`;
+  ana.onclick = (e) => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    const [s, ar] = b.dataset.r.split(':');
+    git(`#/sekme/derin/${s}/${ar.split('-')[0]}`);
+  };
+  window.scrollTo(0, 0);
+}
+
+/* ---------- B sırrı ve kelimenin geçtiği diğer ayetler ---------- */
+const HAREKE_RE = /[\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF\u0640]/g;
+// scripts/kelime-dizini.py ile aynı iskelet: harekesiz, elif birleşik, baştaki ve/fe bağlacı atılmış
+function kelIskelet(a) {
+  let s = String(a || '').replace(HAREKE_RE, '').replace(/[\u0671\u0623\u0625\u0622]/g, '\u0627').replace(/[^\u0621-\u064A]/g, '');
+  if (s.length > 2 && (s[0] === 'و' || s[0] === 'ف')) s = s.slice(1);
+  if (s.startsWith('باسم')) s = 'بسم' + s.slice(4);
+  return s;
+}
+// "Geçtiği diğer ayetler" dizininin anahtarı (scripts/kelime-dizini.py ile aynı kural): ünsüz iskeleti + şedde
+// + uzun a (ـٰ elif sayılır); kısa harekeler (i'rab) atılır. بِقَدَرٍ ile بِقَـٰدِرٍ, عَلِمَ ile عَلَّمَ ayrı kalır.
+function yerAnahtari(w) {
+  let s = String((w && w.a) || '').replace(/\u0640/g, '').replace(/\u0670/g, '\u0627')
+    .replace(/[\u064B-\u0650\u0652-\u065F\u06D6-\u06ED\u08D3-\u08FF]/g, '')
+    .replace(/[\u0671\u0623\u0625\u0622]/g, '\u0627').replace(/[^\u0621-\u064A\u0651]/g, '');
+  const ra = String((w && w.ra) || '');
+  if (s.replace(/\u0651/g, '').length > 2 && (s[0] === 'و' || s[0] === 'ف') && ra[0] !== s[0]) s = s.slice(1);
+  if (s.startsWith('باسم')) s = 'بسم' + s.slice(4);
+  return s;
+}
+// Harf-i cer B (bi) ile başlayan kelime: بِسْمِ, بِقَدَرٍ, وَبِٱلْحَقِّ, أَفَبِ…, أَبِٱللَّهِ, بِهِۦ
+// (kökün kendi ب'si olan بِئْسَ, بِضْعَ ve “baba” kökünden أَبِيهِ hariç)
+const B_BAS = /^((?:[أا]\u064E)?(?:[وف]\u064E)?)(ب\u0650)/;
+function bHarfiMi(w) {
+  const t = String((w && w.a) || ''), m = t.match(B_BAS);
+  if (!m) return false;
+  const ra = String(w.ra || '');
+  if (m[1] && !/[وف]/.test(m[1]) && /^[اأإء]/.test(ra)) return false;
+  if (ra[0] === 'ب') return kelIskelet(t.slice(m[1].length)).slice(1).includes('ب');
+  return true;
+}
+// بِ + kelimenin geri kalanı (B harfi ayrı renkte)
+// Ayrı renkli B harfi kelimeden kopmasın diye sınırlara ZWJ (U+200D) konur; ف de ب'ye bağlanır
+function bParcala(t) {
+  const ZWJ = '\u200D';
+  const m = String(t).match(/^((?:[أا]\u064E)?(?:[وف]\u064E)?)(ب[\u064B-\u065F\u0670]*)([\s\S]*)$/);
+  if (!m) return lafz(t);
+  const onFa = /ف[\u064B-\u065F]*$/.test(m[1]);
+  return (m[1] ? h(m[1]) + (onFa ? ZWJ : '') : '') + `<span class="b-harf">${onFa ? ZWJ : ''}${h(m[2])}${m[3] ? ZWJ : ''}</span>` + (m[3] ? ZWJ + lafz(m[3]) : '');
+}
+// Ayetteki kelime, okuma yazısına göre (okunuşta Latin, öbürlerinde Arapça)
+const kelimeYazi = (ayet, i, sinif = 'kok-kelime') => (okMu()
+  ? `<span class="${sinif}">${h(kelG(ayet, i))}</span>`
+  : `<span class="${sinif}" dir="rtl" lang="ar">${lafz(kelG(ayet, i))}</span>`);
+function noktaHtml(n) {
+  if (!n) return '';
+  return `<div class="nokta-soz" dir="rtl" lang="ar">${h(n.soz)}</div><div class="nokta-tr">“${h(n.tr)}”</div>
+    ${(n.maddeler || []).map((x) => `<div class="zit-cift"><div class="kg-baslik">${h(x.b)} ${guvenRozet(x.g)}</div><div class="katman-mana">${h(x.t)}</div><div class="zc-t">— ${h(x.k)}</div></div>`).join('')}
+    ${n.sentez ? `<div class="kg-baslik" style="margin-top:8px">Sentez ${guvenRozet('yorum')}</div><p class="yorum-metin">${h(n.sentez)}</p>` : ''}
+    ${n.kaynak && n.kaynak.length ? `<ul class="derin-kaynak">${n.kaynak.map((k) => `<li><a href="${h(k.url)}" target="_blank" rel="noopener">${h(k.ad)}</a></li>`).join('')}</ul>` : ''}`;
+}
+// B sırrı okuması: önce kelimenin kendisi, sonra zamir eki atılmış hâli (بربهم → برب, برحمتك → برحمة)
+const B_EKLER = ['هما', 'كما', 'هم', 'هن', 'كم', 'كن', 'نا', 'ها', 'ه', 'ك', 'ى', 'ي'];
+function bOzBul(b, isk) {
+  const kel = b.kelimeler || {};
+  if (kel[isk]) return kel[isk];
+  for (const e of B_EKLER) {
+    if (!isk.endsWith(e) || isk.length <= e.length + 2) continue;
+    const kok = isk.slice(0, -e.length);
+    if (kel[kok]) return kel[kok];
+    if (kok.endsWith('ت') && kel[kok.slice(0, -1) + 'ة']) return kel[kok.slice(0, -1) + 'ة'];
+  }
+  return null;
+}
+const alintiHtml = (x) => `<blockquote class="kitap-meal">${h(x.t)}</blockquote><div class="zc-t">— ${h(x.k)}</div>`;
+async function bSirriKutusu(w, ayet, i) {
+  if (!bHarfiMi(w)) return '';
+  const b = await veri.bSirri().catch(() => null);
+  if (!b) return '';
+  const oz = bOzBul(b, kelIskelet(w.a));
+  const anlam = w.t || w.e || '';
+  const kitapRozet = '<span class="guven guven-nakil">kitaptan</span>';
+  return `<div class="kutu b-kutu">
+    <h3>B sırrı <span class="b-harf-baslik" lang="ar">بِ</span></h3>
+    <div class="b-kelime" dir="rtl" lang="ar">${bParcala(okMu() ? ka(w, false) : kelG(ayet, i))}</div>
+    ${w.o ? `<div class="b-okunus">${h(w.o)}</div>` : ''}
+    <div class="zc-t" style="text-align:center">bi: “ile, -la, -da, -dan”${oz && oz.b ? ` · burada: ${h(oz.b)}` : ''}${anlam ? ` · kelime meali: “${h(anlam)}”` : ''}</div>
+    ${oz && oz.kitap ? `<div class="kg-baslik" style="margin-top:10px">Kitapta ${kitapRozet}</div><p class="yorum-metin">${h(oz.kitap)}</p>` : ''}
+    ${oz && oz.alinti ? oz.alinti.map(alintiHtml).join('') : ''}
+    <div class="kg-baslik" style="margin-top:10px">B sırrıyla okuma ${guvenRozet('yorum')}</div>
+    <p class="yorum-metin">${h(oz && oz.yorum ? oz.yorum : String(b.sablon || '').replace('{t}', anlam))}</p>
+    <div class="zc-t">${h(b.sablonEtiket || '')}</div>
+    <details class="b-detay"><summary>Harfin anlamı: ilsâk, musâhabet, istiâne (Elmalılı)</summary>${alintiHtml(b.dil)}</details>
+    <details class="b-detay"><summary>“B” sırrı (Ahmed Hulûsi)</summary>${alintiHtml(b.zincir)}${(b.isari || []).map(alintiHtml).join('')}</details>
+    <details class="b-detay"><summary>“Ben B'nin altındaki noktayım” sözü</summary>${noktaHtml(b.nokta)}</details>
+  </div>`;
+}
+// Aynı kelimenin (aynı yazılış) Kur'an'daki öbür yerleri: ayetin tamamı değil, yalnız kelime vurgulanır
+async function digerAyetlerKutusu(w, ayet, i) {
+  const dz = await veri.kelimeYer().catch(() => null);
+  const n = gecerli.s.id, isk = yerAnahtari(w);
+  const diger = (dz && dz[isk] ? dz[isk].split(' ') : []).filter((r) => r !== `${n}:${ayet.n}:${i}`);
+  if (!diger.length) return '';
+  return `<div class="kutu diger-kutu"><h3>${kelimeYazi(ayet, i)} kelimesinin geçtiği diğer ayetler (${diger.length})</h3>
+    <div class="kaynak" style="margin:0 0 6px">Aynı kelime Kur'an'ın bu ayetlerinde de geçiyor; her ayette yalnız kelime vurgulanır. Dokununca o ayete gidilir ve kelime seçili kalır.</div>
+    <div class="diger-liste" data-yerler="${diger.join(' ')}"></div>
+    <button class="hap kucuk-hap" data-dahad hidden></button></div>`;
+}
+async function digerDoldur(kutu) {
+  const liste = kutu.querySelector('.diger-liste');
+  if (!liste || liste._yukleniyor) return;
+  liste._yukleniyor = true;
+  const yerler = liste.dataset.yerler.split(' ');
+  const bas = liste.querySelectorAll('.da-satir').length, son = Math.min(yerler.length, bas + 8);
+  const parca = yerler.slice(bas, son).map((r) => r.split(':').map(Number));
+  const cm = new Map(await Promise.all([...new Set(parca.map(([s]) => s))].map((s) => baglam(s).then((c) => [s, c]).catch(() => [s, null]))));
+  const ok = okMu();
+  liste.insertAdjacentHTML('beforeend', parca.map(([s, a, i]) => {
+    const c = cm.get(s), ay = c && c.sv.ayetler.find((x) => x.n === a);
+    if (!ay || !ay.kelimeler[i]) return '';
+    return ile(c, () => {
+      const gr = kelGrubu(ay), gi = Math.max(0, gr.findIndex(([g0, g1]) => i >= g0 && i < g1));
+      const lo = Math.max(0, gi - 4), hi = Math.min(gr.length, gi + 5);
+      const metin = gr.slice(lo, hi).map(([g0], x) => (lo + x === gi ? `<mark>${lafz(kel(ay, g0))}</mark>` : lafz(kel(ay, g0)))).join(' ');
+      return `<button class="da-satir" data-kgit="${s}:${a}:${i}"><span class="da-ref">${h(c.s.ad)} ${s}:${a}</span><span class="da-ar" ${ok ? 'dir="ltr"' : 'dir="rtl" lang="ar"'}>${lo > 0 ? '… ' : ''}${metin}${hi < gr.length ? ' …' : ''}</span><span class="da-t">“${h(ay.kelimeler[i].t || ay.kelimeler[i].e || '')}”</span></button>`;
+    });
+  }).join(''));
+  const daha = kutu.querySelector('[data-dahad]');
+  daha.hidden = son >= yerler.length;
+  daha.textContent = `Daha fazla göster (${yerler.length - son})`;
+  liste._yukleniyor = false;
+}
+function digerBagla(alan) {
+  const kutu = alan.querySelector('.diger-kutu');
+  if (!kutu) return;
+  digerDoldur(kutu);
+  kutu.onclick = (e) => {
+    if (e.target.closest('[data-dahad]')) return digerDoldur(kutu);
+    const b = e.target.closest('[data-kgit]'); if (!b) return;
+    const [s, a, i] = b.dataset.kgit.split(':').map(Number);
+    const c = baglamHemen(s), ay = c && c.sv.ayetler.find((x) => x.n === a);
+    panelKapat();
+    kelimeyeGit(s, a, i, kelAnahtar(ay && ay.kelimeler[i]));
+  };
+}
+// Rota #/k/sure/ayet/kelime (ya da #/k/sure/ayet/-/kök): sayfayı aç, ayeti değil kelimeyi vurgula
+async function kelimeRotasi(s, a, i, kok) {
+  await sureGoster(s, a, null, true);
+  let c; try { c = await baglam(s); } catch { return; }
+  const ay = c.sv.ayetler.find((x) => x.n === a);
+  if (!ay) return;
+  if (!(i >= 0) && kok) i = ay.kelimeler.findIndex((w) => w.r === kok);
+  if (!(i >= 0) || !ay.kelimeler[i]) return;
+  kelSec({ s, a, i, k: kelAnahtar(ay.kelimeler[i]) });
+  const g = ile(c, () => grupBasi(ay, i));
+  const kap = okuyucuAcik() ? okuyucu.slot[1] : document;
+  const el = kap.querySelector(`.ayet[data-r="${s}:${a}"] .k[data-i="${g}"]`);
+  if (el && !(okuyucuAcik() && ayar.mushaf)) el.scrollIntoView({ block: 'center' });
+}
+
 /* ---------- günün ayeti ---------- */
 async function gununAyeti(kap) {
   const gun = Math.floor((Date.now() + 3 * 36e5) / 864e5);
@@ -1790,6 +2086,8 @@ async function ayarAc() {
       • Okunuş: Açık Kuran (ayet ve kelime okunuşları).<br>
       • Arapça metin: Diyanet (Türkiye) mushaf yazımı (alperenugus/Kuran, CC BY 4.0), SIL Scheherazade New yazı tipiyle; şeddeli esre Türkiye mushaflarındaki gibi harfin altında.<br>
       • 📖 Kitap sekmesi: Ahmed Hulûsi, <i>Hz. Muhammed Neyi “Oku”du?</i> (eser, telif hakkı olmadığını ve aslına sadık kalmak kaydıyla çoğaltılabileceğini belirtir). Meal cümleleri kitaptan olduğu gibi; açıklamalar Claude'un özetidir.<br>
+      • <b>🔎 Derin</b> sekmesinde kök bilgileri (İbn Fâris, Lisânü'l-Arab, Râgıb), klasik tefsir okumaları ve Türkçe akrabalar kaynaklarıyla ve güven düzeyleriyle verilir; <b>Sentez</b> bölümü Claude'un yorumudur ve öyle etiketlenir.<br>
+      • <b>B sırrı</b> kutusunda (bi- ile başlayan kelimeler) Elmalılı ve Ahmed Hulûsi alıntıları kaynaklarıyla verilir; “B sırrıyla okuma” satırları Claude'un çerçeve yorumudur.<br>
       • <b>Zıtlık</b> sekmesindeki yorumlar, kök okumaları ve zıt çift notları, “her şey zıttıyla bilinir” düşünce yapısına göre <b>yapay zekâ (Claude)</b> ile yazılmıştır; klasik tefsir değildir ve her yerde böyle etiketlenir. Diğer sekmelerde yapay zekâ ile üretilmiş dinî yorum yoktur; makine çevirisi yalnızca istenirse ve etiketli gösterilir.</div></div>`);
   // okurken ayar değişince aynı sayfada / ayette kalınır
   const okumaYenile = () => {
@@ -1852,7 +2150,7 @@ function secimUygula() {
     if (el.classList.contains('m')) el.classList.toggle('tekrar-var', okMu() && ayetteTekrarMi(n, a));
   });
 }
-const okumaRotasi = () => /^#\/(s|sayfa|sekme|tefekkur)\//.test(location.hash) || okuyucuAcik();
+const okumaRotasi = () => /^#\/(s|sayfa|sekme|tefekkur|k)\//.test(location.hash) || okuyucuAcik();
 function kelSec(x) {
   seciliKel = x && x.k ? x : null;
   depo.koy('seciliKel', seciliKel);
@@ -1888,12 +2186,12 @@ function seritHtml(yerler, A, aktif) {
     <div class="serit-uc"><span>1. ayet</span><span>${A}. ayet</span></div>`;
 }
 function kelimeyeGit(s, a, i, k) {
-  kelSec({ s, a, i, k });
   const ref = `${s}:${a}`;
-  isaretle(ref);
-  const el = !okuyucuAcik() && /^#\/(s|sayfa)\//.test(location.hash) && gecerli && gecerli.s.id === s && document.querySelector(`#ana .ayet[data-r="${ref}"]`);
+  if (isaret && isaret !== ref) isaretle(null); // ayet değil kelime vurgulanır (isaretle(null) seçimi de sıfırlar; önce o)
+  kelSec({ s, a, i, k });
+  const el = !okuyucuAcik() && /^#\/(s|sayfa|k)\//.test(location.hash) && gecerli && gecerli.s.id === s && document.querySelector(`#ana .ayet[data-r="${ref}"]`);
   if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-  git(`#/s/${s}/${a}`);
+  git(`#/k/${s}/${a}/${i}`);
 }
 
 /* kelime panelindeki “bu surede tekrarı” kutusu */

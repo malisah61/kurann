@@ -401,3 +401,60 @@ body.okuyucu-modu .secim-cubuk{bottom:calc(60px + env(safe-area-inset-bottom))}
 .anlam-seyri{display:flex;flex-wrap:wrap;gap:6px}
 .as-cip{font-family:var(--govde);font-size:14px;padding:3px 10px;border-radius:999px;background:var(--zemin);border:1px solid var(--cizgi)}
 .as-cip small{color:var(--altin);font-weight:600}
+/* ---------- derin okuma ---------- */
+.derin-cip{border-color:#2f6f6a;background:var(--kart);color:#1f5752;font-weight:600}
+html[data-tema="koyu"] .derin-cip{color:#9fd3cc;border-color:#5c9c95}
+.derin-etiket{font-size:13.5px;line-height:1.45;background:var(--vurgu);border-left:3px solid #2f6f6a;border-radius:10px;padding:9px 11px;margin:2px 0 10px}
+.derin-etiket span{color:var(--soluk);font-size:12.5px}
+.derin-kel{padding:9px 0;border-bottom:1px solid var(--cizgi)}
+.derin-kel:last-child{border-bottom:0}
+.dk-ust{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:4px}
+.dk-ar{font-family:var(--ar-font);font-size:26px;line-height:1.6;color:var(--ana2)}
+.dk-ok{font-style:italic;color:var(--soluk);font-size:14px}
+.dk-kok{font-size:12.5px;color:var(--soluk)}
+.dk-kok b{font-family:var(--ar-font);font-size:17px;color:var(--yazi);font-weight:400}
+.dk-satir{font-family:var(--govde);font-size:15px;line-height:1.5;margin:3px 0}
+.dk-satir>span:first-child{display:inline-block;min-width:92px;font-family:var(--arayuz);font-size:12px;color:var(--altin);font-weight:700;letter-spacing:.03em;margin-right:6px}
+.akrabalar{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle}
+.akraba{display:inline-block;font-family:var(--arayuz);font-size:13px;padding:2px 9px;border-radius:999px;background:var(--kart);border:1px solid #2f6f6a;color:var(--yazi)}
+.akraba sup{color:#b0731f}
+.guven{display:inline-block;font-size:11px;padding:1px 7px;border-radius:6px;font-weight:600;letter-spacing:.02em}
+.guven-sabit{background:#dcefe6;color:#1d5c40}
+.guven-nakil{background:#e3e8f7;color:#2b3f7a}
+.guven-yorum{background:#f6e2b8;color:#7a5410}
+html[data-tema="koyu"] .guven-sabit{background:#1f3a2e;color:#9fd8bd}
+html[data-tema="koyu"] .guven-nakil{background:#232c47;color:#aebcf0}
+html[data-tema="koyu"] .guven-yorum{background:#3a2f17;color:#f0cf8a}
+.derin-sentez{border-left:3px solid #b0731f}
+.derin-ar{font-family:var(--ar-font);font-size:19px;line-height:1.7;color:var(--soluk)}
+.derin-kaynak{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5;word-break:break-word}
+.derin-kaynak a{color:var(--ana2)}
+.akraba.akraba-m{border-style:dashed;border-color:var(--soluk)}
+.guven-aktarim{background:#e0f0ee;color:#1f5752}
+.guven-tartisma{background:#f6dede;color:#7a2a2a}
+html[data-tema="koyu"] .guven-aktarim{background:#1d3634;color:#9fd3cc}
+html[data-tema="koyu"] .guven-tartisma{background:#3d2222;color:#f0b0b0}
+.dk-degil{font-size:14px;color:var(--soluk)}
+/* B sırrı kutusu */
+.b-kutu h3{display:flex;align-items:center;gap:8px}
+.b-harf-baslik{font-family:var(--ar-font);font-size:26px;color:var(--altin);line-height:1}
+.b-kelime{font-family:var(--ar-font);font-size:40px;line-height:1.9;text-align:center;margin:4px 0 0}
+.b-kelime .b-harf{color:var(--altin)}
+.b-okunus{text-align:center;font-style:italic;color:var(--ana2);font-size:15px;margin-bottom:4px}
+.b-detay{margin-top:10px;border-top:1px dashed var(--cizgi);padding-top:8px}
+.b-detay summary{cursor:pointer;font-size:14px;color:var(--ana2);font-weight:600}
+.b-detay[open] summary{margin-bottom:6px}
+.nokta-soz{font-family:var(--ar-font);font-size:28px;line-height:1.9;text-align:center;color:var(--ana2)}
+.nokta-tr{text-align:center;font-style:italic;margin-bottom:8px}
+/* kelimenin geçtiği diğer ayetler: yalnız kelime vurgulanır */
+.kok-kelime{font-family:var(--ar-font);font-size:26px;color:var(--ana2);font-weight:400}
+body.yazi-okunus .kok-kelime{font-family:var(--govde);font-size:18px;font-style:italic}
+.kok-ok{font-weight:400;color:var(--soluk);font-size:14px}
+.diger-liste{display:flex;flex-direction:column;gap:6px}
+.da-satir{display:block;width:100%;text-align:right;background:var(--zemin);border:1px solid var(--cizgi);border-radius:10px;padding:6px 10px;cursor:pointer;color:inherit}
+.da-ref{display:block;text-align:left;font-size:12.5px;color:var(--soluk)}
+.da-ar{display:block;font-family:var(--ar-font);font-size:22px;line-height:2;color:var(--yazi)}
+.da-ar[dir="ltr"]{text-align:left;font-family:var(--govde);font-size:15.5px;line-height:1.6;font-style:italic}
+.da-ar mark{background:var(--secili);border-radius:6px;padding:0 3px;font-style:normal}
+.da-t{display:block;text-align:left;font-size:13.5px;color:var(--ana2)}
+.diger-kutu [data-dahad]{margin-top:8px}
