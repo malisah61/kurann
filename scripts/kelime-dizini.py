@@ -30,8 +30,8 @@ def iskelet(a, ra=None):
     s = (a or '').replace('\u0640', '').replace('\u0670', '\u0627')
     s = HAREKE.sub('', s).translate(ELIF)
     s = re.sub('[^\u0621-\u064A\u0651]', '', s)
-    # baştaki ve/fe bağlacı (kökün kendi harfi değilse)
-    if len(s.replace(SEDDE, '')) > 2 and s[0] in 'وف' and not (ra and ra[0] == s[0]):
+    # baştaki ve/fe bağlacı: üstünlü وَ / فَ ve kökün kendi harfi değilse (فِرْعَوْن, فِيهِ, وَجَدَ korunur)
+    if len(s.replace(SEDDE, '')) > 2 and re.match('^[وف]\u064E', a or '') and s[0] in 'وف' and not (ra and ra[0] == s[0]):
         s = s[1:]
     # besmeledeki بسم elifsiz, öbür yerlerdeki باسم elifli yazılır: aynı kelime
     if s.startswith('باسم'):
