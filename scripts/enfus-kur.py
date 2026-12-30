@@ -7,8 +7,14 @@ Kaynak: scripts/enfus/*.py (her modülde KAYITLAR listesi).
 
 Denetimler: kimlik tekliği, ilişkilerin varlığı, işârî alıntının (ar) o eserin o ayet kaydında
 gerçekten geçmesi (harekesiz karşılaştırma), aralıkların geçerliliği.
+
+Esmâ kayıtları ('esma': data/esma.json'daki ad): yerleri uygulamanın kendi esmaBul() kuralıyla bulunur
+(scripts/esma-yer.mjs, Node gerekir); bul.ek ile kuralın kaçırdığı açık yerler eklenir, bul.haric ile
+isim olmayan yerler (ör. 79:24'te Firavun'un "rabbukumu'l-a'lâ" iddiası) çıkarılır.
+Gazâlî alıntıları, GAZALI_METIN ortam değişkeni OpenITI metnini (0505Ghazali.MaqsadAsna.Shamela0006465-ara1)
+gösteriyorsa onunla denetlenir ve özgün yazımla yazılır.
 """
-import importlib.util, json, os, re, sys, glob
+import importlib.util, json, os, re, sys, glob, subprocess
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERI = os.path.join(KOK, 'data')
@@ -66,6 +72,37 @@ def isari_metin(eser, s, a):
 
 HATA, UYARI = [], []
 
+# --- Gazâlî, el-Maksadü'l-esnâ (isteğe bağlı denetim) ---
+_GZ = None
+
+
+def gazali_metin():
+    global _GZ
+    if _GZ is None:
+        f = os.environ.get('GAZALI_METIN')
+        if not f or not os.path.exists(f):
+            _GZ = False
+        else:
+            t = open(f, encoding='utf-8').read()
+            t = re.sub(r'PageV\d+P\d+|\bms\d+\b', ' ', t)
+            t = re.sub(r'(?m)^\s*(#+\s*\|*|~~)\s*', ' ', t)
+            t = re.sub(r'\s+', ' ', t)
+            _GZ = (t,) + norm_harita(t.replace('ؤ', 'و').replace('ئ', 'ي'))
+    return _GZ
+
+
+def gazali_alinti(ar):
+    g = gazali_metin()
+    if not g: return ar
+    t, n, yer = g
+    q = norm_harita(ar.replace('ؤ', 'و').replace('ئ', 'ي'))[0].strip()
+    i = n.find(q)
+    if i < 0:
+        HATA.append(f'Gazâlî alıntısı bulunamadı: {ar[:60]}'); return ar
+    j = yer[i + len(q) - 1] + 1
+    while j < len(t) and HAR.match(t[j]): j += 1
+    return t[yer[i]:j].strip()
+
 
 def alinti_bul(eser, s, a, ar):
     t = isari_metin(eser, s, a)
@@ -79,6 +116,61 @@ def alinti_bul(eser, s, a, ar):
     if i < 0:
         HATA.append(f'{eser} {s}:{a} alıntı bulunamadı: {ar[:60]}'); return None
     return t2[yer[i]: yer[i + len(q) - 1] + 1].strip()
+
+
+# --- Esmâ ---
+ESMA = {x['ad']: x for x in json.load(open(os.path.join(VERI, 'esma.json'), encoding='utf-8'))['isimler']}
+
+
+def esma_norm(t):
+    """app.js normE ile aynı: harekeler atılır, elifler birleşir, ی → ي, ة → ه, harf dışı atılır."""
+    t = re.sub('[\u0610-\u061A\u064B-\u0670\u06D6-\u06ED\u0640]', '', t or '')
+    t = re.sub('[ٱأإآ]', 'ا', t).replace('ی', 'ي').replace('ة', 'ه')
+    return re.sub('[^\u0621-\u064A]', '', t)
+
+
+def esma_eslesir(w, bicimler):
+    t = esma_norm(w.get('ai') or w.get('a'))
+    ad = {t}
+    if len(t) >= 3 and t[0] in 'وف': ad.add(t[1:])
+    for c in list(ad):
+        for on in ('بال', 'لل', 'ال', 'ب', 'ل'):
+            if c.startswith(on) and len(c) - len(on) >= 2: ad.add(c[len(on):])
+    for c in list(ad):
+        for son in ('كم', 'هم', 'ه', 'ك', 'نا', 'ا'):
+            if c.endswith(son) and len(c) - len(son) >= 2: ad.add(c[:-len(son)])
+    return bool(ad & set(bicimler))
+
+
+def esma_yerleri(kayitlar, sureler, yer):
+    """Esmâ kayıtlarının yerleri: uygulamanın esmaBul() kuralı (scripts/esma-yer.mjs) + bul.ek − bul.haric."""
+    if not any(k.get('esma') for k in kayitlar): return
+    try:
+        cikti = subprocess.run(['node', os.path.join(KOK, 'scripts', 'esma-yer.mjs')], capture_output=True, text=True, check=True).stdout
+        EY = json.loads(cikti)
+    except Exception as e:
+        HATA.append(f'scripts/esma-yer.mjs çalıştırılamadı (Node gerekir): {e}'); return
+    for k in kayitlar:
+        ad = k.get('esma')
+        if not ad: continue
+        if ad not in ESMA:
+            HATA.append(f"{k['id']}: esma.json'da '{ad}' yok"); continue
+        if k['tur'] != 'esma': HATA.append(f"{k['id']}: esma alanı var ama tür esma değil")
+        b = k.get('bul', {})
+        haric = set(b.get('haric', []))
+        L = [r for r in (EY.get(ad) or '').split() if r.rsplit(':', 1)[0] not in haric]
+        for r in b.get('ek', []):
+            s_, a_ = map(int, r.split(':'))
+            ayet = next((x for x in sureler[s_]['ayetler'] if x['n'] == a_), None)
+            bulunan = [i for i, w in enumerate((ayet or {}).get('kelimeler') or []) if esma_eslesir(w, ESMA[ad]['f'])]
+            if not bulunan: HATA.append(f"{k['id']}: {r} ayetinde {ad} bulunamadı"); continue
+            if any(x.rsplit(':', 1)[0] == r for x in L): UYARI.append(f"{k['id']}: {r} zaten bulunuyordu (ek gereksiz)")
+            L += [f'{r}:{i}' for i in bulunan if f'{r}:{i}' not in L]
+        for r in haric:
+            if not any(x.rsplit(':', 1)[0] == r for x in (EY.get(ad) or '').split()): UYARI.append(f"{k['id']}: haric {r} zaten yoktu")
+        L.sort(key=lambda r: tuple(map(int, r.split(':'))))
+        if L: yer['kel'][k['id']] = L
+        k['anlam'] = ESMA[ad]['anlam']
 
 
 # --- Kur'an kelimeleri ---
@@ -124,6 +216,8 @@ def main():
             if not k.get(x): HATA.append(f"{k['id']}: {x} yok")
         for o in k.get('okumalar', []):
             if o['k'] not in ESERLER: HATA.append(f"{k['id']}: eser {o['k']}")
+            if o['k'] == 'gazali' and o.get('ar'):
+                o['ar'] = gazali_alinti(o['ar'])
             if o['k'] in ISARI:
                 s, a = map(int, o['r'].split(':'))
                 if o.get('ar'):
@@ -150,6 +244,7 @@ def main():
                 for kid, ps in kaliplar.items():
                     if ps and any(p.match(isk) for p in ps) and f"{n}:{a['n']}" not in haric[kid]:
                         yer['kel'].setdefault(kid, []).append(f"{n}:{a['n']}:{i}")
+    esma_yerleri(kayitlar, sureler, yer)
     for k in kayitlar:
         ar = k.get('bul', {}).get('aralik', [])
         for x in ar:
@@ -184,6 +279,7 @@ def main():
 ACIKLAMA = [
     "Kur'an, ayetlerini “hem dış dünyada (âfâk) hem insanın kendi nefsinde (enfüs)” göstereceğini söyler (Fussilet 41:53). Ehl-i işaret bu yüzden Kur'an'daki her kıssayı, kişiyi, mekânı ve tasviri bir de insanın iç dünyasında okumuştur: Mûsâ kalp, Firavun nefs-i emmâre, Mısır beden şehri…",
     "B sırrıyla bakınca bu okuma bir adım daha ilerler: anlatılan her şey, O'nun isimlerinin anlamları olarak insanın kendi varlığında bulunur ve oradan açığa çıkar. Kıssa dışarıda bir kez yaşanmış bir olay olduğu kadar, okuyanın içinde her an yaşanan bir hâldir.",
+    "Esmâ-i Hüsnâ bölümünde her ismin insandaki karşılığı, Gazâlî'nin el-Maksadü'l-esnâ'sında isimlerin ardına eklediği “tenbîh”lerden, yani kulun o isimden payını anlatan kısımlardan aktarılır; Gazâlî'de bulunmayan isimlerde Kâşânî, Kuşeyrî ve Necmiyye'nin o ismin geçtiği ayetlerdeki okumaları kullanılır. Gazâlî'nin kendi ölçüsüyle: isimlerin anlamları Allah'ın sıfatlarıdır ve başkasının sıfatı olmaz; kulda onlara uygun düşen bir pay hâsıl olur.",
     "Bu katmandaki işârî okumalar klasik eserlerin Arapça asıllarından alınmıştır; her okumanın eseri ve ayeti gösterilir, Arapça cümlesi denetlenerek konur ve Tasavvufî sekmesinde tamamı okunabilir. “B sırrıyla”, “Hikmeti” ve tefekkür soruları ise bu okumalara dayanan yorumlardır (Claude) ve öyle etiketlenir.",
     "Ölçü: İşârî okuma ayetin zahirini kaldırmaz. Kâşânî Kehf'teki Mûsâ–Hızır kıssasına başlarken bunu açıkça söyler: “Zahiri kıssalarda anlatıldığı gibidir ve mucizeleri inkâra yol yoktur; bâtınına gelince…” (Te'vîlât, 18:60).",
 ]

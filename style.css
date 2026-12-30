@@ -466,6 +466,7 @@ body.yazi-okunus .kok-kelime{font-family:var(--govde);font-size:18px;font-style:
 .enfus-ad{font-size:19px;font-weight:700;color:var(--ana2)}
 .enfus-ar{font-family:var(--ar-font);font-size:22px;color:var(--yazi);margin-left:auto}
 .enfus-insanda{margin:6px 0 4px;padding:6px 10px;background:var(--vurgu);border-radius:10px;font-weight:600;line-height:1.45}
+.enfus-anlam{margin-top:4px;font-size:13.5px;color:var(--soluk);font-style:italic}
 .enfus-okuma{margin-top:8px;padding-top:6px;border-top:1px dashed var(--cizgi)}
 .enfus-okuma:first-of-type{border-top:0}
 .enfus-ara{width:100%;box-sizing:border-box;margin:10px 0 4px;padding:10px 12px;border-radius:12px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);font:inherit}

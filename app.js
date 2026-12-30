@@ -415,7 +415,7 @@ function kartHtml(c, a, k, ek, idli) {
       }).join('')
       : `<span class="k"><span class="ka">${h(aa(a))}</span></span>`;
     const tema = temaD[ref] || [], yb = yorumBul(yorumlar, n, a.n), kb = kitap && yorumBul(kitap.ayetler, n, a.n), db = derin && yorumBul(derin.ayetler, n, a.n);
-    const en = enfus && enfusAyette(enfus, n, a.n), eb = en && [...en.aralik, ...en.kel].map((id) => enfus.byId.get(id)).filter(Boolean);
+    const en = enfus && enfusAyette(enfus, n, a.n), eb = en && [...en.aralik, ...en.kel].map((id) => enfus.byId.get(id)).filter(Boolean).sort((x, y) => (x.tur === 'esma') - (y.tur === 'esma'));
     const yi = yerImleri.includes(ref);
     return `<article class="ayet${ayetSinif(n, a.n)}"${idli ? ` id="a${a.n}"` : ''} data-s="${n}" data-k="${k}" data-r="${ref}">
       <div class="ayet-kelimeler">${kelHtml}<span class="ayet-no">${a.n}</span></div>
@@ -1693,7 +1693,7 @@ async function kitapGoster(id) {
 /* ---------- derin okuma: kök kök, katman katman (kaynaklı; sentez bölümü yorumdur) ---------- */
 // data/derin.json: { aciklama, mercekler[], etiketler[], uyarilar[], kokler{ "شعر": {asl, aslAr, kaynak} }, ayetler{ "53:49": {...} } }
 // data/kok-akraba.json: { kokler{ "شعر": [{k, a, not}] }, yanlis[{kelime, sanilan, dogru, kaynak}] }
-const GUVEN = { 'sözlükte sabit': 'sabit', 'sözlük aktarımı': 'aktarim', 'tefsirde nakledilen': 'nakil', 'tartışmalı': 'tartisma', 'yorum': 'yorum' };
+const GUVEN = { 'sözlükte sabit': 'sabit', 'sözlük aktarımı': 'aktarim', 'tefsirde nakledilen': 'nakil', 'klasik eserde': 'nakil', 'tartışmalı': 'tartisma', 'yorum': 'yorum' };
 const guvenRozet = (g) => (g ? `<span class="guven guven-${GUVEN[g] || 'yorum'}">${h(g)}</span>` : '');
 // d: 'N' = kökü Nişanyan Sözlük'te doğrulandı; 'M' = Arapça kalıp çözümlemesi (sözlükte ayrıca doğrulanmadı)
 const akrabaCipleri = (lst) => (lst || []).map((x) => `<span class="akraba${x.d === 'M' ? ' akraba-m' : ''}" title="${h(x.a || '')}${x.not ? ' — ' + h(x.not) : ''}${x.d === 'M' ? ' (kalıp çözümlemesi)' : x.d === 'N' ? ' (Nişanyan Sözlük)' : ''}">${h(x.k)}${x.not ? '<sup>*</sup>' : ''}</span>`).join('');
@@ -2005,7 +2005,7 @@ function enfusOkumaHtml(E, o) {
 function enfusKartHtml(E, k, kisa) {
   const t = enfusTur(E, k);
   const ust = `<div class="enfus-ust"><span class="enfus-tur">${t.simge || ''} ${h(t.ad || '')}</span><span class="enfus-ad">${h(k.ad)}</span>${k.ar ? `<span class="enfus-ar" dir="rtl" lang="ar">${h(k.ar)}</span>` : ''}</div>
-    <div class="enfus-insanda">🪞 ${h(k.insanda)}</div>`;
+    ${k.anlam ? `<div class="enfus-anlam">${h(k.anlam)}</div>` : ''}<div class="enfus-insanda">🪞 ${h(k.insanda)}</div>`;
   if (kisa) {
     return `<div class="kutu enfus-kart">${ust}${k.okumalar && k.okumalar[0] ? enfusOkumaHtml(E, k.okumalar[0]) : ''}
       ${k.b ? `<div class="kg-baslik">B sırrıyla ${guvenRozet('yorum')}</div><p class="yorum-metin">${h(k.b)}</p>` : ''}
@@ -2015,7 +2015,7 @@ function enfusKartHtml(E, k, kisa) {
   const iliski = (k.iliski || []).map((id) => E.byId.get(id)).filter(Boolean).map((x) => `<button class="tema-cip" data-enfus="${h(x.id)}">${enfusTur(E, x).simge || ''} ${h(x.ad)}</button>`).join('');
   return `<div class="kutu enfus-kart">${ust}
     ${roller ? `<div class="kg-baslik" style="margin-top:10px">Kıssadaki roller</div><div class="tema-cipler">${roller}</div>` : ''}
-    ${(k.okumalar || []).length ? `<div class="kg-baslik" style="margin-top:10px">Ehl-i işaretin okuması ${guvenRozet('tefsirde nakledilen')}</div>${k.okumalar.map((o) => enfusOkumaHtml(E, o)).join('')}` : ''}
+    ${(k.okumalar || []).length ? `<div class="kg-baslik" style="margin-top:10px">${k.tur === 'esma' ? `Kulun bu isimden payı ${guvenRozet('klasik eserde')}` : `Ehl-i işaretin okuması ${guvenRozet('tefsirde nakledilen')}`}</div>${k.okumalar.map((o) => enfusOkumaHtml(E, o)).join('')}` : ''}
     ${(k.alinti || []).map((x) => `<blockquote class="kitap-meal">${h(x.t)}</blockquote><div class="zc-t">— ${x.url ? `<a href="${h(x.url)}" target="_blank" rel="noopener">${h(x.k)}</a>` : h(x.k)}</div>`).join('')}
     ${k.b ? `<div class="kg-baslik" style="margin-top:10px">B sırrıyla ${guvenRozet('yorum')}</div><p class="yorum-metin">${h(k.b)}</p>` : ''}
     ${k.hikmet ? `<div class="kg-baslik" style="margin-top:10px">Hikmeti ${guvenRozet('yorum')}</div><p class="yorum-metin">${h(k.hikmet)}</p>` : ''}
@@ -2031,11 +2031,13 @@ async function enfusSekmesi(ayet) {
   try { E = await enfusHazir(); } catch (e) { yer.innerHTML = '<p class="bos">Enfüs verisi yüklenemedi.</p>'; return; }
   const n = gecerli.s.id, en = enfusAyette(E, n, ayet.n);
   const kissa = en.aralik.map((id) => E.byId.get(id)).filter(Boolean);
-  const kel = en.kel.map((id) => E.byId.get(id)).filter(Boolean);
-  yer.innerHTML = `<p class="kaynak">🪞 <b>Enfüs</b> — ayetteki kıssanın, kişilerin, mekânların ve tasvirlerin insandaki karşılığı. İşârî okumalar klasik eserlerin Arapça asıllarından; “B sırrıyla” ve “Hikmeti” Claude'un yorumudur.</p>
+  const tum = en.kel.map((id) => E.byId.get(id)).filter(Boolean);
+  const kel = tum.filter((k) => k.tur !== 'esma'), isim = tum.filter((k) => k.tur === 'esma');
+  yer.innerHTML = `<p class="kaynak">🪞 <b>Enfüs</b> — ayetteki kıssanın, kişilerin, mekânların, tasvirlerin ve isimlerin insandaki karşılığı. Okumalar klasik eserlerin Arapça asıllarından; “B sırrıyla” ve “Hikmeti” Claude'un yorumudur.</p>
     ${kissa.map((k) => enfusKartHtml(E, k, false)).join('')}
     ${kel.map((k) => enfusKartHtml(E, k, true)).join('')}
-    ${!kissa.length && !kel.length ? '<p class="bos">Bu ayet için henüz bir enfüs kaydı yok. Katalog büyüdükçe eklenecek.</p>' : ''}
+    ${isim.length ? `<div class="bolum-baslik">✦ Ayetteki isimler: kuldaki karşılığı</div>${isim.map((k) => enfusKartHtml(E, k, true)).join('')}` : ''}
+    ${!kissa.length && !tum.length ? '<p class="bos">Bu ayet için henüz bir enfüs kaydı yok. Katalog büyüdükçe eklenecek.</p>' : ''}
     <button class="hap" id="enfusTum">🪞 Bütün karşılıklar</button>`;
   yer.onclick = (e) => { enfusTikla(e); };
   $('#enfusTum').onclick = () => { panelKapat(); git('#/enfus'); };
@@ -2052,6 +2054,7 @@ async function enfusGoster(id) {
   try { [E, sureler] = await Promise.all([enfusHazir(), veri.sureler()]); } catch (e) { return hataGoster(e); }
   const sad = (s) => ((sureler.find((x) => x.id === s) || {}).ad || s);
   window.scrollTo(0, 0);
+  $('#baslik').textContent = '🪞 İnsandaki karşılıklar';
   if (id) {
     const k = E.byId.get(decodeURIComponent(id));
     if (!k) { ana.innerHTML = '<p class="bos">Kayıt bulunamadı.</p>'; return; }
@@ -2071,10 +2074,10 @@ async function enfusGoster(id) {
     return;
   }
   const gruplar = (E.d.turler || []).map((t) => [t, E.d.kayitlar.filter((k) => k.tur === t.id)]).filter(([, L]) => L.length);
-  ana.innerHTML = `<div class="kitap-ust"><div class="kitap-ad">🪞 İnsandaki karşılıklar</div><div class="kitap-yazar">Enfüs — Kur'an'daki kıssa, kişi, mekân, mesel ve tasvirler insanın içinde</div></div>
+  ana.innerHTML = `<div class="kitap-ust"><div class="kitap-ad">🪞 İnsandaki karşılıklar</div><div class="kitap-yazar">Enfüs — Kur'an'daki kıssa, kişi, mekân, mesel, tasvir ve isimler insanın içinde</div></div>
     ${(E.d.aciklama || []).map((p) => `<p class="yorum-metin">${h(p)}</p>`).join('')}
-    <input id="enfusAra" class="enfus-ara" type="search" placeholder="Ara: Firavun, kalp, deniz, nefis…" autocomplete="off">
-    <div id="enfusListe">${gruplar.map(([t, L]) => `<section class="enfus-grup"><div class="bolum-baslik">${t.simge} ${h(t.ad)} (${L.length})</div><div class="enfus-liste">${L.map((k) => `<button class="enfus-satir" data-enfus="${h(k.id)}" data-ara="${h(`${k.ad} ${k.insanda} ${k.ar || ''}`.toLocaleLowerCase('tr'))}"><b>${h(k.ad)}</b><span>${h(k.insanda)}</span></button>`).join('')}</div></section>`).join('')}</div>
+    <input id="enfusAra" class="enfus-ara" type="search" placeholder="Ara: Firavun, kalp, deniz, nefis, Rahmân…" autocomplete="off">
+    <div id="enfusListe">${gruplar.map(([t, L]) => `<section class="enfus-grup"><div class="bolum-baslik">${t.simge} ${h(t.ad)} (${L.length})</div><div class="enfus-liste">${L.map((k) => `<button class="enfus-satir" data-enfus="${h(k.id)}" data-ara="${h(`${k.ad} ${k.insanda} ${k.ar || ''} ${k.anlam || ''}`.toLocaleLowerCase('tr'))}"><b>${h(k.ad)}</b><span>${h(k.insanda)}</span></button>`).join('')}</div></section>`).join('')}</div>
     <div class="bolum-baslik">Kaynaklar</div><ul class="derin-kaynak">${Object.values(E.d.eserler || {}).map((x) => `<li>${h(x)}</li>`).join('')}</ul>`;
   ana.onclick = (e) => { enfusTikla(e); };
   $('#enfusAra').oninput = (e) => {
@@ -2219,7 +2222,7 @@ async function ayarAc() {
       • Arapça metin: Diyanet (Türkiye) mushaf yazımı (alperenugus/Kuran, CC BY 4.0), SIL Scheherazade New yazı tipiyle; şeddeli esre Türkiye mushaflarındaki gibi harfin altında.<br>
       • 📖 Kitap sekmesi: Ahmed Hulûsi, <i>Hz. Muhammed Neyi “Oku”du?</i> (eser, telif hakkı olmadığını ve aslına sadık kalmak kaydıyla çoğaltılabileceğini belirtir). Meal cümleleri kitaptan olduğu gibi; açıklamalar Claude'un özetidir.<br>
       • <b>🔎 Derin</b> sekmesinde kök bilgileri (İbn Fâris, Lisânü'l-Arab, Râgıb), klasik tefsir okumaları ve Türkçe akrabalar kaynaklarıyla ve güven düzeyleriyle verilir; <b>Sentez</b> bölümü Claude'un yorumudur ve öyle etiketlenir.<br>
-      • <b>🪞 Enfüs</b> katmanında işârî okumalar Kâşânî, Necmiyye, Bursevî, Kuşeyrî, İbn Acîbe gibi eserlerin Arapça asıllarından alınır ve kaynağı gösterilir; “B sırrıyla” ve “Hikmeti” bölümleri Claude'un yorumudur.<br>
+      • <b>🪞 Enfüs</b> katmanında işârî okumalar Kâşânî, Necmiyye, Bursevî, Kuşeyrî, İbn Acîbe gibi eserlerin, isimlerin kuldaki payı ise Gazâlî'nin el-Maksadü'l-esnâ'sının Arapça asıllarından alınır ve kaynağı gösterilir; “B sırrıyla” ve “Hikmeti” bölümleri Claude'un yorumudur.<br>
       • <b>B sırrı</b> kutusunda (bi- ile başlayan kelimeler) Elmalılı ve Ahmed Hulûsi alıntıları kaynaklarıyla verilir; “B sırrıyla okuma” satırları Claude'un çerçeve yorumudur.<br>
       • <b>Zıtlık</b> sekmesindeki yorumlar, kök okumaları ve zıt çift notları, “her şey zıttıyla bilinir” düşünce yapısına göre <b>yapay zekâ (Claude)</b> ile yazılmıştır; klasik tefsir değildir ve her yerde böyle etiketlenir. Diğer sekmelerde yapay zekâ ile üretilmiş dinî yorum yoktur; makine çevirisi yalnızca istenirse ve etiketli gösterilir.</div></div>`);
   // okurken ayar değişince aynı sayfada / ayette kalınır
