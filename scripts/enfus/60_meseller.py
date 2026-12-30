@@ -1,0 +1,40 @@
+# Meseller: Nûr âyeti, iki ağaç, örümcek, karanlıklar, köpek
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from _ortak import o, kayit
+
+KAYITLAR = [
+    kayit('nur-ayeti', 'mesel', 'Nûr âyeti: kandil, cam ve zeytin ağacı', 'مَثَلُ نُورِهِ كَمِشْكَاةٍ',
+          "Beden kandil yuvası, ruh kandil, kalp cam, arınmış nefis zeytin ağacı",
+          [o("Nûr, kendisiyle zâhir olan ve şeylerin onunla zâhir olduğu şeydir; O, ruhların göklerinin ve cesetlerin yerinin nurudur. Kandil yuvası (mişkât) cesettir: kendisi karanlıktır, ruhun nuruyla aydınlanır ve duyuların pencereleriyle kafeslenmiştir; kandil (mısbâh) ruhtur.", 'kasani', '24:35', 'وهي اشاره الي الجسد لظلمته في نفسه'),
+           o("Cam, ruhla aydınlanmış ve başkasını aydınlatan kalptir; inci gibi parlayan yıldıza benzetilmesi sadeliği, nurunun çokluğu ve yüksekliği yüzündendir.", 'kasani', '24:35', 'والزجاجه اشاره الي القلب المتنور بالروح'),
+           o("Camın tutuştuğu ağaç, arınmış, saf kudsî nefistir: kökleri ceset toprağından biter, dalları kalp fezasında ruh göğüne yükselir. \"Ne doğulu ne batılı\" oluşu, cesetler âlemi ile ruh arasında ortada bulunuşudur; yağı neredeyse kendiliğinden ışık verir, çünkü içinde fıtrî kudsî nurdan bir istidat vardır.", 'kasani', '24:35', 'هي النفس القدسيه المزكاه، الصافيه')],
+          b="B sırrıyla âyetin bütün parçaları tek bir insandır: beden yuva, ruh ateş, kalp cam, nefis ağaç, istidat yağ. \"Nur üstüne nur\": kazanılmış kemâlin nuru, fıtratta saklı nurun üstüne gelir.",
+          hikmet="Yağ, ateş dokunmasa da ışık vermeye yakındır: insanın fıtratı nura hazırdır; yine de \"Allah dilediğini nuruna iletir\" (24:35). Hazırlık insanda, hidayet O'ndadır.",
+          soru="Benim camım temiz mi; ağacımın yağı ateşe hazır mı?",
+          bul={'aralik': ['24:35']}, iliski=['iki-agac', 'gunes']),
+    kayit('iki-agac', 'mesel', 'Güzel ağaç ve kötü ağaç', 'كَشَجَرَةٍ طَيِّبَةٍ',
+          "Kökü itminanla sabit, dalları ruh göğünde güzel nefis; kökünden kopmuş habis nefis",
+          [o("Güzel söz güzel nefistir, tıpkı Îsâ'ya \"kelime\" denmesi gibi. Kökü itminan ve burhanla sabit, dalları ruh göğündedir; Rabbinin izniyle her vakit marifet, hikmet ve hakikat meyveleri verir. Habis söz de habis nefistir: hafifliği, itikat karışıklığı ve hiçbir şeyde karar kılamayışı yüzünden yerin üstünden kökünden koparılmıştır.", 'kasani', '14:24', 'اي: نفسا طيبه، كما مر في تسميه عيسي عليه السلام كلمه'),
+           o("Kötü ağaç, kötülüğü emreden habis nefistir.", 'necmiyye', '14:25', 'وهي النفس الخبيثه الاماره بالسوء')],
+          b="Güzel ağaç \"Rabbinin izniyle\" (bi-izni rabbihâ) meyve verir (14:25): B sırrıyla meyve ağacın kendi eseri değil, O'nun izniyle kendisinden açığa çıkandır.",
+          soru="Benim ağacım bugün hangi meyveyi verdi; kökü nerede duruyor?",
+          bul={'aralik': ['14:24-27']}, iliski=['nur-ayeti', 'zakkum']),
+    kayit('orumcek', 'mesel', 'Örümcek evi', 'كَمَثَلِ الْعَنْكَبُوتِ',
+          "Allah'tan başka dayanaklar edinen nefsin, kendi salgısından ördüğü zayıf ev",
+          [o("Bu, Allah'tan başka veliler edinmesinde nefsin ve sıfatlarının misaline işarettir.", 'necmiyye', '29:41', 'يشير علي ان مثل النفس وصفاتها في اتخاذها من دون الله')],
+          b="Örümcek evini kendi içinden çıkardığı iplikle örer: B sırrıyla nefsin O'nun dışında kurduğu her dayanak, kendi vehminden örülmüş bir ağdır ve \"evlerin en zayıfı\"dır (29:41).",
+          soru="Hangi dayanağımı kendi vehmimden ördüm?",
+          bul={'aralik': ['29:41']}),
+    kayit('karanliklar', 'mesel', 'Serap ve üst üste karanlıklar', 'كَسَرَابٍ بِقِيعَةٍ',
+          "Heyûlâ denizinin derinliğinde, dalga üstüne dalga örtülen nefis",
+          [o("\"Ya da derin bir denizdeki karanlıklar gibi\": her cismânî nefsin gövdesini kaplayan, heyûlânın dipsiz derin denizi.", 'kasani', '24:39', 'في بحر الهيولي اللجي العميق')],
+          b="Serapa koşan susuz \"onun yanında Allah'ı bulur\" (24:39): B sırrıyla insanın kovaladığı her serabın sonunda O vardır; ama kişi O'nu orada hesap olarak bulur.",
+          soru="Su sanıp koştuğum hangi serap?",
+          bul={'aralik': ['24:39-40']}, iliski=['nur-ayeti']),
+    kayit('kopek-meseli', 'mesel', 'Dili sarkan köpek', 'كَمَثَلِ الْكَلْبِ',
+          "Âyetlerden sıyrılıp yere saplanan, hevasına uyan nefis",
+          [o("İlâhî gayret onu en aşağı dereceye çeker ve orada köpeğe benzer.", 'necmiyye', '7:175', 'يماثل فيها الكلب')],
+          b="Köpek üstüne varılsa da bırakılsa da solur (7:176): B sırrıyla hevasına uyan nefis hiçbir hâlde doymaz; âyetler verilmişken \"yere saplanmak\", insanın kendi yükselişini reddetmesidir.",
+          bul={'aralik': ['7:175-176']}),
+]

@@ -142,12 +142,13 @@ def main():
         sureler[n] = json.load(open(os.path.join(VERI, 'sure', f'{n}.json')))
     yer = {'kel': {}, 'aralik': {}}
     kaliplar = {k['id']: kalip(k.get('bul', {})) for k in kayitlar}
+    haric = {k['id']: set(k.get('bul', {}).get('haric', [])) for k in kayitlar}
     for n, sv in sureler.items():
         for a in sv['ayetler']:
             for i, w in enumerate(a.get('kelimeler') or []):
                 isk = iskelet(w.get('a'))
                 for kid, ps in kaliplar.items():
-                    if ps and any(p.match(isk) for p in ps):
+                    if ps and any(p.match(isk) for p in ps) and f"{n}:{a['n']}" not in haric[kid]:
                         yer['kel'].setdefault(kid, []).append(f"{n}:{a['n']}:{i}")
     for k in kayitlar:
         ar = k.get('bul', {}).get('aralik', [])
